@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enigma-Maschine | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="enigma.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap" aria-label="Brotkrumennavigation">
+      <ol>
+        <li><a href="../../index.html">Startseite</a></li>
+        <li><a href="../index.html">Jahrgang 9</a></li>
+        <li><a href="index.html">Kryptologie</a></li>
+        <li><a href="enigma.html" aria-current="page">Enigma-Maschine</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main class="wrap enigma">
+    <div class="intro">
+      <h1>Enigma-Maschine</h1>
+      <p>Wie verschlüsselt eine Maschine, deren Walzen sich bei jedem Buchstaben weiterdrehen?</p>
+    </div>
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#einfuehrung">Was ist die Enigma?</a>
+      <a href="#maschine">Maschine</a>
+      <a href="#stromweg">Stromweg</a>
+      <a href="#einstellungen">Einstellungen</a>
+      <a href="#text">Text</a>
+      <a href="#aufgaben">Aufgaben</a>
+    </nav>
+    <noscript><p>Aktiviere JavaScript, um die Enigma zu benutzen.</p></noscript>
+
+    <section class="card" id="einfuehrung">
+      <h2>Was ist die Enigma?</h2>
+      <p>Die Enigma ist eine Verschlüsselungsmaschine. Im Zweiten Weltkrieg verschlüsselte die deutsche Wehrmacht damit ihre Funksprüche. Drückt man eine Taste, fließt Strom durch die Maschine, und im Lampenfeld leuchtet der Geheimtextbuchstabe auf. Auf seinem Weg kommt der Strom an drei Bauteilen vorbei:</p>
+      <ul>
+        <li><strong>Steckerbrett:</strong> Kabel vertauschen Buchstabenpaare, zum Beispiel A mit V. Das passiert einmal vor und einmal nach den Walzen.</li>
+        <li><strong>Walzen:</strong> Drei Walzen sind eingesetzt, ausgewählt aus fünf. Jede Walze ist innen verdrahtet und ersetzt jeden Buchstaben durch einen anderen. Vor jedem Tastendruck dreht sich die rechte Walze einen Schritt weiter. An einer bestimmten Stelle nimmt sie die mittlere Walze mit, ähnlich wie bei einem Kilometerzähler.</li>
+        <li><strong>Umkehrwalze:</strong> Sie schickt den Strom auf einem anderen Weg zurück durch die Walzen und das Steckerbrett zur Lampe.</li>
+      </ul>
+      <p>Wie beim <a href="vigenere-verfahren.html">Vigenère-Verfahren</a> wird derselbe Buchstabe also immer wieder anders verschlüsselt. Die Walzenstellung wiederholt sich aber erst nach 16&nbsp;900 Buchstaben und nicht schon nach einem kurzen Schlüsselwort. Welche Walzen, Ringstellungen und Steckerverbindungen an einem Tag galten, stand in geheimen Schlüsseltafeln.</p>
+      <p>Die Umkehrwalze hat zwei Folgen. Zum Entschlüsseln tippt man den Geheimtext mit derselben Startstellung einfach noch einmal ein. Außerdem wird kein Buchstabe jemals zu sich selbst verschlüsselt. Diese Schwäche half polnischen und britischen Kryptologen, darunter Alan Turing, die Enigma zu knacken.</p>
+      <p>Mehr zur Geschichte findest du im <a href="https://de.wikipedia.org/wiki/Enigma_(Maschine)">Wikipedia-Artikel zur Enigma</a>.</p>
+    </section>
+
+    <div class="enigma-oben">
+      <section class="card enigma-maschine" id="maschine">
+        <h2>Maschine</h2>
+        <p>Tippe auf der Tastatur oder tippe die Tasten an. Die Walzen drehen sich vor jedem Buchstaben, die Lampe zeigt das Ergebnis. Rückgängig mit der Rücktaste.</p>
+        <p>Rot markiert ist der Buchstabe mit der <strong>Kerbe</strong>. Steht er im Fenster, nimmt die Walze beim nächsten Tastendruck ihre linke Nachbarwalze einen Schritt mit.</p>
+        <div class="enigma-walzen" id="rots"></div>
+        <div class="enigma-meldung" id="msg" role="status">Drücke eine Taste</div>
+        <div class="enigma-feld" id="lamps" aria-label="Lampenfeld"></div>
+        <hr>
+        <div class="enigma-feld" id="keys" aria-label="Tastatur"></div>
+      </section>
+
+      <section class="card" id="stromweg">
+        <h2>Stromweg durch die Maschine</h2>
+        <div class="enigma-diagramm"><svg id="svg" role="img" aria-label="Diagramm des Stromwegs"></svg></div>
+        <div class="enigma-legende">
+          <span><i class="hinweg"></i>Hinweg (Taste → Umkehrwalze)</span>
+          <span><i class="rueckweg"></i>Rückweg (Umkehrwalze → Lampe)</span>
+        </div>
+        <p class="enigma-pfad" id="path"></p>
+        <p class="enigma-hinweis">Die Buchstaben in den Walzen zeigen, welcher Walzenbuchstabe gerade an welchem Kontakt steht. Die dünnen Linien sind die innere Verdrahtung, die sich mit jedem Schritt mitdreht.</p>
+        <p class="enigma-hinweis">Ändere die Startstellung einer Walze: Buchstaben und Linien wandern gemeinsam. Ändere den Ring: Die Buchstaben bleiben stehen, nur die Linien verschieben sich.</p>
+      </section>
+    </div>
+
+    <div class="enigma-unten">
+      <section class="card" id="einstellungen">
+        <h2>Einstellungen (Tagesschlüssel)</h2>
+        <div class="enigma-einstellungen" id="set"></div>
+        <dl class="enigma-erklaerung">
+          <dt>Walze</dt><dd>Welche drei der fünf Walzen eingesetzt sind. Jede hat eine andere Verdrahtung und ihre Kerbe bei einem anderen Buchstaben.</dd>
+          <dt>Ring</dt><dd>Verdreht die Verdrahtung gegenüber dem Buchstabenring. Buchstaben und Kerbe bleiben, nur der Strom fließt anders.</dd>
+          <dt>Start</dt><dd>Welcher Buchstabe zu Beginn im Fenster steht. Dabei dreht sich die ganze Walze mit Verdrahtung, Ring und Kerbe.</dd>
+        </dl>
+        <div class="enigma-zeile">
+          <label for="ukw">Umkehrwalze</label>
+          <select id="ukw"><option value="B">UKW B</option><option value="C">UKW C</option></select>
+          <p class="enigma-hinweis">Verbindet die Kontakte paarweise und schickt den Strom zurück. B und C sind verschieden verdrahtet.</p>
+        </div>
+        <div class="enigma-zeile">
+          <label for="plug">Steckerbrett (Paare, z. B. AV BS CG DL)</label>
+          <input type="text" id="plug" autocomplete="off" spellcheck="false" placeholder="AV BS CG DL FU HZ IN KM OW RX">
+          <p class="enigma-hinweis">Jedes Kabel vertauscht zwei Buchstaben, vor und nach den Walzen. Im Krieg wurden meist 10 Kabel gesteckt.</p>
+        </div>
+        <p class="enigma-fehler" id="err" role="status"></p>
+        <div class="enigma-knoepfe">
+          <button type="button" class="zweitrangig" id="bStd">Grundeinstellung</button>
+          <button type="button" class="zweitrangig" id="bRnd">Zufälliger Schlüssel</button>
+        </div>
+        <p class="enigma-hinweis">Test: Walzen I-II-III, UKW B, Ringe und Stellung AAA, ohne Stecker → AAAAA wird zu BDZGO.</p>
+      </section>
+
+      <section class="card" id="text">
+        <h2>Text</h2>
+        <label for="inp">Ganzen Text verschlüsseln (startet ab aktueller Walzenstellung)</label>
+        <textarea id="inp" rows="3" spellcheck="false" placeholder="Klartext oder Geheimtext eingeben"></textarea>
+        <div class="enigma-knoepfe"><button type="button" id="bRun">Verschlüsseln</button></div>
+        <div class="enigma-zeile">
+          <span id="tin-label">Eingabe</span>
+          <div class="enigma-ausgabe" id="tin" aria-labelledby="tin-label"></div>
+        </div>
+        <div class="enigma-zeile">
+          <span id="tout-label">Ausgabe (in Fünfergruppen)</span>
+          <div class="enigma-ausgabe" id="tout" aria-labelledby="tout-label"></div>
+        </div>
+        <div class="enigma-knoepfe">
+          <button type="button" class="zweitrangig" id="bCopy">Ausgabe kopieren</button>
+          <button type="button" class="zweitrangig" id="bUndo">Letzten Buchstaben zurück</button>
+          <button type="button" class="zweitrangig" id="bClr">Text löschen</button>
+        </div>
+        <p class="enigma-hinweis">Zum Entschlüsseln: Walzen auf dieselbe Startstellung zurückdrehen und den Geheimtext eingeben.</p>
+      </section>
+    </div>
+
+    <section id="aufgaben">
+      <h2>Aufgaben</h2>
+      <div class="practice">
+        <form class="card exercise" data-loesung="JRTRUN">
+          <h3>1. Ein Wort verschlüsseln</h3>
+          <p>Drücke auf <em>Grundeinstellung</em> und verschlüssele <code>SCHULE</code>.</p>
+          <label for="antwort-1">Geheimtext</label>
+          <div class="answer"><input type="text" id="antwort-1" required autocomplete="off" spellcheck="false"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Drücke vorher auch auf <em>Text löschen</em>, sonst steht noch alter Text in der Ausgabe.</p></details>
+        </form>
+        <form class="card exercise" data-loesung="TREFFPUNKT">
+          <h3>2. Einen Funkspruch entschlüsseln</h3>
+          <p>Stelle ein: Walzen <code>II</code>, <code>I</code>, <code>III</code>, alle Ringe <code>A</code>, Start <code>K</code>, <code>E</code>, <code>Y</code>, UKW B, Stecker <code>AB CD</code>. Entschlüssele <code>ZGLWV OZIJQ</code>.</p>
+          <label for="antwort-2">Klartext</label>
+          <div class="answer"><input type="text" id="antwort-2" required autocomplete="off" spellcheck="false"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Zum Entschlüsseln tippst du den Geheimtext mit denselben Einstellungen ein. Prüfe jede Einstellung genau.</p></details>
+        </form>
+        <form class="card exercise" data-loesung="KONVOI" data-erklaerung="Richtig! An der ersten Stelle steht K über K, und die Enigma verschlüsselt nie einen Buchstaben zu sich selbst. Mit solchen vermuteten Wörtern arbeiteten die Codeknacker um Alan Turing.">
+          <h3>3. Ein Wort ausschließen</h3>
+          <p>Ein abgefangener Funkspruch beginnt mit <code>KLHFRT</code>. Welches Wort kann <strong>nicht</strong> der Anfang des Klartexts sein: <code>WETTER</code>, <code>NORDEN</code> oder <code>KONVOI</code>?</p>
+          <label for="antwort-3">Wort</label>
+          <div class="answer"><input type="text" id="antwort-3" required autocomplete="off" spellcheck="false"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Du brauchst die Maschine nicht. Schreibe jedes Wort unter den Geheimtext und vergleiche Stelle für Stelle. Denk an die Umkehrwalze.</p></details>
+        </form>
+        <form class="card exercise" data-loesung="22">
+          <h3>4. Der Übertrag</h3>
+          <p>Drücke auf <em>Grundeinstellung</em>. Wie oft musst du eine Taste drücken, bis sich die mittlere Walze zum ersten Mal dreht?</p>
+          <label for="antwort-4">Anzahl Tastendrücke</label>
+          <div class="answer"><input type="text" id="antwort-4" inputmode="numeric" required autocomplete="off"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Achte auf den rot markierten Buchstaben der rechten Walze.</p></details>
+        </form>
+        <form class="card exercise" data-loesung="21" data-erklaerung="Richtig! Ring B und Start B ergeben dieselbe Kernstellung wie Ring A und Start A, deshalb fließt der Strom gleich. Nur die Kerbe sitzt auf dem Ring: Die rechte Walze nimmt die mittlere einen Tastendruck früher mit. Danach stehen alle Walzen wieder gleich.">
+          <h3>5. Ring und Startstellung</h3>
+          <p>Drücke auf <em>Grundeinstellung</em> und verschlüssele 30-mal <code>A</code>. Stelle dann bei der rechten Walze Ring <code>B</code> und Start <code>B</code> ein, lösche den Text und verschlüssele wieder 30-mal <code>A</code>. Überlege vorher: Was erwartest du?</p>
+          <p>An welcher Stelle unterscheiden sich die beiden Ausgaben?</p>
+          <label for="antwort-5">Stelle (Nummer des Buchstabens)</label>
+          <div class="answer"><input type="text" id="antwort-5" inputmode="numeric" required autocomplete="off"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Die Ausgabe steht in Fünfergruppen. Notiere dir die erste Ausgabe, bevor du den Text löschst.</p></details>
+        </form>
+        <form class="card exercise" data-loesung="37069893120"
+          data-erklaerung="Richtig! 60 Walzenlagen · 17 576 Ringstellungen · 17 576 Startstellungen · 2 Umkehrwalzen ergeben etwa 37 Milliarden Schlüssel. Mit 10 Steckerkabeln kommen für jede dieser Einstellungen noch einmal etwa 150 Billionen Möglichkeiten dazu. Für Profis: Genau genommen führen nicht alle diese Einstellungen zu verschiedenen Geheimtexten. Findest du heraus, warum?"
+          data-weitere-loesungen='{"1425765120": "Richtig, und sogar besonders genau gedacht! Die linke Walze nimmt keine Nachbarin mit. Deshalb kommt es bei ihr nur auf die Stellung des Kerns an, und Ring und Start ergeben zusammen nur 26 verschiedene Möglichkeiten. Zählt man alle Einstellungen, kommt man auf 37 069 893 120. Mit 10 Steckerkabeln kommen für jede Einstellung noch einmal etwa 150 Billionen Möglichkeiten dazu."}'
+          data-hinweise='{"18534946560": "Fast. Hast du wirklich alles berücksichtigt, was man einstellen kann?", "77228944000": "Kann dieselbe Walze zweimal eingesetzt werden?"}'>
+          <h3>6. Schlüsselraum</h3>
+          <p>Wie groß ist der Schlüsselraum der Enigma, wenn man das Steckerbrett weglässt? Schätze zuerst und rechne dann.</p>
+          <label for="antwort-6">Anzahl der Schlüssel</label>
+          <div class="answer"><input type="text" id="antwort-6" inputmode="numeric" required autocomplete="off"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp 1</summary><p>Schau in der Simulation nach, was du alles einstellen kannst und wie viele Möglichkeiten es jeweils gibt.</p></details>
+          <details><summary>Tipp 2</summary><p>Jede Möglichkeit einer Einstellung lässt sich mit jeder Möglichkeit der anderen Einstellungen kombinieren. Wie rechnet man dann die Gesamtzahl aus?</p></details>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

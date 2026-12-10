@@ -12,12 +12,24 @@
   <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 9</a></li><li><a href="index.html" aria-current="page">Kryptologie</a></li></ol></nav></header>
   <main class="wrap">
     <div class="intro"><h1>Kryptologie</h1><p>Wie lassen sich Nachrichten vor neugierigen Blicken schützen?</p></div>
+    <section class="card" aria-labelledby="worum">
+      <h2 id="worum">Worum geht es?</h2>
+      <p>Die Kryptologie ist die Wissenschaft vom Verschlüsseln. Sie hat zwei Seiten: Die <strong>Kryptographie</strong> entwickelt Verfahren, mit denen man Nachrichten verschlüsselt. Die <strong>Kryptoanalyse</strong> versucht, verschlüsselte Nachrichten ohne den Schlüssel zu lesen, also sie zu knacken.</p>
+      <dl class="begriffe">
+        <dt>Klartext</dt><dd>Die ursprüngliche, lesbare Nachricht.</dd>
+        <dt>Geheimtext</dt><dd>Die verschlüsselte Nachricht. Ohne den Schlüssel soll niemand sie lesen können.</dd>
+        <dt>Verfahren</dt><dd>Die Regel, nach der aus dem Klartext der Geheimtext wird, zum Beispiel das Verschieben der Buchstaben beim Caesar-Verfahren.</dd>
+        <dt>Schlüssel</dt><dd>Die geheime Einstellung des Verfahrens, zum Beispiel „um 3 verschieben“. Sender und Empfänger müssen ihn kennen.</dd>
+        <dt>Schlüsselraum</dt><dd>Die Menge aller möglichen Schlüssel eines Verfahrens. Beim Caesar-Verfahren sind es nur 25.</dd>
+      </dl>
+      <p>Ein gutes Verfahren bleibt sicher, auch wenn der Gegner es kennt. Geheim sein muss nur der Schlüssel. Deshalb muss der Schlüsselraum so groß sein, dass niemand alle Schlüssel durchprobieren kann. Auf den folgenden Seiten siehst du, wie die Verfahren immer raffinierter wurden, und wie man sie trotzdem knacken konnte.</p>
+    </section>
     <section aria-labelledby="tiles">
       <h2 id="tiles">Unterrichtsseiten</h2>
       <ul class="tiles"><li><a class="card tile" href="caesar-verfahren.html"><strong>Caesar-Verfahren</strong><span>Verschiebe Buchstaben, probiere eigene Nachrichten aus und knacke einen Geheimtext.</span></a></li>
         <li><a class="card tile" href="vigenere-verfahren.html"><strong>Vigenère-Verfahren</strong><span>Verschlüssele mit einem Schlüsselwort und lies Buchstaben im Vigenère-Quadrat ab.</span></a></li>
         <li><a class="card tile" href="kryptoanalyse-vigenere.html"><strong>Kryptoanalyse des Vigenère-Verfahrens</strong><span>Verfolge Wiederholungen im Geheimtext und untersuche ihre Abstände mit dem Kasiski-Verfahren.</span></a></li>
-        <li><a class="card tile" href="Enigma.html"><strong>Enigma-Maschine</strong><span></span>Simuliere die Funktionsweise der Enimgma Maschine.</span></a></li>      
+        <li><a class="card tile" href="enigma.html"><strong>Enigma-Maschine</strong><span>Simuliere die Funktionsweise der Enigma-Maschine.</span></a></li>
       </ul>
     </section>
   </main>
