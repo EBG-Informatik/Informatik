@@ -24,6 +24,7 @@
       <p>Mit Schlüssel 3 wird aus A ein D, aus H ein K und aus Z ein C.</p>
       <div class="example"><code>H A L L O</code><span>↓</span><code>K D O O R</code></div>
       <p>Das Ergebnis heißt <strong>Geheimtext</strong>. Zum Entschlüsseln gehst du um dieselbe Anzahl Stellen nach links. So wird aus K wieder H.</p>
+      <p>Weil jeder Buchstabe durch einen anderen ersetzt wird, ist das Caesar-Verfahren eine <strong>Substitution</strong>. Für den ganzen Text gilt dabei dieselbe Verschiebung: Aus H wird immer K, egal wo das H steht. Ein solches Verfahren heißt <strong>monoalphabetische Substitution</strong>, denn es verwendet nur ein einziges Geheimtextalphabet.</p>
       <p>Für unsere Beispiele und Aufgaben verwenden wir A bis Z. Leerzeichen, Satzzeichen, Ziffern und Zeichen wie Ä oder ß bleiben im Werkzeug unverändert.</p>
     </section>
     <section class="card" id="werkzeug">
@@ -98,6 +99,7 @@
     <section class="card">
       <h2>Warum Caesar leicht zu knacken ist</h2>
       <p>Mit 26 Buchstaben gibt es nur 25 Verschiebungen, die den Text verändern. Wer den Schlüssel nicht kennt, kann sie alle ausprobieren. Bei längeren Texten hilft auch die Buchstabenhäufigkeit. Das häufige E wird zum Beispiel in einem Geheimtext mit Schlüssel 3 immer zu H.</p>
+      <p>Diese Schwäche haben alle monoalphabetischen Substitutionen: Jeder Klartextbuchstabe hat genau einen festen Partner im Geheimtext. Darum bleibt die Häufigkeitsverteilung der Buchstaben erhalten, sie ist nur verschoben. Das <a href="vigenere-verfahren.html">Vigenère-Verfahren</a> versucht, genau das zu verhindern.</p>
     </section>
     
   </main>

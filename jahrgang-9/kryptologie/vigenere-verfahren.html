@@ -35,6 +35,7 @@
     <section class="card" id="prinzip">
       <h2>So funktioniert es</h2>
       <p>Beim <a href="caesar-verfahren.html">Caesar-Verfahren</a> gilt eine einzige Verschiebung für den ganzen Text. Beim Vigenère-Verfahren bestimmt ein <strong>Schlüsselwort</strong> die Verschiebung für jeden Buchstaben. A bedeutet 0 Stellen, B bedeutet 1 Stelle und Z bedeutet 25 Stellen. Nach Z geht es bei A weiter.</p>
+      <p>Auch Vigenère ist eine <strong>Substitution</strong>, denn jeder Buchstabe wird durch einen anderen ersetzt. Caesar ist eine <strong>monoalphabetische Substitution</strong> mit nur einem Geheimtextalphabet. Vigenère wechselt dagegen mit jedem Schlüsselbuchstaben das Geheimtextalphabet. Deshalb heißt es <strong>polyalphabetische Substitution</strong>. Jede Zeile im Vigenère-Quadrat ist eines dieser Alphabete.</p>
       <ol>
         <li>Schreibe das Schlüsselwort wiederholt unter den Klartext. Überspringe dabei die Leerzeichen. Im Beispiel verwenden wir <code>EVA</code>.</li>
         <li>Wähle für jeden Buchstaben im Quadrat die Zeile des Schlüsselbuchstabens und die Spalte des Klartextbuchstabens. Am Schnittpunkt steht der Geheimtextbuchstabe.</li>
