@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pflügen | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="pfluegen.js" defer></script>
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 9</a></li><li><a href="index.html">Kryptologie</a></li><li><a href="pfluegen.html" aria-current="page">Pflügen</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Pflügen</h1><p>Kann man eine Nachricht verschlüsseln, ohne einen einzigen Buchstaben zu verändern?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#prinzip">So funktioniert es</a>
+      <a href="#werkzeug">Pflüge-Werkzeug</a>
+      <a href="#aufgaben">Aufgaben</a>
+    </nav>
+    <section class="card" id="prinzip">
+      <h2>So funktioniert es</h2>
+      <p>Beim <a href="caesar-verfahren.html">Caesar-</a> und beim <a href="vigenere-verfahren.html">Vigenère-Verfahren</a> werden Buchstaben durch andere ersetzt. Das Pflügen geht anders vor: Alle Buchstaben bleiben erhalten, nur ihre Reihenfolge wird durcheinandergebracht. Ein solches Verfahren heißt <strong>Transposition</strong>.</p>
+      <p>Der <strong>Schlüssel</strong> ist die Anzahl der Spalten einer Tabelle.</p>
+      <ol>
+        <li>Schreibe den Klartext ohne Leerzeichen Zeile für Zeile von links nach rechts in die Tabelle.</li>
+        <li>Ist die letzte Zeile nicht voll, fülle sie mit <code>X</code> auf. So entsteht ein Rechteck ohne Lücken.</li>
+        <li>Lies die Buchstaben spaltenweise aus. Du beginnst <strong>unten rechts</strong> und gehst in der letzten Spalte nach oben. In der Spalte daneben geht es nach unten, dann wieder nach oben und so weiter. Du fährst die Tabelle also ab wie ein Bauer mit dem Pflug sein Feld.</li>
+      </ol>
+      <p>Im Beispiel verschlüsseln wir <code>TREFFEN UM ACHT</code> mit Schlüssel 4:</p>
+      <div class="pfluegen-beispiel">
+        <table class="pfluegen-tabelle">
+          <thead><tr><th scope="col">4.&nbsp;↓</th><th scope="col">3.&nbsp;↑</th><th scope="col">2.&nbsp;↓</th><th scope="col">1.&nbsp;↑</th></tr></thead>
+          <tbody>
+            <tr><td>T</td><td>R</td><td>E</td><td>F</td></tr>
+            <tr><td>F</td><td>E</td><td>N</td><td>U</td></tr>
+            <tr><td>M</td><td>A</td><td>C</td><td>H</td></tr>
+            <tr><td>T</td><td class="fuell">X</td><td class="fuell">X</td><td class="fuell">X</td></tr>
+          </tbody>
+        </table>
+        <p>Die Kopfzeile zeigt die Reihenfolge und die Richtung: zuerst die 4. Spalte nach oben (<code>XHUF</code>), dann die 3. nach unten (<code>ENCX</code>), die 2. nach oben (<code>XAER</code>) und zuletzt die 1. nach unten (<code>TFMT</code>).</p>
+      </div>
+      <div class="example"><code>TREFFENUMACHT</code><span>↓</span><code>XHUFENCXXAERTFMT</code></div>
+      <p>Zum <strong>Entschlüsseln</strong> zeichnest du eine leere Tabelle mit derselben Spaltenzahl. Die Anzahl der Zeilen ist die Länge des Geheimtexts geteilt durch den Schlüssel. Dann trägst du den Geheimtext auf demselben Pflugweg ein und liest die Tabelle Zeile für Zeile. Die angehängten <code>X</code> am Ende kannst du weglassen.</p>
+      <p>Für unsere Beispiele und Aufgaben verwenden wir A bis Z. Das Werkzeug entfernt Leerzeichen, Satzzeichen und Ziffern. Aus Ä, Ö, Ü wird AE, OE, UE und aus ß wird SS.</p>
+    </section>
+    <section class="card" id="werkzeug">
+      <h2>Pflüge-Werkzeug</h2>
+      <p>Schreibe einen Text in das passende Feld und wähle einen Schlüssel. „Verschlüsseln“ füllt das Geheimtextfeld, „Entschlüsseln“ das Klartextfeld. Unten siehst du die passende Tabelle.</p>
+      <noscript><p>Aktiviere JavaScript, um das Werkzeug und die Antwortprüfung zu nutzen.</p></noscript>
+      <div class="controls">
+        <label for="schluessel">Schlüssel: Spaltenzahl (2–10)<input id="schluessel" type="number" min="2" max="10" step="1" value="4" required></label>
+      </div>
+      <p id="key-error" role="status" hidden>Gib eine ganze Zahl von 2 bis 10 ein.</p>
+      <div class="caesar-felder">
+        <div>
+          <label for="klartext">Klartext</label>
+          <textarea id="klartext" rows="4">TREFFEN UM ACHT</textarea>
+          <button id="verschluesseln" type="button">Verschlüsseln</button>
+        </div>
+        <div>
+          <label for="geheimtext">Geheimtext</label>
+          <textarea id="geheimtext" rows="4">XHUFENCXXAERTFMT</textarea>
+          <button id="entschluesseln" type="button">Entschlüsseln</button>
+        </div>
+      </div>
+      <p id="laengen-hinweis" class="feedback" role="status"></p>
+      <details open>
+        <summary>Tabelle</summary>
+        <div class="pfluegen-beispiel" id="tabelle-ausgabe" aria-live="polite"></div>
+      </details>
+    </section>
+    <section id="aufgaben">
+      <h2>Aufgaben</h2>
+      <p>Probiere es zuerst von Hand mit einer Tabelle auf Papier. Mit dem Werkzeug kannst du anschließend deinen Lösungsweg nachvollziehen.</p>
+      <div class="practice">
+        <form class="card exercise" data-check="encrypt">
+          <h3>Verschlüsseln</h3>
+          <p>Verschlüssele <code>INFORMATIK</code> mit Schlüssel 4.</p>
+          <label for="antwort-1">Geheimtext</label>
+          <div class="answer"><input id="antwort-1" type="text" required autocomplete="off" spellcheck="false"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Die Tabelle hat 3 Zeilen. In der letzten Zeile stehen <code>IK</code> und zwei Füll-X. Beginne unten rechts mit dem X und gehe nach oben.</p></details>
+        </form>
+        <form class="card exercise" data-check="decrypt">
+          <h3>Entschlüsseln</h3>
+          <p>Entschlüssele <code>XGOYRTOEILPK</code> mit Schlüssel 3.</p>
+          <label for="antwort-2">Klartext</label>
+          <div class="answer"><input id="antwort-2" type="text" required autocomplete="off" spellcheck="false"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>12 Buchstaben bei 3 Spalten ergeben 4 Zeilen. Trage <code>XGOY</code> in die 3. Spalte von unten nach oben ein, dann <code>RTOE</code> in die 2. Spalte von oben nach unten.</p></details>
+        </form>
+        <form class="card exercise" data-check="crack">
+          <h3>Geheimtext knacken</h3>
+          <p><code>NULEGFPE</code> wurde mit dem Pflügen verschlüsselt, der Schlüssel ist unbekannt. Finde Schlüssel und Klartext.</p>
+          <div class="text-grid">
+            <label for="antwort-3">Schlüssel (2–10)<input id="antwort-3" type="number" min="2" max="10" step="1" required></label>
+            <label for="antwort-4">Klartext<input id="antwort-4" type="text" required autocomplete="off" spellcheck="false"></label>
+          </div>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Die Tabelle muss ein Rechteck sein. Bei 8 Buchstaben kommen deshalb nur Spaltenzahlen infrage, durch die sich 8 ohne Rest teilen lässt. Probiere sie im Werkzeug aus.</p></details>
+        </form>
+        <form class="card exercise" data-check="count">
+          <h3>Füllbuchstaben zählen</h3>
+          <p>Ein Klartext hat 22 Buchstaben und wird mit Schlüssel 5 verschlüsselt. Wie viele <code>X</code> musst du anhängen?</p>
+          <label for="antwort-5">Anzahl der X</label>
+          <div class="answer"><input id="antwort-5" type="number" min="0" step="1" required><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Wie viele Zeilen mit je 5 Feldern brauchst du mindestens für 22 Buchstaben? Wie viele Felder bleiben dann leer?</p></details>
+        </form>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Wie sicher ist das Pflügen?</h2>
+      <p>Bei einer Transposition bleiben alle Buchstaben erhalten. Zählt man im Geheimtext, wie oft jeder Buchstabe vorkommt, sieht die Verteilung genauso aus wie bei einem normalen deutschen Text: Das E ist am häufigsten, dann folgen N, I und S. Daran erkennt man schnell, dass eine Transposition und keine Substitution verwendet wurde.</p>
+      <p>Auch der Schlüsselraum ist klein. Weil die Tabelle ein Rechteck sein muss, kommen nur Spaltenzahlen infrage, durch die sich die Länge des Geheimtexts ohne Rest teilen lässt. Die kann man schnell alle ausprobieren.</p>
+      <p>Sicherer wird es, wenn man Transposition und Substitution kombiniert: Man ersetzt zuerst die Buchstaben, zum Beispiel mit dem <a href="vigenere-verfahren.html">Vigenère-Verfahren</a>, und vertauscht danach ihre Reihenfolge. Auch moderne Verschlüsselungsverfahren ersetzen und vertauschen immer wieder, allerdings in vielen Runden und mit viel größeren Schlüsseln.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

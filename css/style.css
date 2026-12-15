@@ -445,3 +445,12 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
   .begriffe { grid-template-columns: 1fr; gap: 0; }
   .begriffe dd { margin-bottom: .5rem; }
 }
+
+.pfluegen-beispiel { overflow: auto; margin-block: .8rem; }
+.pfluegen-tabelle { border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 1.15rem; }
+.pfluegen-tabelle :is(th, td) { border: 1px solid var(--border); padding: .2rem .55rem; text-align: center; min-width: 2.2rem; }
+.pfluegen-tabelle th { background: #edf5f5; font-size: .95rem; font-family: system-ui, sans-serif; }
+.pfluegen-tabelle td { background: white; }
+.pfluegen-tabelle tr > :nth-last-child(odd) { background: #eaf5f4; }
+.pfluegen-tabelle th:nth-last-child(odd) { background: #cce9e7; }
+.pfluegen-tabelle .fuell { color: #903b18; }
