@@ -21,21 +21,47 @@
         <dt>Verfahren</dt><dd>Die Regel, nach der aus dem Klartext der Geheimtext wird, zum Beispiel das Verschieben der Buchstaben beim Caesar-Verfahren.</dd>
         <dt>Schlüssel</dt><dd>Die geheime Einstellung des Verfahrens, zum Beispiel „um 3 verschieben“. Sender und Empfänger müssen ihn kennen.</dd>
         <dt>Schlüsselraum</dt><dd>Die Menge aller möglichen Schlüssel eines Verfahrens. Beim Caesar-Verfahren sind es nur 25.</dd>
-        <dt>Substitution</dt><dd>Jeder Buchstabe des Klartexts wird durch einen anderen Buchstaben ersetzt. Das lateinische Wort <em>substituere</em> bedeutet „ersetzen“. Die Reihenfolge der Buchstaben bleibt dabei gleich.</dd>
-        <dt>Monoalphabetische Substitution</dt><dd>Für den ganzen Text gilt eine einzige Ersetzungsregel, also nur ein Geheimtextalphabet. Ein E wird darum immer zum selben Buchstaben. Beispiel: das Caesar-Verfahren.</dd>
-        <dt>Polyalphabetische Substitution</dt><dd>Die Ersetzungsregel wechselt von Buchstabe zu Buchstabe, es werden also mehrere Geheimtextalphabete verwendet. Dasselbe E kann so zu verschiedenen Buchstaben werden. Beispiele: das Vigenère-Verfahren und die Enigma.</dd>
-        <dt>Transposition</dt><dd>Die Buchstaben des Klartexts bleiben dieselben, aber ihre Reihenfolge wird nach einer festen Regel vertauscht. Das lateinische Wort <em>transponere</em> bedeutet „versetzen“. Im Geheimtext kommen also genau die Buchstaben des Klartexts vor, nur an anderen Stellen. Beispiele: das Pflügen und das Gartenzaun-Verfahren.</dd>
+        <dt>Symmetrisches Verfahren</dt><dd>Zum Verschlüsseln und zum Entschlüsseln wird derselbe Schlüssel verwendet. Alle Verfahren der ersten beiden Abschnitte sind symmetrisch.</dd>
       </dl>
       <p>Ein gutes Verfahren bleibt sicher, auch wenn der Gegner es kennt. Geheim sein muss nur der Schlüssel. Deshalb muss der Schlüsselraum so groß sein, dass niemand alle Schlüssel durchprobieren kann. Auf den folgenden Seiten siehst du, wie die Verfahren immer raffinierter wurden, und wie man sie trotzdem knacken konnte.</p>
     </section>
-    <section aria-labelledby="tiles">
-      <h2 id="tiles">Unterrichtsseiten</h2>
-      <ul class="tiles"><li><a class="card tile" href="caesar-verfahren.html"><strong>Caesar-Verfahren</strong><span>Verschiebe Buchstaben, probiere eigene Nachrichten aus und knacke einen Geheimtext.</span></a></li>
+
+    <section class="card" aria-labelledby="substitution">
+      <h2 id="substitution">Substitution: Buchstaben ersetzen</h2>
+      <dl class="begriffe">
+        <dt>Substitution</dt><dd>Jeder Buchstabe des Klartexts wird durch einen anderen Buchstaben ersetzt. Das lateinische Wort <em>substituere</em> bedeutet „ersetzen“. Die Reihenfolge der Buchstaben bleibt dabei gleich.</dd>
+        <dt>Monoalphabetische Substitution</dt><dd>Für den ganzen Text gilt eine einzige Ersetzungsregel, also nur ein Geheimtextalphabet. Ein E wird darum immer zum selben Buchstaben. Beispiel: das Caesar-Verfahren.</dd>
+        <dt>Polyalphabetische Substitution</dt><dd>Die Ersetzungsregel wechselt von Buchstabe zu Buchstabe, es werden also mehrere Geheimtextalphabete verwendet. Dasselbe E kann so zu verschiedenen Buchstaben werden. Beispiele: das Vigenère-Verfahren und die Enigma.</dd>
+      </dl>
+      <ul class="tiles">
+        <li><a class="card tile" href="caesar-verfahren.html"><strong>Caesar-Verfahren</strong><span>Verschiebe Buchstaben, probiere eigene Nachrichten aus und knacke einen Geheimtext.</span></a></li>
         <li><a class="card tile" href="vigenere-verfahren.html"><strong>Vigenère-Verfahren</strong><span>Verschlüssele mit einem Schlüsselwort und lies Buchstaben im Vigenère-Quadrat ab.</span></a></li>
         <li><a class="card tile" href="kryptoanalyse-vigenere.html"><strong>Kryptoanalyse des Vigenère-Verfahrens</strong><span>Verfolge Wiederholungen im Geheimtext und untersuche ihre Abstände mit dem Kasiski-Verfahren.</span></a></li>
+        <li><a class="card tile" href="enigma.html"><strong>Enigma-Maschine</strong><span>Simuliere die Funktionsweise der Enigma-Maschine.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="transposition">
+      <h2 id="transposition">Transposition: Buchstaben vertauschen</h2>
+      <dl class="begriffe">
+        <dt>Transposition</dt><dd>Die Buchstaben des Klartexts bleiben dieselben, aber ihre Reihenfolge wird nach einer festen Regel vertauscht. Das lateinische Wort <em>transponere</em> bedeutet „versetzen“. Im Geheimtext kommen also genau die Buchstaben des Klartexts vor, nur an anderen Stellen.</dd>
+      </dl>
+      <ul class="tiles">
         <li><a class="card tile" href="pfluegen.html"><strong>Pflügen</strong><span>Vertausche die Reihenfolge der Buchstaben mit einer Tabelle und lerne so die Transposition kennen.</span></a></li>
         <li><a class="card tile" href="gartenzaun.html"><strong>Gartenzaun-Verfahren</strong><span>Schreibe den Text im Zickzack auf und lies ihn Zeile für Zeile wieder aus.</span></a></li>
-        <li><a class="card tile" href="enigma.html"><strong>Enigma-Maschine</strong><span>Simuliere die Funktionsweise der Enigma-Maschine.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="asymmetrisch">
+      <h2 id="asymmetrisch">Asymmetrische Verfahren: öffentliche und geheime Schlüssel</h2>
+      <p>Bei allen symmetrischen Verfahren bleibt eine Frage offen: Wie bekommt der Empfänger den Schlüssel, ohne dass ihn jemand unterwegs mitliest? Asymmetrische Verfahren lösen dieses Problem.</p>
+      <dl class="begriffe">
+        <dt>Schlüsselaustausch</dt><dd>Zwei Personen einigen sich über eine unsichere Leitung auf einen gemeinsamen geheimen Schlüssel. Wer mithört, erfährt den Schlüssel trotzdem nicht. Beispiel: der Diffie-Hellman-Schlüsselaustausch.</dd>
+        <dt>Asymmetrisches Verfahren</dt><dd>Jede Person hat zwei zusammengehörige Schlüssel: einen <strong>öffentlichen</strong>, den jeder kennen darf, und einen <strong>privaten</strong>, den nur sie selbst kennt.</dd>
+        <dt>Einwegfunktion</dt><dd>Eine Rechnung, die in eine Richtung leicht und in die Gegenrichtung sehr schwer ist. Farben zu mischen ist leicht, eine Mischung wieder in ihre Farben zu zerlegen ist schwer.</dd>
+      </dl>
+      <ul class="tiles">
+        <li><a class="card tile" href="schluesselaustausch.html"><strong>Schlüsselaustausch mit Farben</strong><span>Mische geheime Farben und finde heraus, wie zwei Personen einen Schlüssel vereinbaren, den Eve nicht kennt.</span></a></li>
       </ul>
     </section>
   </main>

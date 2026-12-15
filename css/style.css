@@ -460,3 +460,30 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .gartenzaun-tabelle th { background: #edf5f5; font-size: .9rem; font-family: system-ui, sans-serif; text-align: left; white-space: nowrap; padding-inline: .5rem; }
 .gartenzaun-tabelle td { background: white; }
 .gartenzaun-tabelle td.belegt { background: #cce9e7; font-weight: 600; }
+
+.werkstatt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.werkstatt-spalte { display: grid; align-content: start; justify-items: center; gap: .4rem; padding: .75rem; border: 1px solid var(--border); border-radius: .6rem; text-align: center; }
+.werkstatt-spalte h3 { margin: 0; }
+.werkstatt-spalte h3 small { font-weight: 400; color: #435965; }
+.werkstatt-spalte.leitung { background: #f6f1e7; border-style: dashed; }
+.werkstatt-schritt { margin: .5rem 0 0; font-size: .9rem; font-weight: 600; color: #435965; }
+.farbwahl-liste { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+.farbwahl { width: 2rem; height: 2rem; padding: 0; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 1px var(--border); }
+.farbwahl:hover:not(:disabled) { filter: brightness(1.1); }
+.farbwahl[aria-pressed="true"] { box-shadow: 0 0 0 3px #182a36; }
+.klecks { display: grid; place-items: end center; width: 5.5rem; height: 4rem; border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%; border: 1px solid rgb(0 0 0 / .15); padding-bottom: .2rem; }
+.klecks.gross { width: 7rem; height: 5rem; }
+.klecks span { font-size: .75rem; line-height: 1.2; padding: .1rem .35rem; border-radius: .3rem; background: rgb(255 255 255 / .85); }
+.klecks[data-leer="true"] { background: repeating-linear-gradient(45deg, #f3f7f8 0 6px, #e3ebee 6px 12px); place-items: center; }
+.klecks[data-leer="true"] span { background: none; font-size: 1.2rem; color: #8aa0ab; }
+.klecks-paar { display: flex; gap: .5rem; }
+.klecks-paar .klecks { width: 4.5rem; }
+.werkstatt-knoepfe { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.werkstatt-meldung { min-height: 1.6em; font-weight: 600; }
+.exercise fieldset { border: 0; padding: 0; margin: 0 0 .75rem; display: grid; gap: .35rem; }
+.exercise legend { margin-bottom: .4rem; padding: 0; }
+.exercise fieldset label { display: flex; gap: .5rem; align-items: baseline; }
+
+@media (max-width: 44rem) {
+  .werkstatt { grid-template-columns: 1fr; }
+}

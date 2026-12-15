@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schlüsselaustausch mit Farben | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="schluesselaustausch.js" defer></script>
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 9</a></li><li><a href="index.html">Kryptologie</a></li><li><a href="schluesselaustausch.html" aria-current="page">Schlüsselaustausch mit Farben</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Schlüsselaustausch mit Farben</h1><p>Wie können sich zwei Personen auf einen geheimen Schlüssel einigen, wenn jemand jedes Wort mithört?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#problem">Das Problem</a>
+      <a href="#idee">Die Idee</a>
+      <a href="#werkstatt">Farbmisch-Werkstatt</a>
+      <a href="#aufgaben">Aufgaben</a>
+    </nav>
+
+    <section class="card" id="problem">
+      <h2>Das Problem: Wie kommt der Schlüssel zum Empfänger?</h2>
+      <p>Alle Verfahren, die du bisher kennst, sind <strong>symmetrisch</strong>. Beim <a href="caesar-verfahren.html">Caesar-</a> und beim <a href="vigenere-verfahren.html">Vigenère-Verfahren</a>, beim <a href="pfluegen.html">Pflügen</a> und bei der <a href="enigma.html">Enigma</a> brauchen Sender und Empfänger denselben geheimen Schlüssel.</p>
+      <p>Stell dir vor, <strong>Alice</strong> möchte <strong>Bob</strong> eine geheime Nachricht schicken. Die beiden haben sich vorher nie getroffen und können nur über eine Leitung miteinander sprechen, die <strong>Eve</strong> abhört. Alles, was über die Leitung geht, kennt auch Eve. Schickt Alice den Schlüssel einfach mit, kann Eve jede Nachricht entschlüsseln.</p>
+      <p>Bei der Enigma löste man das Problem mit Schlüsseltafeln, die vorher auf sicherem Weg verteilt wurden. Im Internet geht das nicht: Du kannst nicht jedem Online-Shop vorher persönlich einen Schlüssel vorbeibringen. Dieses Problem heißt <strong>Schlüsselaustauschproblem</strong>.</p>
+    </section>
+
+    <section class="card" id="idee">
+      <h2>Die Idee: Farben mischen</h2>
+      <p>1976 fanden Whitfield Diffie und Martin Hellman eine überraschende Lösung. Man kann sie sich mit Farbe vorstellen. Wichtig ist dabei eine Beobachtung: <strong>Farben zu mischen ist leicht. Eine Mischung wieder in ihre einzelnen Farben zu zerlegen ist praktisch unmöglich.</strong> So etwas nennt man eine <strong>Einwegfunktion</strong>.</p>
+      <ol>
+        <li>Alice und Bob einigen sich öffentlich auf eine <strong>Grundfarbe</strong>, zum Beispiel Gelb. Eve hört das mit.</li>
+        <li>Jeder wählt heimlich eine <strong>geheime Farbe</strong> und verrät sie niemandem.</li>
+        <li>Jeder mischt die Grundfarbe mit seiner geheimen Farbe und schickt diese <strong>Mischung</strong> über die Leitung. Eve sieht beide Mischungen, kann sie aber nicht zerlegen.</li>
+        <li>Jeder nimmt die Mischung des anderen und gibt seine eigene geheime Farbe dazu.</li>
+      </ol>
+      <p>Jetzt haben beide <strong>dieselbe Farbe</strong>: Bei beiden stecken darin die Grundfarbe, Alices geheime Farbe und Bobs geheime Farbe. Nur die Reihenfolge beim Mischen war verschieden, und die spielt keine Rolle. Diese gemeinsame Farbe ist ihr <strong>Schlüssel</strong>.</p>
+    </section>
+
+    <section class="card" id="werkstatt">
+      <h2>Farbmisch-Werkstatt</h2>
+      <p>Spiele den Austausch durch. Du übernimmst dabei die Rolle von Alice und von Bob. In der Mitte siehst du, was über die Leitung geht und damit auch, was Eve sieht.</p>
+      <noscript><p>Aktiviere JavaScript, um die Werkstatt und die Antwortprüfung zu nutzen.</p></noscript>
+      <div class="werkstatt">
+        <div class="werkstatt-spalte">
+          <h3>Alice</h3>
+          <p class="werkstatt-schritt">1. Geheime Farbe wählen</p>
+          <div class="farbwahl-liste" id="wahl-alice" role="group" aria-label="Geheime Farbe von Alice"></div>
+          <div class="klecks" id="geheim-alice" data-leer="true"><span>?</span></div>
+          <p class="werkstatt-schritt">2. Mischung</p>
+          <div class="klecks" id="misch-alice" data-leer="true"><span>?</span></div>
+          <p class="werkstatt-schritt">3. Bobs Mischung + eigene geheime Farbe</p>
+          <div class="klecks gross" id="ende-alice" data-leer="true"><span>?</span></div>
+        </div>
+        <div class="werkstatt-spalte leitung">
+          <h3>Leitung <small>(Eve sieht alles)</small></h3>
+          <p class="werkstatt-schritt">Grundfarbe</p>
+          <div class="klecks" id="grund" data-leer="true"><span>?</span></div>
+          <p class="werkstatt-schritt">Verschickte Mischungen</p>
+          <div class="klecks-paar">
+            <div class="klecks" id="leitung-alice" data-leer="true"><span>?</span></div>
+            <div class="klecks" id="leitung-bob" data-leer="true"><span>?</span></div>
+          </div>
+          <p class="werkstatt-schritt">4. Eve mischt beide Mischungen</p>
+          <div class="klecks gross" id="eve-versuch" data-leer="true"><span>?</span></div>
+        </div>
+        <div class="werkstatt-spalte">
+          <h3>Bob</h3>
+          <p class="werkstatt-schritt">1. Geheime Farbe wählen</p>
+          <div class="farbwahl-liste" id="wahl-bob" role="group" aria-label="Geheime Farbe von Bob"></div>
+          <div class="klecks" id="geheim-bob" data-leer="true"><span>?</span></div>
+          <p class="werkstatt-schritt">2. Mischung</p>
+          <div class="klecks" id="misch-bob" data-leer="true"><span>?</span></div>
+          <p class="werkstatt-schritt">3. Alices Mischung + eigene geheime Farbe</p>
+          <div class="klecks gross" id="ende-bob" data-leer="true"><span>?</span></div>
+        </div>
+      </div>
+      <div class="werkstatt-knoepfe">
+        <button id="schritt-mischen" type="button">2. Mischen und verschicken</button>
+        <button id="schritt-tauschen" type="button">3. Eigene Farbe dazumischen</button>
+        <button id="schritt-eve" type="button">4. Was kann Eve tun?</button>
+      </div>
+      <p id="werkstatt-meldung" class="werkstatt-meldung" role="status"></p>
+    </section>
+
+    <section id="aufgaben">
+      <h2>Aufgaben</h2>
+      <p>Spiele den Austausch zuerst in der Werkstatt durch. Probiere dabei auch verschiedene geheime Farben aus.</p>
+      <div class="practice">
+        <form class="card exercise" data-check="eve">
+          <h3>Was weiß Eve?</h3>
+          <fieldset>
+            <legend>Welche Farben kennt Eve am Ende?</legend>
+            <label><input type="radio" name="eve" value="nein"> Nur die Grundfarbe</label>
+            <label><input type="radio" name="eve" value="ja"> Die Grundfarbe und die beiden Mischungen</label>
+            <label><input type="radio" name="eve" value="nein"> Die Grundfarbe und die beiden geheimen Farben</label>
+            <label><input type="radio" name="eve" value="nein"> Alle Farben, auch die gemeinsame Farbe</label>
+          </fieldset>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+        </form>
+        <form class="card exercise" data-check="geheim">
+          <h3>Was bleibt geheim?</h3>
+          <fieldset>
+            <legend>Was muss Alice auf keinen Fall verraten?</legend>
+            <label><input type="radio" name="geheim" value="nein"> Die Grundfarbe</label>
+            <label><input type="radio" name="geheim" value="nein"> Ihre Mischung</label>
+            <label><input type="radio" name="geheim" value="ja"> Ihre geheime Farbe</label>
+            <label><input type="radio" name="geheim" value="nein"> Bobs Mischung</label>
+          </fieldset>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+        </form>
+        <form class="card exercise" data-check="zuviel">
+          <h3>Eves Trick</h3>
+          <fieldset>
+            <legend>Eve mischt die beiden Mischungen von der Leitung zusammen. Warum bekommt sie nicht die gemeinsame Farbe?</legend>
+            <label><input type="radio" name="zuviel" value="nein"> Weil die Mischungen auf der Leitung verändert werden</label>
+            <label><input type="radio" name="zuviel" value="ja"> Weil in ihrer Mischung die Grundfarbe doppelt steckt</label>
+            <label><input type="radio" name="zuviel" value="nein"> Weil sie die Mischungen in der falschen Reihenfolge mischt</label>
+          </fieldset>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+        </form>
+        <form class="card exercise" data-check="wozu">
+          <h3>Und dann?</h3>
+          <fieldset>
+            <legend>Alice und Bob haben jetzt eine gemeinsame Farbe. Wofür benutzen sie sie?</legend>
+            <label><input type="radio" name="wozu" value="nein"> Sie schicken sie als Nachricht an Eve</label>
+            <label><input type="radio" name="wozu" value="ja"> Als Schlüssel für ein symmetrisches Verfahren</label>
+            <label><input type="radio" name="wozu" value="nein"> Gar nicht, die Farbe ist schon die Nachricht</label>
+          </fieldset>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Von Farben zu Zahlen</h2>
+      <p>Die Farben sind nur ein Bild für die Idee. Wirklich schützen würden sie nicht: Mit genug Geduld könnte Eve Farbproben mischen, bis sie eine Mischung nachgemacht hat. Diffie und Hellman haben deshalb statt Farben <strong>Zahlen</strong> verwendet. Das Mischen ist dort eine Rechnung, die leicht auszuführen ist, die man aber kaum rückwärts lösen kann.</p>
+      <p>Für diese Rechnung brauchst du das <strong>Rechnen mit Rest</strong>, auch Modulo-Rechnen genannt. Das lernst du als Nächstes. Danach führst du den echten Diffie-Hellman-Schlüsselaustausch mit einem Partner selbst durch.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>
