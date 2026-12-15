@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gartenzaun-Verfahren | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="gartenzaun.js" defer></script>
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 9</a></li><li><a href="index.html">Kryptologie</a></li><li><a href="gartenzaun.html" aria-current="page">Gartenzaun-Verfahren</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Gartenzaun-Verfahren</h1><p>Wie wird aus einem Text ein Zickzack, und aus dem Zickzack ein Geheimtext?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#prinzip">So funktioniert es</a>
+      <a href="#werkzeug">Gartenzaun-Werkzeug</a>
+      <a href="#aufgaben">Aufgaben</a>
+    </nav>
+    <section class="card" id="prinzip">
+      <h2>So funktioniert es</h2>
+      <p>Wie beim <a href="pfluegen.html">Pflügen</a> bleiben beim Gartenzaun-Verfahren alle Buchstaben erhalten, nur ihre Reihenfolge ändert sich. Es ist also ebenfalls eine <strong>Transposition</strong>.</p>
+      <p>Der <strong>Schlüssel</strong> ist die Anzahl der Zeilen.</p>
+      <ol>
+        <li>Schreibe den Klartext ohne Leerzeichen im Zickzack auf: Der erste Buchstabe kommt in Zeile 1, der nächste in Zeile 2 und so weiter bis zur untersten Zeile. Dann geht es wieder nach oben, dann wieder nach unten. Jeder Buchstabe bekommt eine eigene Spalte.</li>
+        <li>Lies die Buchstaben Zeile für Zeile von links nach rechts aus: zuerst alle aus Zeile 1, dann alle aus Zeile 2 und so weiter.</li>
+      </ol>
+      <p>Bei zwei Zeilen wechseln die Buchstaben einfach zwischen oben und unten, wie die Latten eines Gartenzauns. Daher hat das Verfahren seinen Namen.</p>
+      <p>Im Beispiel verschlüsseln wir <code>TREFFEN UM ACHT</code> mit Schlüssel 3:</p>
+      <div class="pfluegen-beispiel">
+        <table class="gartenzaun-tabelle">
+          <tbody>
+            <tr><th scope="row">Zeile 1</th><td class="belegt">T</td><td></td><td></td><td></td><td class="belegt">F</td><td></td><td></td><td></td><td class="belegt">M</td><td></td><td></td><td></td><td class="belegt">T</td></tr>
+            <tr><th scope="row">Zeile 2</th><td></td><td class="belegt">R</td><td></td><td class="belegt">F</td><td></td><td class="belegt">E</td><td></td><td class="belegt">U</td><td></td><td class="belegt">A</td><td></td><td class="belegt">H</td><td></td></tr>
+            <tr><th scope="row">Zeile 3</th><td></td><td></td><td class="belegt">E</td><td></td><td></td><td></td><td class="belegt">N</td><td></td><td></td><td></td><td class="belegt">C</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Zeile 1 ergibt <code>TFMT</code>, Zeile 2 ergibt <code>RFEUAH</code> und Zeile 3 ergibt <code>ENC</code>.</p>
+      <div class="example"><code>TREFFENUMACHT</code><span>↓</span><code>TFMTRFEUAHENC</code></div>
+      <p>Anders als beim Pflügen wird nichts aufgefüllt. Der Geheimtext ist genauso lang wie der Klartext.</p>
+      <p>Zum <strong>Entschlüsseln</strong> zeichnest du zuerst den Zickzack mit leeren Kästchen, so viele, wie der Geheimtext Buchstaben hat. Dann füllst du Zeile 1 von links nach rechts mit den ersten Buchstaben des Geheimtexts, danach Zeile 2 mit den nächsten und so weiter. Zum Schluss liest du den Zickzack von links nach rechts.</p>
+      <p>Für unsere Beispiele und Aufgaben verwenden wir A bis Z. Das Werkzeug entfernt Leerzeichen, Satzzeichen und Ziffern. Aus Ä, Ö, Ü wird AE, OE, UE und aus ß wird SS.</p>
+    </section>
+    <section class="card" id="werkzeug">
+      <h2>Gartenzaun-Werkzeug</h2>
+      <p>Schreibe einen Text in das passende Feld und wähle einen Schlüssel. „Verschlüsseln“ füllt das Geheimtextfeld, „Entschlüsseln“ das Klartextfeld. Unten siehst du den passenden Zickzack.</p>
+      <noscript><p>Aktiviere JavaScript, um das Werkzeug und die Antwortprüfung zu nutzen.</p></noscript>
+      <div class="controls">
+        <label for="schluessel">Schlüssel: Zeilenzahl (2–8)<input id="schluessel" type="number" min="2" max="8" step="1" value="3" required></label>
+      </div>
+      <p id="key-error" role="status" hidden>Gib eine ganze Zahl von 2 bis 8 ein.</p>
+      <div class="caesar-felder">
+        <div>
+          <label for="klartext">Klartext</label>
+          <textarea id="klartext" rows="4">TREFFEN UM ACHT</textarea>
+          <button id="verschluesseln" type="button">Verschlüsseln</button>
+        </div>
+        <div>
+          <label for="geheimtext">Geheimtext</label>
+          <textarea id="geheimtext" rows="4">TFMTRFEUAHENC</textarea>
+          <button id="entschluesseln" type="button">Entschlüsseln</button>
+        </div>
+      </div>
+      <p id="text-hinweis" class="feedback" role="status"></p>
+      <details open>
+        <summary>Zickzack</summary>
+        <div class="pfluegen-beispiel" id="zaun-ausgabe" aria-live="polite"></div>
+      </details>
+    </section>
+    <section id="aufgaben">
+      <h2>Aufgaben</h2>
+      <p>Probiere es zuerst von Hand mit Kästchenpapier. Mit dem Werkzeug kannst du anschließend deinen Lösungsweg nachvollziehen.</p>
+      <div class="practice">
+        <form class="card exercise" data-check="encrypt">
+          <h3>Verschlüsseln</h3>
+          <p>Verschlüssele <code>GARTENZAUN</code> mit Schlüssel 2.</p>
+          <label for="antwort-1">Geheimtext</label>
+          <div class="answer"><input id="antwort-1" type="text" required autocomplete="off" spellcheck="false"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Bei zwei Zeilen kommen der 1., 3., 5., … Buchstabe nach oben und der 2., 4., 6., … nach unten.</p></details>
+        </form>
+        <form class="card exercise" data-check="decrypt">
+          <h3>Entschlüsseln</h3>
+          <p>Entschlüssele <code>SUECLESLHS</code> mit Schlüssel 3.</p>
+          <label for="antwort-2">Klartext</label>
+          <div class="answer"><input id="antwort-2" type="text" required autocomplete="off" spellcheck="false"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Bei 10 Buchstaben und 3 Zeilen stehen 3 Buchstaben in Zeile 1, 5 in Zeile 2 und 2 in Zeile 3. Also gehören <code>SUE</code> in Zeile 1, <code>CLESL</code> in Zeile 2 und <code>HS</code> in Zeile 3.</p></details>
+        </form>
+        <form class="card exercise" data-check="crack">
+          <h3>Geheimtext knacken</h3>
+          <p><code>VLLEHUENRCESSS</code> wurde mit dem Gartenzaun-Verfahren verschlüsselt, der Schlüssel ist unbekannt. Finde Schlüssel und Klartext.</p>
+          <div class="text-grid">
+            <label for="antwort-3">Schlüssel (2–8)<input id="antwort-3" type="number" min="2" max="8" step="1" required></label>
+            <label for="antwort-4">Klartext<input id="antwort-4" type="text" required autocomplete="off" spellcheck="false"></label>
+          </div>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Trage den Geheimtext im Werkzeug ein. Probiere die Zeilenzahlen der Reihe nach und klicke jeweils auf „Entschlüsseln“, bis du ein deutsches Wort erkennst.</p></details>
+        </form>
+        <form class="card exercise" data-check="count">
+          <h3>Buchstaben zählen</h3>
+          <p>Ein Klartext mit 10 Buchstaben wird mit Schlüssel 3 verschlüsselt. Wie viele Buchstaben stehen in Zeile 1?</p>
+          <label for="antwort-5">Anzahl der Buchstaben</label>
+          <div class="answer"><input id="antwort-5" type="number" min="0" step="1" required><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Nach wie vielen Buchstaben ist der Zickzack wieder in Zeile 1 angekommen?</p></details>
+        </form>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Wie sicher ist das Gartenzaun-Verfahren?</h2>
+      <p>Auch hier bleiben alle Buchstaben erhalten. Die Buchstabenhäufigkeit im Geheimtext sieht deshalb aus wie bei einem normalen deutschen Text, und man erkennt sofort, dass eine Transposition verwendet wurde.</p>
+      <p>Der Schlüsselraum ist sehr klein. Mehr Zeilen, als der Text Buchstaben hat, ergeben keinen Sinn. Bei einem Geheimtext mit 14 Buchstaben gibt es also nur 12 sinnvolle Schlüssel, nämlich 2 bis 13. Wer den Schlüssel nicht kennt, probiert einfach alle Zeilenzahlen aus, genau wie beim <a href="caesar-verfahren.html">Caesar-Verfahren</a>.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

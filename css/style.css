@@ -454,3 +454,9 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .pfluegen-tabelle tr > :nth-last-child(odd) { background: #eaf5f4; }
 .pfluegen-tabelle th:nth-last-child(odd) { background: #cce9e7; }
 .pfluegen-tabelle .fuell { color: #903b18; }
+
+.gartenzaun-tabelle { border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 1.1rem; }
+.gartenzaun-tabelle :is(th, td) { border: 1px solid var(--border); padding: .15rem .3rem; text-align: center; min-width: 1.7rem; height: 2rem; }
+.gartenzaun-tabelle th { background: #edf5f5; font-size: .9rem; font-family: system-ui, sans-serif; text-align: left; white-space: nowrap; padding-inline: .5rem; }
+.gartenzaun-tabelle td { background: white; }
+.gartenzaun-tabelle td.belegt { background: #cce9e7; font-weight: 600; }
