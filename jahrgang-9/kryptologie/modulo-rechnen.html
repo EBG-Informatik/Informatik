@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rechnen mit Rest | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="modulo-rechnen.js" defer></script>
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 9</a></li><li><a href="index.html">Kryptologie</a></li><li><a href="modulo-rechnen.html" aria-current="page">Rechnen mit Rest</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Rechnen mit Rest</h1><p>Warum ist 10 + 5 manchmal 3? Lerne das Modulo-Rechnen kennen, die Rechenart hinter dem Diffie-Hellman-Schlüsselaustausch.</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#uhr">Rechnen auf der Uhr</a>
+      <a href="#modulo">Was bedeutet mod?</a>
+      <a href="#modulo-uhr">Modulo-Uhr</a>
+      <a href="#potenzen">Potenzen mit Rest</a>
+      <a href="#rueckwaerts">Rückwärts raten</a>
+      <a href="#aufgaben">Aufgaben</a>
+    </nav>
+
+    <section class="card" id="uhr">
+      <h2>Rechnen auf der Uhr</h2>
+      <p>Es ist 10 Uhr. Wie spät ist es in 5 Stunden? Natürlich nicht 15 Uhr, wenn du auf eine Uhr mit 12 Stunden schaust: Der Zeiger geht über die 12 hinaus und fängt wieder von vorn an. Er zeigt <strong>3 Uhr</strong>.</p>
+      <div class="example"><code>10 + 5 = 15</code><span>↓ eine volle Runde (12) abziehen</span><code>15 − 12 = 3</code></div>
+      <p>Auf der Uhr zählen also nur die Zahlen von 0 bis 11. Alles, was darüber hinausgeht, sind volle Runden, und volle Runden ändern die Zeigerstellung nicht. Übrig bleibt der <strong>Rest</strong>.</p>
+      <p>Dieses Rechnen kennst du schon aus dem <a href="caesar-verfahren.html">Caesar-Verfahren</a>: Nach Z zählst du wieder bei A weiter. Das Alphabet ist eine Uhr mit 26 Stellen.</p>
+    </section>
+
+    <section class="card" id="modulo">
+      <h2>Was bedeutet mod?</h2>
+      <p>Teilst du eine Zahl mit Rest, bleibt ein Rest übrig. Genau dieser Rest ist das Ergebnis des Modulo-Rechnens. Man schreibt dafür <strong>mod</strong>.</p>
+      <div class="example"><code>17 : 5 = 3 Rest 2</code><span>↓ also</span><code>17 mod 5 = 2</code></div>
+      <p>Man liest das „17 modulo 5 ist 2“. Die Zahl hinter mod heißt <strong>Modul</strong>. Sie gibt an, wie viele Stellen die Uhr hat. Der Rest liegt immer zwischen 0 und Modul − 1.</p>
+      <dl class="begriffe">
+        <dt>a mod n</dt><dd>Der Rest, der übrig bleibt, wenn du a durch n teilst. Beispiel: 17 mod 5 = 2, denn 17 = 3 · 5 + 2.</dd>
+        <dt>Modul</dt><dd>Die Zahl n hinter mod. Auf einer Uhr mit n Stellen stehen die Zahlen 0 bis n − 1.</dd>
+        <dt>Rest 0</dt><dd>Geht die Teilung auf, ist der Rest 0. Beispiel: 15 mod 5 = 0. Der Zeiger steht dann genau wieder am Anfang.</dd>
+      </dl>
+      <p>Beim Caesar-Verfahren mit A = 0, B = 1, …, Z = 25 wird aus X (23) mit Schlüssel 3 also (23 + 3) mod 26 = 26 mod 26 = 0, das ist A.</p>
+    </section>
+
+    <section class="card" id="modulo-uhr">
+      <h2>Modulo-Uhr</h2>
+      <p>Wähle eine Zahl und ein Modul. Der Zeiger startet bei 0 und läuft so viele Schritte, wie die Zahl angibt. Wo er stehen bleibt, liest du den Rest ab.</p>
+      <noscript><p>Aktiviere JavaScript, um die Modulo-Uhr, die Tabellen und die Antwortprüfung zu nutzen.</p></noscript>
+      <form class="controls" id="uhr-form">
+        <label for="uhr-zahl">Zahl (0–200)<input id="uhr-zahl" type="number" min="0" max="200" step="1" value="17" required></label>
+        <label for="uhr-modul">Modul (2–26)<input id="uhr-modul" type="number" min="2" max="26" step="1" value="5" required></label>
+        <button id="uhr-start">Zeiger laufen lassen</button>
+      </form>
+      <p id="uhr-fehler" class="feedback" data-result="retry" role="status"></p>
+      <div class="modulo-uhr-bereich">
+        <svg id="uhr-bild" class="modulo-uhr" viewBox="-120 -120 240 240" role="img" aria-label="Uhr mit den Stellen 0 bis Modul minus 1"></svg>
+        <div class="modulo-uhr-anzeige">
+          <p>Schritte: <strong id="uhr-schritte">0</strong></p>
+          <p>Volle Runden: <strong id="uhr-runden">0</strong></p>
+          <p class="modulo-rechnung" id="uhr-rechnung" aria-live="polite">&nbsp;</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="potenzen">
+      <h2>Potenzen mit Rest</h2>
+      <p>Für den Diffie-Hellman-Schlüsselaustausch rechnet man nicht mit Plus, sondern mit <strong>Potenzen</strong>: Eine Grundzahl g wird x-mal mit sich selbst malgenommen, und vom Ergebnis nimmt man den Rest modulo p.</p>
+      <div class="example"><code>3⁴ = 3 · 3 · 3 · 3 = 81</code><span>↓</span><code>3⁴ mod 7 = 81 mod 7 = 4</code></div>
+      <p>Die Potenzen werden schnell riesig. Zum Glück musst du sie nie ganz ausrechnen: Du nimmst einfach das letzte Ergebnis, multiplizierst es mit g und nimmst davon wieder den Rest. So bleiben alle Zahlen kleiner als p.</p>
+      <div class="example"><code>3¹ mod 7 = 3</code><code>3 · 3 = 9 → 9 mod 7 = 2</code><code>2 · 3 = 6 → 6 mod 7 = 6</code><code>6 · 3 = 18 → 18 mod 7 = 4</code></div>
+      <p>Probiere verschiedene Grundzahlen und Moduln aus. Achte auf die letzte Spalte: Die Reste springen wild hin und her.</p>
+      <form class="controls" id="potenz-form">
+        <label for="potenz-g">Grundzahl g (2–20)<input id="potenz-g" type="number" min="2" max="20" step="1" value="3" required></label>
+        <label for="potenz-p">Modul p (3–50)<input id="potenz-p" type="number" min="3" max="50" step="1" value="7" required></label>
+        <button>Tabelle zeigen</button>
+      </form>
+      <p id="potenz-fehler" class="feedback" data-result="retry" role="status"></p>
+      <div class="quadrat-scroll">
+        <table class="potenz-tabelle" id="potenz-tabelle">
+          <thead><tr><th scope="col">x</th><th scope="col">g<sup>x</sup></th><th scope="col">Rechenschritt</th><th scope="col">g<sup>x</sup> mod p</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="rueckwaerts">
+      <h2>Rückwärts raten</h2>
+      <p>Vorwärts ist die Rechnung leicht: Du kennst g, x und p und rechnest g<sup>x</sup> mod p aus. Jetzt geht es andersherum. Du kennst nur das Ergebnis. Welcher Exponent x steckt dahinter?</p>
+      <p class="modulo-raetsel" id="raetsel-text" aria-live="polite">&nbsp;</p>
+      <form class="answer" id="raetsel-form">
+        <label for="raetsel-x">x =<input id="raetsel-x" type="number" min="1" step="1" required></label>
+        <button>Prüfen</button>
+        <button type="button" id="raetsel-neu">Neues Rätsel</button>
+      </form>
+      <p id="raetsel-meldung" class="feedback" role="status"></p>
+      <p>Bei kleinen Moduln kannst du alle Exponenten durchprobieren. Es gibt aber keinen bekannten Trick, der deutlich schneller ist. Diffie-Hellman verwendet deshalb Moduln mit über 600 Stellen. Dann reicht die Zeit aller Computer der Welt nicht, um alle Exponenten auszuprobieren. Die Potenz mit Rest ist eine <strong>Einwegfunktion</strong>, genau wie das Farbenmischen.</p>
+    </section>
+
+    <section id="aufgaben">
+      <h2>Aufgaben</h2>
+      <p>Rechne zuerst im Kopf oder auf Papier. Mit der Modulo-Uhr und der Potenztabelle kannst du anschließend nachprüfen.</p>
+      <div class="practice">
+        <form class="card exercise" data-check="rest">
+          <h3>Rest bestimmen</h3>
+          <p>Berechne <code>23 mod 5</code>.</p>
+          <label for="antwort-rest">Ergebnis</label>
+          <div class="answer"><input id="antwort-rest" type="number" min="0" step="1" required><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Wie oft passt 5 in 23? Was bleibt übrig?</p></details>
+        </form>
+        <form class="card exercise" data-check="uhr">
+          <h3>Rechnen mit der Uhrzeit</h3>
+          <p>Es ist 9 Uhr. Wie spät ist es in 30 Stunden? Gib die Uhrzeit auf einer 24-Stunden-Uhr an.</p>
+          <label for="antwort-uhr">Uhrzeit (volle Stunde)</label>
+          <div class="answer"><input id="antwort-uhr" type="number" min="0" max="23" step="1" required><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Berechne (9 + 30) mod 24.</p></details>
+        </form>
+        <form class="card exercise" data-check="caesar">
+          <h3>Caesar mit mod</h3>
+          <p>Mit A = 0, B = 1, …, Z = 25 hat W die Nummer 22. Verschlüssele W mit Schlüssel 7. Rechne dazu (22 + 7) mod 26.</p>
+          <label for="antwort-caesar">Geheimtextbuchstabe</label>
+          <div class="answer"><input id="antwort-caesar" type="text" maxlength="1" required autocomplete="off" spellcheck="false"><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>22 + 7 = 29. Ziehe eine volle Runde ab und suche den Buchstaben mit dieser Nummer.</p></details>
+        </form>
+        <form class="card exercise" data-check="potenz">
+          <h3>Potenz mit Rest</h3>
+          <p>Berechne <code>2⁶ mod 11</code>.</p>
+          <label for="antwort-potenz">Ergebnis</label>
+          <div class="answer"><input id="antwort-potenz" type="number" min="0" step="1" required><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>2⁶ = 64. Wie oft passt 11 in 64?</p></details>
+        </form>
+        <form class="card exercise" data-check="logarithmus">
+          <h3>Den Exponenten finden</h3>
+          <p>Für welches x zwischen 1 und 6 gilt <code>3<sup>x</sup> mod 7 = 5</code>?</p>
+          <label for="antwort-logarithmus">x</label>
+          <div class="answer"><input id="antwort-logarithmus" type="number" min="1" max="6" step="1" required><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Rechne der Reihe nach 3¹, 3², 3³, … jeweils mod 7. Du kannst die Werte in der Potenztabelle prüfen.</p></details>
+        </form>
+        <form class="card exercise" data-check="einweg">
+          <h3>Warum ist das sicher?</h3>
+          <fieldset>
+            <legend>Warum eignet sich g<sup>x</sup> mod p für einen Schlüsselaustausch?</legend>
+            <label><input type="radio" name="einweg" value="nein"> Weil man das Ergebnis nicht ausrechnen kann</label>
+            <label><input type="radio" name="einweg" value="ja"> Weil man das Ergebnis leicht ausrechnen, aber x daraus kaum zurückgewinnen kann</label>
+            <label><input type="radio" name="einweg" value="nein"> Weil der Rest immer 0 ist</label>
+            <label><input type="radio" name="einweg" value="nein"> Weil niemand außer Alice und Bob das Modul kennt</label>
+          </fieldset>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Wie geht es weiter?</h2>
+      <p>Jetzt hast du alles beisammen. Beim <a href="schluesselaustausch.html">Schlüsselaustausch mit Farben</a> war das Mischen die Einwegfunktion. Beim echten Diffie-Hellman-Schlüsselaustausch übernimmt diese Rolle die Potenz mit Rest: Die öffentliche Grundfarbe wird zu den öffentlichen Zahlen g und p, die geheime Farbe zu einem geheimen Exponenten.</p>
+      <p>Als Nächstes führst du den Diffie-Hellman-Schlüsselaustausch mit Zahlen selbst mit einem Partner durch.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

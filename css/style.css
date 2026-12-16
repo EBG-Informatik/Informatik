@@ -484,6 +484,24 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .exercise legend { margin-bottom: .4rem; padding: 0; }
 .exercise fieldset label { display: flex; gap: .5rem; align-items: baseline; }
 
+.modulo-uhr-bereich { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+.modulo-uhr { width: min(100%, 18rem); height: auto; }
+.modulo-uhr .uhr-rand { fill: #f3f7f8; stroke: var(--border); stroke-width: 2; }
+.modulo-uhr .uhr-stelle circle { fill: white; stroke: #839ba6; stroke-width: 1.5; }
+.modulo-uhr .uhr-stelle text { font-size: 11px; fill: #182a36; }
+.modulo-uhr .uhr-stelle.aktiv circle { fill: var(--accent); stroke: var(--accent); }
+.modulo-uhr .uhr-stelle.aktiv text { fill: white; font-weight: 700; }
+.modulo-uhr .uhr-zeiger { stroke: #903b18; stroke-width: 4; stroke-linecap: round; }
+.modulo-uhr .uhr-mitte { fill: #903b18; }
+.modulo-uhr-anzeige p { margin: .3rem 0; }
+.modulo-rechnung { font-size: 1.2rem; font-weight: 600; color: var(--accent); }
+.potenz-tabelle { border-collapse: collapse; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+.potenz-tabelle :is(th, td) { border: 1px solid var(--border); padding: .3rem .7rem; text-align: right; }
+.potenz-tabelle thead th { background: #eaf5f4; }
+.potenz-tabelle td:nth-child(3) { color: #435965; text-align: left; }
+.potenz-tabelle td:last-child { font-weight: 700; color: var(--accent); }
+.modulo-raetsel code { font-size: 1.5rem; }
+
 @media (max-width: 44rem) {
   .werkstatt { grid-template-columns: 1fr; }
 }
