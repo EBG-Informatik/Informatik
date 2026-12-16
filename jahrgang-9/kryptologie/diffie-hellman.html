@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diffie-Hellman mit Zahlen | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="diffie-hellman.js" defer></script>
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 9</a></li><li><a href="index.html">Kryptologie</a></li><li><a href="diffie-hellman.html" aria-current="page">Diffie-Hellman mit Zahlen</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Diffie-Hellman mit Zahlen</h1><p>Aus Farben werden Zahlen: So einigen sich Alice und Bob wirklich auf einen geheimen Schlüssel.</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#farben-zahlen">Von Farben zu Zahlen</a>
+      <a href="#ablauf">Der Ablauf</a>
+      <a href="#werkstatt">Zahlen-Werkstatt</a>
+      <a href="#partner">Mit einem Partner</a>
+      <a href="#aufgaben">Aufgaben</a>
+    </nav>
+
+    <section class="card" id="farben-zahlen">
+      <h2>Von Farben zu Zahlen</h2>
+      <p>Beim <a href="schluesselaustausch.html">Schlüsselaustausch mit Farben</a> war das Mischen die Einwegfunktion. Jetzt übernimmt diese Rolle die <a href="modulo-rechnen.html">Potenz mit Rest</a>. Jeder Teil des Farbenspiels hat ein Gegenstück aus Zahlen:</p>
+      <div class="quadrat-scroll">
+        <table class="potenz-tabelle dh-vergleich">
+          <thead><tr><th scope="col">Mit Farben</th><th scope="col">Mit Zahlen</th><th scope="col">Wer kennt es?</th></tr></thead>
+          <tbody>
+            <tr><td>Grundfarbe</td><td>Modul <strong>p</strong> und Grundzahl <strong>g</strong></td><td>alle, auch Eve</td></tr>
+            <tr><td>geheime Farbe</td><td>geheime Zahl <strong>a</strong> (Alice) bzw. <strong>b</strong> (Bob)</td><td>nur die Person selbst</td></tr>
+            <tr><td>Mischung</td><td><strong>A = g<sup>a</sup> mod p</strong> bzw. <strong>B = g<sup>b</sup> mod p</strong></td><td>alle, auch Eve</td></tr>
+            <tr><td>gemeinsame Farbe</td><td>Schlüssel <strong>K</strong></td><td>nur Alice und Bob</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="ablauf">
+      <h2>Der Ablauf</h2>
+      <ol>
+        <li>Alice und Bob einigen sich öffentlich auf ein Modul <strong>p</strong> und eine Grundzahl <strong>g</strong>. Beispiel: p = 23 und g = 5. Eve hört mit.</li>
+        <li>Jeder wählt heimlich eine <strong>geheime Zahl</strong>. Alice wählt a = 6, Bob wählt b = 15.</li>
+        <li>Jeder rechnet seine öffentliche Zahl aus und schickt sie über die Leitung:
+          <div class="example"><code>Alice: A = 5⁶ mod 23 = 8</code><code>Bob: B = 5¹⁵ mod 23 = 19</code></div>
+        </li>
+        <li>Jeder nimmt die Zahl des anderen und rechnet sie hoch seine eigene geheime Zahl:
+          <div class="example"><code>Alice: K = 19⁶ mod 23 = 2</code><code>Bob: K = 8¹⁵ mod 23 = 2</code></div>
+        </li>
+      </ol>
+      <p>Beide erhalten <strong>denselben Schlüssel K = 2</strong>. Das liegt daran, dass in beiden Rechnungen dasselbe steckt: g wird einmal mit a und einmal mit b hochgenommen. Ob zuerst mit a oder zuerst mit b, spielt keine Rolle, genau wie die Reihenfolge beim Farbenmischen.</p>
+      <div class="example"><code>(g<sup>b</sup>)<sup>a</sup> = g<sup>b·a</sup> = g<sup>a·b</sup> = (g<sup>a</sup>)<sup>b</sup></code></div>
+      <p>Eve kennt p = 23, g = 5, A = 8 und B = 19. Um K auszurechnen, bräuchte sie a oder b. Dafür müsste sie die Potenz mit Rest rückwärts lösen, und das geht nur durch Ausprobieren.</p>
+    </section>
+
+    <section class="card" id="werkstatt">
+      <h2>Zahlen-Werkstatt</h2>
+      <p>Spiele den Austausch mit eigenen Zahlen durch. Du übernimmst die Rolle von Alice und von Bob. In der Mitte siehst du, was über die Leitung geht und damit auch, was Eve sieht.</p>
+      <noscript><p>Aktiviere JavaScript, um die Werkstatt, den Potenzrechner und die Antwortprüfung zu nutzen.</p></noscript>
+      <div class="controls">
+        <label for="dh-zahlen">Öffentliche Zahlen
+          <select id="dh-zahlen">
+            <option value="23,5">p = 23, g = 5</option>
+            <option value="29,2">p = 29, g = 2</option>
+            <option value="47,5">p = 47, g = 5</option>
+            <option value="101,2">p = 101, g = 2</option>
+            <option value="1009,11">p = 1009, g = 11</option>
+          </select>
+        </label>
+      </div>
+      <div class="werkstatt">
+        <div class="werkstatt-spalte">
+          <h3>Alice</h3>
+          <p class="werkstatt-schritt">1. Geheime Zahl a</p>
+          <input id="dh-a" class="dh-geheim" type="number" min="2" step="1" value="6" aria-label="Geheime Zahl a von Alice">
+          <p class="werkstatt-schritt">2. A = g<sup>a</sup> mod p</p>
+          <p class="dh-zahl" id="dh-A" data-leer="true">?</p>
+          <p class="werkstatt-schritt">3. K = B<sup>a</sup> mod p</p>
+          <p class="dh-zahl gross" id="dh-K-alice" data-leer="true">?</p>
+        </div>
+        <div class="werkstatt-spalte leitung">
+          <h3>Leitung <small>(Eve sieht alles)</small></h3>
+          <p class="werkstatt-schritt">Öffentliche Zahlen</p>
+          <p class="dh-zahl" id="dh-oeffentlich">p = 23, g = 5</p>
+          <p class="werkstatt-schritt">Verschickte Zahlen</p>
+          <p class="dh-zahl" id="dh-leitung" data-leer="true">?</p>
+          <p class="werkstatt-schritt">4. Was kann Eve tun?</p>
+          <p class="dh-eve" id="dh-eve" data-leer="true">?</p>
+        </div>
+        <div class="werkstatt-spalte">
+          <h3>Bob</h3>
+          <p class="werkstatt-schritt">1. Geheime Zahl b</p>
+          <input id="dh-b" class="dh-geheim" type="number" min="2" step="1" value="15" aria-label="Geheime Zahl b von Bob">
+          <p class="werkstatt-schritt">2. B = g<sup>b</sup> mod p</p>
+          <p class="dh-zahl" id="dh-B" data-leer="true">?</p>
+          <p class="werkstatt-schritt">3. K = A<sup>b</sup> mod p</p>
+          <p class="dh-zahl gross" id="dh-K-bob" data-leer="true">?</p>
+        </div>
+      </div>
+      <div class="werkstatt-knoepfe">
+        <button id="dh-schritt-senden" type="button">2. Ausrechnen und verschicken</button>
+        <button id="dh-schritt-schluessel" type="button">3. Schlüssel ausrechnen</button>
+        <button id="dh-schritt-eve" type="button">4. Was kann Eve tun?</button>
+      </div>
+      <p id="dh-meldung" class="werkstatt-meldung" role="status"></p>
+    </section>
+
+    <section class="card" id="partner">
+      <h2>Mit einem Partner</h2>
+      <p>Jetzt wird es ernst: Vereinbare mit deinem Partner einen Schlüssel, ohne die geheimen Zahlen zu verraten. Eure Mitschüler spielen Eve und dürfen alles mitlesen, was ihr aufschreibt oder laut sagt.</p>
+      <ol>
+        <li>Einigt euch laut auf <strong>p = 29</strong> und <strong>g = 2</strong>.</li>
+        <li>Jeder wählt heimlich eine geheime Zahl zwischen 2 und 27 und schreibt sie verdeckt auf.</li>
+        <li>Jeder rechnet mit dem Potenzrechner seine öffentliche Zahl g<sup>geheim</sup> mod p aus und sagt sie laut.</li>
+        <li>Jeder rechnet mit der Zahl des Partners: Zahl des Partners<sup>eigene geheime Zahl</sup> mod p. Das ist euer Schlüssel K.</li>
+        <li>Vergleicht K, ohne es laut zu sagen, zum Beispiel indem jeder es auf einen Zettel schreibt und ihr die Zettel kurz aufdeckt.</li>
+        <li>Verschlüsselt mit K als Schlüssel ein Wort mit dem <a href="caesar-verfahren.html">Caesar-Verfahren</a> und gebt es dem Partner. Kann er es entschlüsseln? Kann Eve es?</li>
+      </ol>
+      <h3>Potenzrechner</h3>
+      <form class="controls" id="rechner-form">
+        <label for="rechner-basis">Basis<input id="rechner-basis" type="number" min="0" max="100000" step="1" value="2" required></label>
+        <label for="rechner-exponent">Exponent<input id="rechner-exponent" type="number" min="0" max="100000" step="1" value="5" required></label>
+        <label for="rechner-modul">Modul<input id="rechner-modul" type="number" min="2" max="100000" step="1" value="29" required></label>
+        <button>Ausrechnen</button>
+      </form>
+      <p class="modulo-rechnung" id="rechner-ergebnis" role="status">&nbsp;</p>
+    </section>
+
+    <section id="aufgaben">
+      <h2>Aufgaben</h2>
+      <p>Rechne zuerst selbst. Mit dem Potenzrechner kannst du anschließend nachprüfen.</p>
+      <div class="practice">
+        <form class="card exercise" data-check="oeffentlich">
+          <h3>Alices öffentliche Zahl</h3>
+          <p>Alice und Bob verwenden p = 11 und g = 2. Alice wählt die geheime Zahl a = 4. Welche Zahl A schickt sie an Bob?</p>
+          <label for="antwort-oeffentlich">A</label>
+          <div class="answer"><input id="antwort-oeffentlich" type="number" min="0" step="1" required><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Berechne 2⁴ mod 11.</p></details>
+        </form>
+        <form class="card exercise" data-check="schluessel">
+          <h3>Den Schlüssel berechnen</h3>
+          <p>Bob schickt Alice die Zahl B = 8. Welchen Schlüssel K berechnet Alice mit ihrer geheimen Zahl a = 4 und p = 11?</p>
+          <label for="antwort-schluessel">K</label>
+          <div class="answer"><input id="antwort-schluessel" type="number" min="0" step="1" required><button>Prüfen</button></div>
+          <p class="feedback" role="status"></p>
+          <details><summary>Tipp</summary><p>Berechne 8⁴ mod 11. Du kannst Schritt für Schritt rechnen: 8 · 8 = 64, davon den Rest mod 11, dann wieder mal 8 …</p></details>
+        </form>
+        <form class="card exercise" data-check="probe">
+          <h3>Die Probe</h3>
+          <p>Bobs geheime Zahl war b = 3. Rechne nach, ob Bob denselben Schlüssel erhält. Welche Rechnung muss Bob ausführen?</p>
+          <fieldset>
+            <legend>Bob rechnet …</legend>
+            <label><input type="radio" name="probe" value="nein"> 8³ mod 11</label>
+            <label><input type="radio" name="probe" value="ja"> 5³ mod 11</label>
+            <label><input type="radio" name="probe" value="nein"> 2³ mod 11</label>
+            <label><input type="radio" name="probe" value="nein"> 5⁴ mod 11</label>
+          </fieldset>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+        </form>
+        <form class="card exercise" data-check="eve">
+          <h3>Was weiß Eve?</h3>
+          <fieldset>
+            <legend>Welche Zahlen kennt Eve?</legend>
+            <label><input type="radio" name="eve" value="nein"> Nur p und g</label>
+            <label><input type="radio" name="eve" value="ja"> p, g, A und B</label>
+            <label><input type="radio" name="eve" value="nein"> p, g, a und b</label>
+            <label><input type="radio" name="eve" value="nein"> Alle Zahlen, auch K</label>
+          </fieldset>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+        </form>
+        <form class="card exercise" data-check="gross">
+          <h3>Warum so große Zahlen?</h3>
+          <fieldset>
+            <legend>Im Internet verwendet man für p Zahlen mit über 600 Stellen. Warum?</legend>
+            <label><input type="radio" name="gross" value="nein"> Damit Alice und Bob schneller rechnen können</label>
+            <label><input type="radio" name="gross" value="ja"> Damit Eve nicht alle geheimen Zahlen ausprobieren kann</label>
+            <label><input type="radio" name="gross" value="nein"> Weil kleine Zahlen nicht mod gerechnet werden können</label>
+          </fieldset>
+          <button>Prüfen</button>
+          <p class="feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Diffie-Hellman im Alltag</h2>
+      <p>Jedes Mal, wenn du eine Webseite mit <strong>https</strong> öffnest, eine Nachricht im Messenger schickst oder dich ins WLAN einwählst, läuft im Hintergrund ein Schlüsselaustausch nach dieser Idee ab. Dein Gerät und der Server vereinbaren in Bruchteilen einer Sekunde einen gemeinsamen Schlüssel. Mit diesem Schlüssel werden danach alle Daten mit einem schnellen <strong>symmetrischen Verfahren</strong> verschlüsselt.</p>
+      <p>Diffie-Hellman löst damit das Schlüsselaustauschproblem. Eine Nachricht verschlüsseln kann man damit aber nicht direkt. Dafür gibt es Verfahren mit einem öffentlichen und einem privaten Schlüssel, zum Beispiel das RSA-Verfahren.</p>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

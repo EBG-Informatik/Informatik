@@ -502,6 +502,15 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .potenz-tabelle td:last-child { font-weight: 700; color: var(--accent); }
 .modulo-raetsel code { font-size: 1.5rem; }
 
+.dh-geheim { width: 7rem; text-align: center; }
+#dh-zahlen { display: block; font: inherit; padding: .4rem; border: 1px solid #839ba6; border-radius: .4rem; background: white; }
+.dh-zahl, .dh-eve { margin: 0; min-height: 2.4rem; padding: .35rem .7rem; border-radius: .5rem; background: #eaf5f4; font-variant-numeric: tabular-nums; }
+.dh-zahl.gross { font-size: 1.25rem; }
+.dh-eve { background: #fbeee6; font-size: .9rem; }
+:is(.dh-zahl, .dh-eve)[data-leer="true"] { background: repeating-linear-gradient(45deg, #f3f7f8 0 6px, #e3ebee 6px 12px); color: #8aa0ab; }
+.dh-vergleich td { text-align: left; }
+.dh-vergleich td:last-child { font-weight: 400; color: #435965; }
+#ablauf .example { margin-block: .5rem; }
 @media (max-width: 44rem) {
   .werkstatt { grid-template-columns: 1fr; }
 }
