@@ -90,7 +90,7 @@
           <thead><tr><th>Signatur in der Klassenkarte</th><th>Bedeutung</th><th>Passende Nachricht</th></tr></thead>
           <tbody>
             <tr><td><code>weiterschalten()</code></td><td>Auftrag ohne Parameter</td><td><code>ampel1.weiterschalten()</code></td></tr>
-            <tr><td><code>farbeSetzen(pFarbe: Text)</code></td><td>Auftrag mit einem Parameter vom Typ Text</td><td><code>ampel1.farbeSetzen("gruen")</code></td></tr>
+            <tr><td><code>setzeFarbe(pFarbe: Text)</code></td><td>Auftrag mit einem Parameter vom Typ Text</td><td><code>ampel1.setzeFarbe("gruen")</code></td></tr>
             <tr><td><code>gibFarbe(): Text</code></td><td>Anfrage, liefert einen Text</td><td><code>ampel1.gibFarbe()</code> liefert <code>"gruen"</code></td></tr>
             <tr><td><code>ausleihen(pLeser: Leser, pBuch: Buch): Wahrheitswert</code></td><td>zwei Parameter, deren Datentypen Klassen sind; liefert einen Wahrheitswert</td><td><code>theke.ausleihen(anna, buch1)</code> liefert <code>true</code></td></tr>
           </tbody>
@@ -119,7 +119,7 @@
           <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Ampel">
             <div class="objektkarte-kopf">Ampel</div>
             <ul><li>farbe: Text</li><li>standort: Text</li></ul>
-            <ul><li>weiterschalten()</li><li>farbeSetzen(pFarbe: Text)</li><li>gibFarbe(): Text</li></ul>
+            <ul><li>weiterschalten()</li><li>setzeFarbe(pFarbe: Text)</li><li>gibFarbe(): Text</li></ul>
           </div>
         </div>
       </div>
@@ -132,7 +132,7 @@
         <li>Der Klassenname ist unterstrichen oder steht im Plural, oder die Ecken sind abgerundet wie bei einer Objektkarte.</li>
         <li>In der Klassenkarte stehen Attributwerte wie <code>titel = "Momo"</code>. Werte gehören in die Objektkarte, in die Klassenkarte gehören Datentypen.</li>
         <li>Der Rückgabetyp fehlt bei einer Anfrage, oder ein Auftrag bekommt einen Rückgabetyp, obwohl er nichts zurückgibt.</li>
-        <li>Bei Parametern fehlt der Datentyp, zum Beispiel <code>farbeSetzen(pFarbe)</code>.</li>
+        <li>Bei Parametern fehlt der Datentyp, zum Beispiel <code>setzeFarbe(pFarbe)</code>.</li>
         <li>Im Entwurfsdiagramm werden Datentypen einer Programmiersprache verwendet, etwa <code>int</code> oder <code>String</code>, statt <code>Zahl</code> und <code>Text</code>.</li>
       </ul>
     </section>

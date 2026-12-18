@@ -60,7 +60,7 @@
       <div class="beispiel">
         <p class="beispiel-titel">Beispiele</p>
         <ul>
-          <li><code>ampel1.farbeSetzen("gruen")</code>: Der Parameter <code>"gruen"</code> sagt, welche Farbe die Ampel zeigen soll.</li>
+          <li><code>ampel1.setzeFarbe("gruen")</code>: Der Parameter <code>"gruen"</code> sagt, welche Farbe die Ampel zeigen soll.</li>
           <li><code>anna.ausleiheHinzufuegen(buch1)</code>: Der Parameter ist hier ein Objekt. Anna erfährt so, welches Buch sie ausgeliehen hat, und kann es sich merken.</li>
           <li><code>theke.ausleihen(anna, buch1)</code>: zwei Parameter, wer leiht und was geliehen wird.</li>
         </ul>
@@ -104,7 +104,7 @@
         </table>
       </div>
       <div class="hinweis">
-        <p><strong>Konvention:</strong> Namen von Anfragen beginnen oft mit <code>gib…</code>, <code>ist…</code> oder <code>hat…</code>. Namen von Aufträgen sind meist Verben: <code>ausleihen</code>, <code>weiterschalten</code>, <code>farbeSetzen</code>.</p>
+        <p><strong>Konvention:</strong> Eine Anfrage, die den Wert eines Attributs liefert, heißt <code>gib…</code>, etwa <code>gibFarbe()</code>. Ein Auftrag, der einem Attribut einen neuen Wert gibt, heißt <code>setze…</code>, etwa <code>setzeFarbe("gruen")</code>. Anfragen, die einen Wahrheitswert liefern, beginnen mit <code>ist…</code> oder <code>hat…</code>, etwa <code>istAusgeliehen()</code>. Andere Aufträge sind Verben, die sagen, was passiert: <code>ausleihen()</code>, <code>weiterschalten()</code>.</p>
       </div>
     </section>
 
