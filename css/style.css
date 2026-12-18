@@ -590,6 +590,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .stichwoerter h3 { margin: 0 0 .3rem; color: var(--accent); }
 .stichwoerter ul { list-style: none; margin: 0; padding: 0; }
 .stichwoerter li { margin-bottom: .2rem; }
-.stichwoerter small { color: #435965; }
+.stichwoerter .stichwort { font-weight: 600; }
+.stichwoerter em { color: #435965; }
 .diagramm .beschriftung { paint-order: stroke; stroke: white; stroke-width: 5px; stroke-linejoin: round; }
 .diagramm .mono.beschriftung { font-style: normal; fill: #182a36; }

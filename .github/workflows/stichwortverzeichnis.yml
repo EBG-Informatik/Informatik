@@ -1,0 +1,45 @@
+name: Stichwortverzeichnis
+
+# Erzeugt bei jedem Push auf main die Stichwortverzeichnisse neu
+# und trägt sie als eigenen Commit nach, wenn sich etwas geändert hat.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "jahrgang-*/**"
+      - "werkzeuge/stichwortverzeichnis.py"
+      - ".github/workflows/stichwortverzeichnis.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stichwortverzeichnis
+  cancel-in-progress: false
+
+jobs:
+  erzeugen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stichwortverzeichnisse erzeugen
+        run: |
+          for ordner in jahrgang-*/; do
+            if [ -f "${ordner}stichwortverzeichnis.html" ]; then
+              python3 werkzeuge/stichwortverzeichnis.py "${ordner%/}"
+            fi
+          done
+      - name: Änderungen committen
+        run: |
+          if git diff --quiet; then
+            echo "Stichwortverzeichnisse sind aktuell."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Stichwortverzeichnis automatisch aktualisiert"
+          git push
