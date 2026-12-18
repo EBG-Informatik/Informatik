@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schleifen | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="schleifen.html" aria-current="page">Schleifen</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Schleifen</h1><p>Wie lässt man Anweisungen wiederholen, ohne sie mehrfach hinzuschreiben?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#schleife">Schleifen</a>
+      <a href="#while">while</a>
+      <a href="#for">for</a>
+      <a href="#do-while">do … while</a>
+      <a href="#auswahl">Welche Schleife?</a>
+    </nav>
+
+    <section class="card" aria-labelledby="schleife">
+      <h2 id="schleife">Schleifen</h2>
+      <dl class="begriffe">
+        <dt id="schleife-begriff">Schleife</dt><dd>Eine Kontrollstruktur, die einen Block von Anweisungen wiederholt ausführt, solange eine Bedingung erfüllt ist.</dd>
+        <dt id="schleifenbedingung">Schleifenbedingung</dt><dd>Die Bedingung, die vor oder nach jedem Durchlauf geprüft wird. Ist sie <code>true</code>, folgt ein weiterer Durchlauf, ist sie <code>false</code>, endet die Schleife.</dd>
+        <dt id="schleifenrumpf">Schleifenrumpf</dt><dd>Der Block mit den Anweisungen, die wiederholt werden.</dd>
+        <dt id="endlosschleife">Endlosschleife</dt><dd>Eine Schleife, deren Bedingung nie <code>false</code> wird. Das Programm hört dann nicht mehr auf. Im Schleifenrumpf muss sich deshalb etwas ändern, das die Bedingung irgendwann falsch macht.</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="while">
+      <h2 id="while">Kopfgesteuerte Schleife: while</h2>
+      <dl class="begriffe">
+        <dt id="while-schleife">while-Schleife</dt><dd>Eine Schleife, die ihre Bedingung <strong>vor</strong> jedem Durchlauf prüft. Ist die Bedingung schon am Anfang <code>false</code>, wird der Rumpf kein einziges Mal ausgeführt. Man nennt sie deshalb <em>kopfgesteuert</em>.</dd>
+      </dl>
+      <p>Ein Kampf zwischen zwei Trainern geht so lange, bis eines der beiden aktiven Monster besiegt ist. Wie viele Runden das dauert, weiß man vorher nicht.</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">void</span> kaempfeGegen(<span class="t">Trainer</span> pGegner) {</span><span class="zeile">    <span class="t">Monsterkarte</span> gegner = pGegner.gibAktivesMonster();</span><span class="zeile">    <span class="w">while</span> (!aktivesMonster.istBesiegt() &amp;&amp; !gegner.istBesiegt()) {</span><span class="zeile">        aktivesMonster.angreifen(gegner);</span><span class="zeile">        <span class="w">if</span> (!gegner.istBesiegt()) {</span><span class="zeile">            gegner.angreifen(aktivesMonster);</span><span class="zeile">        }</span><span class="zeile">    }</span><span class="zeile">}</span></code></pre>
+      <ul>
+        <li><strong>Zeile 2:</strong> Die lokale Variable <code>gegner</code> merkt sich das aktive Monster des anderen Trainers.</li>
+        <li><strong>Zeile 3:</strong> Die Schleife läuft, solange beide Monster nicht besiegt sind.</li>
+        <li><strong>Zeilen 4 bis 7:</strong> In jeder Runde greift zuerst das eigene Monster an. Nur wenn der Gegner danach noch steht, schlägt er zurück.</li>
+      </ul>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: Lena gegen Tim</p>
+        <p>Dravion (40 Lebenskraft, Angriffskraft 12) kämpft gegen Granitox (50, 9). Nach jeder Runde: Granitox 38, Dravion 31 · Granitox 26, Dravion 22 · Granitox 14, Dravion 13 · Granitox 2, Dravion 4 · Granitox 0. In der fünften Runde ist Granitox besiegt und schlägt nicht mehr zurück, die Schleife endet.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="for">
+      <h2 id="for">Zählschleife: for</h2>
+      <dl class="begriffe">
+        <dt id="for-schleife">for-Schleife (Zählschleife)</dt><dd>Eine Schleife mit einer Zählvariablen. Im Kopf stehen drei Teile, getrennt durch Semikolons: die Initialisierung der Zählvariablen, die Schleifenbedingung und die Änderung der Zählvariablen nach jedem Durchlauf. Sie eignet sich, wenn die Anzahl der Durchläufe vorher feststeht.</dd>
+      </dl>
+      <p>Beim Training wird die Angriffskraft eines Monsters in jeder Runde um 1 erhöht:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">void</span> trainieren(<span class="w">int</span> pRunden) {</span><span class="zeile">    <span class="w">for</span> (<span class="w">int</span> i = <span class="z">1</span>; i &lt;= pRunden; i++) {</span><span class="zeile">        angriffskraft = angriffskraft + <span class="z">1</span>;</span><span class="zeile">    }</span><span class="zeile">}</span></code></pre>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Teil im Kopf</th><th>Bedeutung</th></tr></thead>
+          <tbody>
+            <tr><td><code>int i = 1</code></td><td>einmal zu Beginn: Zählvariable <code>i</code> anlegen und mit 1 initialisieren</td></tr>
+            <tr><td><code>i &lt;= pRunden</code></td><td>vor jedem Durchlauf: Bedingung prüfen</td></tr>
+            <tr><td><code>i++</code></td><td>nach jedem Durchlauf: <code>i</code> um 1 erhöhen</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>monster1.trainieren(3)</code> führt den Rumpf für <code>i</code> = 1, 2 und 3 aus. Dravion greift danach mit 15 an. Die gleiche Wirkung hätte diese <code>while</code>-Schleife, die <code>for</code>-Schleife schreibt sie nur kürzer:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">int</span> i = <span class="z">1</span>;</span><span class="zeile"><span class="w">while</span> (i &lt;= pRunden) {</span><span class="zeile">    angriffskraft = angriffskraft + <span class="z">1</span>;</span><span class="zeile">    i++;</span><span class="zeile">}</span></code></pre>
+    </section>
+
+    <section class="card" aria-labelledby="do-while">
+      <h2 id="do-while">Fußgesteuerte Schleife: do … while</h2>
+      <dl class="begriffe">
+        <dt id="do-while-schleife">do-while-Schleife</dt><dd>Eine Schleife, die ihre Bedingung erst <strong>nach</strong> jedem Durchlauf prüft. Der Rumpf wird deshalb mindestens einmal ausgeführt. Man nennt sie <em>fußgesteuert</em>. Nach der Bedingung steht ein Semikolon.</dd>
+      </dl>
+      <p>Bei einem Würfelangriff wird gewürfelt, eine Eins gilt aber nicht und wird wiederholt. Gewürfelt werden muss also mindestens einmal:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">int</span> wuerfleAngriff() {</span><span class="zeile">    <span class="w">int</span> wurf;</span><span class="zeile">    <span class="w">do</span> {</span><span class="zeile">        wurf = (<span class="w">int</span>) (<span class="t">Math</span>.random() * <span class="z">6</span>) + <span class="z">1</span>;</span><span class="zeile">    } <span class="w">while</span> (wurf == <span class="z">1</span>);</span><span class="zeile">    <span class="w">return</span> angriffskraft + wurf;</span><span class="zeile">}</span></code></pre>
+      <p>Zeile 4 erzeugt eine zufällige ganze Zahl von 1 bis 6: <code>Math.random()</code> liefert eine Kommazahl von 0 bis unter 1, mal 6 ergibt das 0 bis unter 6, die <a href="datentypen.html#umwandlung">Typumwandlung</a> <code>(int)</code> schneidet die Nachkommastellen ab, und <code>+ 1</code> verschiebt das Ergebnis auf 1 bis 6.</p>
+    </section>
+
+    <section class="card" aria-labelledby="auswahl">
+      <h2 id="auswahl">Welche Schleife?</h2>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Schleife</th><th>Bedingung geprüft</th><th>mindestens ein Durchlauf?</th><th>typischer Einsatz</th></tr></thead>
+          <tbody>
+            <tr><td><code>while</code></td><td>vor jedem Durchlauf</td><td>nein</td><td>Anzahl der Durchläufe vorher unbekannt, etwa ein Kampf bis zum Sieg</td></tr>
+            <tr><td><code>for</code></td><td>vor jedem Durchlauf</td><td>nein</td><td>Anzahl der Durchläufe steht fest, etwa eine Anzahl Trainingsrunden</td></tr>
+            <tr><td><code>do … while</code></td><td>nach jedem Durchlauf</td><td>ja</td><td>etwas erst ausprobieren und dann prüfen, etwa würfeln, bis der Wurf gilt</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="verzweigungen.html">← Verzweigungen</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="index.html">Java →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

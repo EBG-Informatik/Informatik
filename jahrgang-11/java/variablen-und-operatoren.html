@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variablen und Operatoren | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="variablen-und-operatoren.html" aria-current="page">Variablen und Operatoren</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Variablen und Operatoren</h1><p>Wie merkt sich eine Methode Zwischenergebnisse, und wie rechnet und vergleicht man in Java?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#variablen">Lokale Variablen</a>
+      <a href="#rechnen">Rechnen</a>
+      <a href="#vergleich">Vergleichen</a>
+      <a href="#logik">Logische Operatoren</a>
+      <a href="#texte">Texte verbinden</a>
+    </nav>
+
+    <section class="card" aria-labelledby="variablen">
+      <h2 id="variablen">Lokale Variablen</h2>
+      <dl class="begriffe">
+        <dt id="variable">Variable</dt><dd>Ein benannter Speicherplatz für einen Wert eines bestimmten Datentyps. Attribute und Parameter sind besondere Variablen.</dd>
+        <dt id="lokale-variable">Lokale Variable</dt><dd>Eine Variable, die innerhalb eines Methodenrumpfs deklariert wird. Sie existiert nur, solange die Methode ausgeführt wird, und gehört nicht zum Zustand des Objekts.</dd>
+        <dt id="initialisierung">Initialisierung</dt><dd>Die erste Zuweisung eines Werts an eine Variable. Deklaration und Initialisierung kann man in einer Zeile verbinden: <code>int schaden = 12;</code>.</dd>
+        <dt id="gueltigkeitsbereich">Gültigkeitsbereich</dt><dd>Der Teil des Quelltexts, in dem ein Bezeichner benutzt werden kann. Eine lokale Variable gilt ab ihrer Deklaration bis zum Ende des Blocks, in dem sie steht.</dd>
+      </dl>
+      <p>Im folgenden Beispiel hat die Klasse <code>Monsterkarte</code> zusätzlich ein Attribut <code>private boolean selten;</code>.</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">void</span> angreifen(<span class="t">Monsterkarte</span> pZiel) {</span><span class="zeile">    <span class="w">int</span> schaden = angriffskraft;</span><span class="zeile">    <span class="w">if</span> (selten) {</span><span class="zeile">        schaden = schaden + <span class="z">5</span>;</span><span class="zeile">    }</span><span class="zeile">    pZiel.verteidigen(schaden);</span><span class="zeile">}</span></code></pre>
+      <p>Die lokale Variable <code>schaden</code> wird in Zeile 2 mit der Angriffskraft initialisiert. Seltene Karten treffen um 5 stärker (Zeile 3 bis 5, mehr zu <code>if</code> unter <a href="verzweigungen.html">Verzweigungen</a>). Nach dem Angriff ist <code>schaden</code> wieder verschwunden. Die Angriffskraft selbst hat sich nicht verändert.</p>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th></th><th>Attribut</th><th>Parameter</th><th>lokale Variable</th></tr></thead>
+          <tbody>
+            <tr><td>deklariert</td><td>im Klassenrumpf</td><td>im Methodenkopf</td><td>im Methodenrumpf</td></tr>
+            <tr><td>Wert kommt von</td><td>Konstruktor und Methoden</td><td>Argument beim Aufruf</td><td>Zuweisung in der Methode</td></tr>
+            <tr><td>existiert</td><td>solange das Objekt existiert</td><td>während des Methodenaufrufs</td><td>bis zum Ende ihres Blocks</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="rechnen">
+      <h2 id="rechnen">Rechnen</h2>
+      <dl class="begriffe">
+        <dt id="operator">Operator</dt><dd>Ein Zeichen, das aus Werten einen neuen Wert berechnet, zum Beispiel <code>+</code> oder <code>&lt;</code>.</dd>
+        <dt id="ausdruck">Ausdruck</dt><dd>Eine Verbindung aus Werten, Variablen, Methodenaufrufen und Operatoren, die einen Wert ergibt, zum Beispiel <code>lebenskraft - pAngriffskraft</code>. Jeder Ausdruck hat einen Datentyp.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Operator</th><th>Bedeutung</th><th>Beispiel</th><th>Ergebnis</th></tr></thead>
+          <tbody>
+            <tr><td><code>+</code> <code>-</code></td><td>Addition, Subtraktion</td><td><code>50 - 12</code></td><td><code>38</code></td></tr>
+            <tr><td><code>*</code></td><td>Multiplikation</td><td><code>12 * 2</code></td><td><code>24</code></td></tr>
+            <tr><td><code>/</code></td><td>Division</td><td><code>7 / 2</code> und <code>7.0 / 2</code></td><td><code>3</code> und <code>3.5</code></td></tr>
+            <tr><td><code>%</code></td><td>Rest der ganzzahligen Division</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="begriffe">
+        <dt id="ganzzahlige-division">Ganzzahlige Division</dt><dd>Werden zwei <code>int</code>-Werte geteilt, ist das Ergebnis wieder ein <code>int</code>. Die Nachkommastellen werden abgeschnitten: <code>7 / 2</code> ergibt <code>3</code>. Ist mindestens ein Wert ein <code>double</code>, wird mit Nachkommastellen gerechnet.</dd>
+        <dt id="modulo">Modulo</dt><dd>Der Operator <code>%</code> berechnet den Rest beim ganzzahligen Teilen, wie bei der <a href="../../jahrgang-9/kryptologie/modulo-rechnen.html">Modulo-Uhr</a>: <code>17 % 5</code> ergibt <code>2</code>. Mit <code>zahl % 2 == 0</code> prüft man, ob eine Zahl gerade ist.</dd>
+      </dl>
+      <p>Es gilt Punkt vor Strich, Klammern werden zuerst ausgerechnet. Für weitere Rechnungen gibt es Methoden der Klasse <code>Math</code>, etwa <code>Math.max(a, b)</code>, <code>Math.abs(a)</code>, <code>Math.sqrt(a)</code>, <code>Math.pow(a, b)</code> und <code>Math.random()</code> für eine Zufallszahl zwischen 0 und 1.</p>
+      <div class="hinweis">
+        <p><strong>Kurzschreibweisen:</strong> <code>i++</code> erhöht <code>i</code> um 1 und bedeutet dasselbe wie <code>i = i + 1</code>. Entsprechend verringert <code>i--</code> um 1.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="vergleich">
+      <h2 id="vergleich">Vergleichen</h2>
+      <dl class="begriffe">
+        <dt id="vergleichsoperator">Vergleichsoperator</dt><dd>Ein Operator, der zwei Werte vergleicht und einen Wahrheitswert liefert: <code>true</code>, wenn der Vergleich stimmt, sonst <code>false</code>.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Operator</th><th>Bedeutung</th><th>Beispiel bei lebenskraft = 38</th></tr></thead>
+          <tbody>
+            <tr><td><code>==</code></td><td>gleich</td><td><code>lebenskraft == 38</code> ist <code>true</code></td></tr>
+            <tr><td><code>!=</code></td><td>ungleich</td><td><code>lebenskraft != 0</code> ist <code>true</code></td></tr>
+            <tr><td><code>&lt;</code> <code>&gt;</code></td><td>kleiner, größer</td><td><code>lebenskraft &lt; 10</code> ist <code>false</code></td></tr>
+            <tr><td><code>&lt;=</code> <code>&gt;=</code></td><td>kleiner gleich, größer gleich</td><td><code>lebenskraft &lt;= 0</code> ist <code>false</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Damit lässt sich die Anfrage <code>istBesiegt()</code> schreiben. Sie liefert direkt das Ergebnis des Vergleichs zurück:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">boolean</span> istBesiegt() {</span><span class="zeile">    <span class="w">return</span> lebenskraft &lt;= <span class="z">0</span>;</span><span class="zeile">}</span></code></pre>
+      <div class="hinweis">
+        <p><code>=</code> ist eine Zuweisung, <code>==</code> ein Vergleich. Texte vergleicht man nicht mit <code>==</code>, sondern mit der Methode <code>equals</code>: <code>name.equals("Dravion")</code>. <code>==</code> prüft bei Objekten nur, ob zwei Referenzen auf dasselbe Objekt zeigen.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="logik">
+      <h2 id="logik">Logische Operatoren</h2>
+      <dl class="begriffe">
+        <dt id="logischer-operator">Logischer Operator</dt><dd>Ein Operator, der Wahrheitswerte verknüpft: <code>&amp;&amp;</code> (und), <code>||</code> (oder) und <code>!</code> (nicht).</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Ausdruck</th><th>ist <code>true</code>, wenn …</th></tr></thead>
+          <tbody>
+            <tr><td><code>a &amp;&amp; b</code></td><td>beide, <code>a</code> und <code>b</code>, wahr sind</td></tr>
+            <tr><td><code>a || b</code></td><td>mindestens einer von beiden wahr ist</td></tr>
+            <tr><td><code>!a</code></td><td><code>a</code> falsch ist</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="code"><code><span class="zeile"><span class="w">boolean</span> beideKampfbereit = !monster1.istBesiegt() &amp;&amp; !monster2.istBesiegt();</span><span class="zeile"><span class="w">boolean</span> gefaehrlich = angriffskraft &gt; <span class="z">15</span> || selten;</span></code></pre>
+      <p><code>beideKampfbereit</code> ist nur dann <code>true</code>, wenn keines der beiden Monster besiegt ist. Solche Bedingungen braucht man für <a href="verzweigungen.html">Verzweigungen</a> und <a href="schleifen.html">Schleifen</a>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="texte">
+      <h2 id="texte">Texte verbinden</h2>
+      <dl class="begriffe">
+        <dt id="verkettung">Verkettung</dt><dd>Das Aneinanderhängen von Texten mit <code>+</code>. Ist einer der beiden Werte ein <code>String</code>, wird der andere automatisch in Text umgewandelt: <code>"Lebenskraft: " + 38</code> ergibt <code>"Lebenskraft: 38"</code>.</dd>
+      </dl>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="t">String</span> gibBeschreibung() {</span><span class="zeile">    <span class="w">return</span> name + <span class="s">&quot; (&quot;</span> + lebenskraft + <span class="s">&quot; Lebenskraft)&quot;</span>;</span><span class="zeile">}</span></code></pre>
+      <p>Für Dravion liefert die Methode <code>"Dravion (40 Lebenskraft)"</code>. Weitere Methoden für Texte sind <code>length()</code> für die Anzahl der Zeichen, <code>charAt(i)</code> für das Zeichen an Stelle <code>i</code> und <code>substring(…)</code> für einen Teiltext.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="implementationsdiagramm.html">← Das Implementationsdiagramm</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="verzweigungen.html">Verzweigungen →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

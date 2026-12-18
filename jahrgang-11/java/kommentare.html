@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kommentare und Dokumentation | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="kommentare.html" aria-current="page">Kommentare und Dokumentation</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Kommentare und Dokumentation</h1><p>Wie erklärt man Quelltext für Menschen, ohne das Programm zu verändern?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#kommentare">Kommentare</a>
+      <a href="#dokumentation">Dokumentationskommentare</a>
+      <a href="#gute-kommentare">Gute Kommentare</a>
+    </nav>
+
+    <section class="card" aria-labelledby="kommentare">
+      <h2 id="kommentare">Kommentare</h2>
+      <dl class="begriffe">
+        <dt id="kommentar">Kommentar</dt><dd>Ein Text im Quelltext, der nur für Menschen gedacht ist. Der Compiler überspringt ihn, er wird also nicht ausgeführt.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Schreibweise</th><th>Bedeutung</th></tr></thead>
+          <tbody>
+            <tr><td><code>// …</code></td><td>Zeilenkommentar: reicht bis zum Ende der Zeile.</td></tr>
+            <tr><td><code>/* … */</code></td><td>Blockkommentar: kann über mehrere Zeilen gehen.</td></tr>
+            <tr><td><code>/** … */</code></td><td>Dokumentationskommentar: beschreibt die folgende Klasse, den Konstruktor oder die Methode.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">void</span> verteidigen(<span class="w">int</span> pAngriffskraft) {</span><span class="zeile">    <span class="k">// Jeder Treffer zieht die volle Angriffskraft ab, Ruestung gibt es noch nicht.</span></span><span class="zeile">    lebenskraft = lebenskraft - pAngriffskraft;</span><span class="zeile">}</span></code></pre>
+      <p>Kommentare sind auch nützlich, um eine Zeile beim Ausprobieren vorübergehend auszuschalten: Man setzt <code>//</code> davor, statt sie zu löschen.</p>
+    </section>
+
+    <section class="card" aria-labelledby="dokumentation">
+      <h2 id="dokumentation">Dokumentationskommentare</h2>
+      <dl class="begriffe">
+        <dt id="dokumentationskommentar">Dokumentationskommentar</dt><dd>Ein Kommentar, der mit <code>/**</code> beginnt und direkt vor einer Klasse, einem Konstruktor oder einer Methode steht. Mit <code>@param</code> beschreibt man die Parameter, mit <code>@return</code> den Rückgabewert. Aus solchen Kommentaren kann eine Programmdokumentation erzeugt werden.</dd>
+      </dl>
+      <pre class="code"><code><span class="zeile"><span class="k">/**</span></span><span class="zeile"><span class="k"> * Erzeugt eine Monsterkarte mit ihren Anfangswerten.</span></span><span class="zeile"><span class="k"> *</span></span><span class="zeile"><span class="k"> * @param pName Name der Monsterkarte</span></span><span class="zeile"><span class="k"> * @param pLebenskraft Lebenskraft zu Beginn</span></span><span class="zeile"><span class="k"> * @param pAngriffskraft Staerke eines Angriffs</span></span><span class="zeile"><span class="k"> */</span></span><span class="zeile"><span class="w">public</span> <span class="t">Monsterkarte</span>(<span class="t">String</span> pName, <span class="w">int</span> pLebenskraft, <span class="w">int</span> pAngriffskraft) {</span><span class="zeile">    name = pName;</span><span class="zeile">    lebenskraft = pLebenskraft;</span><span class="zeile">    angriffskraft = pAngriffskraft;</span><span class="zeile">}</span><span class="zeile"></span><span class="zeile"><span class="k">/**</span></span><span class="zeile"><span class="k"> * Liefert die aktuelle Lebenskraft der Monsterkarte.</span></span><span class="zeile"><span class="k"> *</span></span><span class="zeile"><span class="k"> * @return verbleibende Lebenskraft</span></span><span class="zeile"><span class="k"> */</span></span><span class="zeile"><span class="w">public</span> <span class="w">int</span> gibLebenskraft() {</span><span class="zeile">    <span class="w">return</span> lebenskraft;</span><span class="zeile">}</span></code></pre>
+      <p>In BlueJ kann man im Editor oben rechts von der Quelltextansicht in die Dokumentationsansicht umschalten. Dann sieht man die Klasse so beschrieben, wie andere sie benutzen: nur die Köpfe der öffentlichen Methoden und ihre Kommentare, ohne den Rumpf. So sind auch die Klassen dokumentiert, die im Abitur vorgegeben werden.</p>
+    </section>
+
+    <section class="card" aria-labelledby="gute-kommentare">
+      <h2 id="gute-kommentare">Gute Kommentare</h2>
+      <ul>
+        <li>Ein Kommentar erklärt, <strong>warum</strong> etwas so gemacht ist oder <strong>was</strong> eine Methode leistet, nicht Zeile für Zeile, was ohnehin dasteht. <code>// lebenskraft wird verringert</code> über <code>lebenskraft = lebenskraft - pAngriffskraft;</code> sagt nichts Neues.</li>
+        <li>Jede öffentliche Methode bekommt einen Dokumentationskommentar, der sagt, was sie bewirkt. Bei <code>verteidigen</code> gehört dazu, wie sich ein Treffer auf die Lebenskraft auswirkt.</li>
+        <li>Wird der Quelltext geändert, wird der Kommentar mit geändert. Ein falscher Kommentar ist schlimmer als keiner.</li>
+      </ul>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="methoden.html">← Methoden</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="datentypen.html">Datentypen in Java →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

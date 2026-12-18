@@ -609,3 +609,33 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .objektkarte { border-radius: .9rem; overflow: hidden; }
 .objektkarte.klassenkarte { border-radius: 0; }
 .objektkarte ul + ul { border-top: 2px solid #182a36; }
+
+/* Quelltext */
+pre.code {
+  margin: 1rem 0;
+  padding: .75rem 1rem .75rem 0;
+  overflow-x: auto;
+  background: #f6f8f9;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  font: .95rem/1.55 ui-monospace, monospace;
+  counter-reset: zeile;
+  tab-size: 4;
+}
+pre.code .zeile { display: block; padding-left: 3.4rem; position: relative; min-height: 1.55em; }
+pre.code .zeile::before {
+  counter-increment: zeile;
+  content: counter(zeile);
+  position: absolute;
+  left: 0;
+  width: 2.4rem;
+  text-align: right;
+  color: #8aa0ab;
+  user-select: none;
+}
+pre.code .w { color: #085e61; font-weight: 700; }
+pre.code .t { color: #1d5a8a; }
+pre.code .s { color: #903b18; }
+pre.code .z { color: #6b3fa0; }
+pre.code .k { color: #566a76; font-style: italic; }
+.code-erklaerung { margin-top: -.25rem; }

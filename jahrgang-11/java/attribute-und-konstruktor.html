@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attribute und Konstruktor | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="attribute-und-konstruktor.html" aria-current="page">Attribute und Konstruktor</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Attribute und Konstruktor</h1><p>Wie bekommt ein neu erzeugtes Monster seinen Namen und seine Werte?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#attribute">Attribute deklarieren</a>
+      <a href="#konstruktor">Der Konstruktor</a>
+      <a href="#zuweisung">Zuweisung</a>
+      <a href="#erzeugen">Objekte erzeugen</a>
+      <a href="#referenz">Ein Attribut für ein anderes Objekt</a>
+    </nav>
+
+    <section class="card" aria-labelledby="attribute">
+      <h2 id="attribute">Attribute deklarieren</h2>
+      <p>Die Attribute der Klassenkarte werden als Erstes in den Klassenrumpf geschrieben:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">class</span> <span class="t">Monsterkarte</span> {</span><span class="zeile">    <span class="w">private</span> <span class="t">String</span> name;</span><span class="zeile">    <span class="w">private</span> <span class="w">int</span> lebenskraft;</span><span class="zeile">    <span class="w">private</span> <span class="w">int</span> angriffskraft;</span><span class="zeile">}</span></code></pre>
+      <dl class="begriffe">
+        <dt id="deklaration">Deklaration</dt><dd>Das Bekanntmachen eines neuen Namens zusammen mit seinem Datentyp. Bei einer Attributdeklaration steht zuerst der Datentyp, dann der Bezeichner, am Ende ein Semikolon: <code>int lebenskraft;</code>.</dd>
+        <dt id="private">private</dt><dd>Ein Schlüsselwort für die Sichtbarkeit. Auf ein privates Attribut kann nur das Objekt selbst zugreifen. Andere Objekte können es weder lesen noch direkt ändern. So setzt Java die <a href="../objektorientierte-modellierung/nachrichten.html#datenkapselung">Datenkapselung</a> um.</dd>
+      </dl>
+      <p>Die Datentypen kommen aus dem Entwurf: Aus <code>Text</code> wird <code>String</code>, aus <code>Zahl</code> wird hier <code>int</code> für ganze Zahlen. Mehr dazu auf der Seite <a href="datentypen.html">Datentypen in Java</a>.</p>
+      <p>Alle Objekte der Klasse haben diese drei Attribute. Welche Werte darin stehen, ist noch offen. Das legt der Konstruktor fest.</p>
+    </section>
+
+    <section class="card" aria-labelledby="konstruktor">
+      <h2 id="konstruktor">Der Konstruktor</h2>
+      <dl class="begriffe">
+        <dt id="konstruktor-begriff">Konstruktor</dt><dd>Ein besonderer Programmteil einer Klasse, der beim Erzeugen eines neuen Objekts ausgeführt wird. Er legt die Anfangswerte der Attribute fest. Ein Konstruktor heißt genauso wie die Klasse und hat keinen Rückgabetyp, auch nicht <code>void</code>.</dd>
+      </dl>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">class</span> <span class="t">Monsterkarte</span> {</span><span class="zeile">    <span class="w">private</span> <span class="t">String</span> name;</span><span class="zeile">    <span class="w">private</span> <span class="w">int</span> lebenskraft;</span><span class="zeile">    <span class="w">private</span> <span class="w">int</span> angriffskraft;</span><span class="zeile"></span><span class="zeile">    <span class="w">public</span> <span class="t">Monsterkarte</span>(<span class="t">String</span> pName, <span class="w">int</span> pLebenskraft, <span class="w">int</span> pAngriffskraft) {</span><span class="zeile">        name = pName;</span><span class="zeile">        lebenskraft = pLebenskraft;</span><span class="zeile">        angriffskraft = pAngriffskraft;</span><span class="zeile">    }</span><span class="zeile">}</span></code></pre>
+      <ul>
+        <li><strong>Zeile 6</strong> ist der Kopf des Konstruktors: <code>public</code>, dann der Klassenname, dann in Klammern die Parameter. Jeder Parameter hat einen Datentyp und einen Bezeichner, mehrere Parameter werden durch Kommas getrennt.</li>
+        <li><strong>Zeilen 7 bis 9</strong> sind der Rumpf. Dort bekommt jedes Attribut den Wert des passenden Parameters.</li>
+        <li>Die Parameter beginnen mit <code>p</code>. So sieht man sofort, was Parameter und was Attribut ist.</li>
+      </ul>
+      <div class="hinweis">
+        <p>Parameter gibt es nur, solange der Konstruktor ausgeführt wird. Danach sind sie verschwunden. Die Attribute gehören zum erzeugten Objekt und behalten ihre Werte.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="zuweisung">
+      <h2 id="zuweisung">Zuweisung</h2>
+      <dl class="begriffe">
+        <dt id="zuweisung-begriff">Zuweisung</dt><dd>Eine Anweisung, die einen Wert speichert: <code>name = pName;</code>. Links vom Gleichheitszeichen steht, <strong>wo</strong> gespeichert wird, rechts, <strong>was</strong> gespeichert wird. Der rechte Teil wird zuerst ausgewertet.</dd>
+      </dl>
+      <div class="hinweis">
+        <p>Das Gleichheitszeichen bedeutet in Java nicht „ist gleich“ wie in der Mathematik, sondern „bekommt den Wert“. <code>lebenskraft = lebenskraft - 12;</code> ist deshalb sinnvoll: Die Lebenskraft bekommt ihren bisherigen Wert minus 12. Zum Vergleichen gibt es ein eigenes Zeichen, <code>==</code>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="erzeugen">
+      <h2 id="erzeugen">Objekte erzeugen</h2>
+      <dl class="begriffe">
+        <dt id="new">new</dt><dd>Das Schlüsselwort, mit dem ein neues Objekt erzeugt wird. Nach <code>new</code> folgt der Aufruf des Konstruktors mit den Argumenten in Klammern.</dd>
+      </dl>
+      <pre class="code"><code><span class="zeile"><span class="t">Monsterkarte</span> monster1 = <span class="w">new</span> <span class="t">Monsterkarte</span>(<span class="s">&quot;Dravion&quot;</span>, <span class="z">40</span>, <span class="z">12</span>);</span><span class="zeile"><span class="t">Monsterkarte</span> monster2 = <span class="w">new</span> <span class="t">Monsterkarte</span>(<span class="s">&quot;Granitox&quot;</span>, <span class="z">50</span>, <span class="z">9</span>);</span></code></pre>
+      <p>Die Argumente werden den Parametern in derselben Reihenfolge zugeordnet. In Zeile 1 erhält <code>pName</code> den Wert <code>"Dravion"</code>, <code>pLebenskraft</code> den Wert <code>40</code> und <code>pAngriffskraft</code> den Wert <code>12</code>. Über den Bezeichner <code>monster1</code> erreicht man danach das neue Objekt.</p>
+      <p>Das ist die <a href="../objektorientierte-modellierung/klassen.html#instanziierung">Instanziierung</a> aus der Modellierung. Beide Objekte durchlaufen denselben Konstruktor, bekommen aber verschiedene Anfangswerte.</p>
+      <div class="beispiel">
+        <p class="beispiel-titel">In BlueJ</p>
+        <p>Rechtsklick auf das Klassensymbol <code>Monsterkarte</code>, dann <code>new Monsterkarte(String pName, int pLebenskraft, int pAngriffskraft)</code> wählen. BlueJ fragt nach einem Bezeichner und nach den Argumenten. Texte gibt man dabei mit Anführungszeichen ein: <code>"Dravion"</code>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="referenz">
+      <h2 id="referenz">Ein Attribut für ein anderes Objekt</h2>
+      <p>Die Assoziation <code>aktivesMonster</code> von <code>Trainer</code> zu <code>Monsterkarte</code> wird zu einem Attribut, dessen Datentyp die Klasse <code>Monsterkarte</code> ist:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">class</span> <span class="t">Trainer</span> {</span><span class="zeile">    <span class="w">private</span> <span class="t">String</span> name;</span><span class="zeile">    <span class="w">private</span> <span class="t">Monsterkarte</span> aktivesMonster;</span><span class="zeile"></span><span class="zeile">    <span class="w">public</span> <span class="t">Trainer</span>(<span class="t">String</span> pName, <span class="t">Monsterkarte</span> pStartmonster) {</span><span class="zeile">        name = pName;</span><span class="zeile">        aktivesMonster = pStartmonster;</span><span class="zeile">    }</span><span class="zeile">}</span></code></pre>
+      <pre class="code"><code><span class="zeile"><span class="t">Monsterkarte</span> monster1 = <span class="w">new</span> <span class="t">Monsterkarte</span>(<span class="s">&quot;Dravion&quot;</span>, <span class="z">40</span>, <span class="z">12</span>);</span><span class="zeile"><span class="t">Trainer</span> lena = <span class="w">new</span> <span class="t">Trainer</span>(<span class="s">&quot;Lena&quot;</span>, monster1);</span></code></pre>
+      <p>Das Attribut <code>aktivesMonster</code> von <code>lena</code> enthält jetzt eine <a href="../objektorientierte-modellierung/beziehungen.html#referenz-begriff">Referenz</a> auf <code>monster1</code>. Das ist genau der Link aus dem <a href="../objektorientierte-modellierung/beziehungen.html#objektdiagramm">Objektdiagramm</a>. Die Datensammlung <code>karten</code> setzen wir später um.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="aufbau-einer-klasse.html">← Aufbau einer Java-Klasse</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="methoden.html">Methoden →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

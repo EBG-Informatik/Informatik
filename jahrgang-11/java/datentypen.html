@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datentypen in Java | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="datentypen.html" aria-current="page">Datentypen in Java</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Datentypen in Java</h1><p>Welche Arten von Werten kennt Java, und wie wird aus Zahl und Text ein Java-Datentyp?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#typen">Die Datentypen</a>
+      <a href="#primitiv">Primitive Typen und Referenztypen</a>
+      <a href="#entwurf">Vom Entwurf nach Java</a>
+      <a href="#grenzen">Wertebereich und Genauigkeit</a>
+      <a href="#umwandlung">Typumwandlung</a>
+    </nav>
+
+    <section class="card" aria-labelledby="typen">
+      <h2 id="typen">Die Datentypen</h2>
+      <p>Java prüft bei jeder Zuweisung und jedem Methodenaufruf, ob der Wert zum angegebenen <a href="../objektorientierte-modellierung/objektkarten.html#datentyp">Datentyp</a> passt. Passt er nicht, meldet der Compiler einen Fehler.</p>
+      <dl class="begriffe">
+        <dt id="int">int</dt><dd>Ganze Zahlen wie <code>40</code>, <code>-7</code> oder <code>0</code>.</dd>
+        <dt id="double">double</dt><dd>Kommazahlen. Statt des Kommas steht ein Punkt: <code>0.75</code>, <code>2.0</code>.</dd>
+        <dt id="boolean">boolean</dt><dd>Wahrheitswerte. Es gibt nur die beiden Werte <code>true</code> und <code>false</code>.</dd>
+        <dt id="char">char</dt><dd>Ein einzelnes Zeichen in einfachen Anführungszeichen: <code>'A'</code>, <code>'7'</code>, <code>'!'</code>.</dd>
+        <dt id="string">String</dt><dd>Texte, also Zeichenketten, in doppelten Anführungszeichen: <code>"Dravion"</code>. <code>String</code> wird großgeschrieben, weil es eine Klasse ist.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Datentyp</th><th>Beispiel im Monsterspiel</th></tr></thead>
+          <tbody>
+            <tr><td><code>int</code></td><td><code>private int lebenskraft;</code></td></tr>
+            <tr><td><code>double</code></td><td><code>private double trefferquote;</code></td></tr>
+            <tr><td><code>boolean</code></td><td><code>private boolean selten;</code></td></tr>
+            <tr><td><code>char</code></td><td><code>private char seltenheitsstufe;</code> mit Werten wie <code>'A'</code> oder <code>'B'</code></td></tr>
+            <tr><td><code>String</code></td><td><code>private String name;</code></td></tr>
+            <tr><td>eine eigene Klasse</td><td><code>private Monsterkarte aktivesMonster;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="primitiv">
+      <h2 id="primitiv">Primitive Typen und Referenztypen</h2>
+      <dl class="begriffe">
+        <dt id="primitiver-datentyp">Primitiver Datentyp</dt><dd>Ein einfacher, in Java fest eingebauter Datentyp. <code>int</code>, <code>double</code>, <code>boolean</code> und <code>char</code> sind primitiv. Sie werden kleingeschrieben. Eine Variable dieses Typs enthält den Wert selbst.</dd>
+        <dt id="referenztyp">Referenztyp</dt><dd>Ein Datentyp, dessen Werte Objekte sind. Jede Klasse ist ein Referenztyp, also auch <code>String</code> und <code>Monsterkarte</code>. Eine Variable dieses Typs enthält nicht das Objekt selbst, sondern eine <a href="../objektorientierte-modellierung/beziehungen.html#referenz-begriff">Referenz</a> darauf.</dd>
+        <dt id="null">null</dt><dd>Der besondere Wert einer Referenz, die auf kein Objekt zeigt.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: zwei Referenzen auf dasselbe Objekt</p>
+        <pre class="code"><code><span class="zeile"><span class="t">Monsterkarte</span> monster1 = <span class="w">new</span> <span class="t">Monsterkarte</span>(<span class="s">&quot;Dravion&quot;</span>, <span class="z">40</span>, <span class="z">12</span>);</span><span class="zeile"><span class="t">Trainer</span> lena = <span class="w">new</span> <span class="t">Trainer</span>(<span class="s">&quot;Lena&quot;</span>, monster1);</span></code></pre>
+        <p><code>monster1</code> und das Attribut <code>aktivesMonster</code> von <code>lena</code> zeigen auf <strong>dasselbe</strong> Objekt. Wird Dravion getroffen, sieht man die geringere Lebenskraft über beide Wege. Es gibt nur ein Monster, aber zwei Referenzen darauf.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="entwurf">
+      <h2 id="entwurf">Vom Entwurf nach Java</h2>
+      <p>Im <a href="../objektorientierte-modellierung/klassenkarten.html#entwurfsdiagramm">Entwurfsdiagramm</a> gibt es nur vier Datentypen. Bei der Umsetzung in Java wählt man jeweils einen passenden Java-Datentyp:</p>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Entwurf</th><th>Java</th><th>Entscheidung</th></tr></thead>
+          <tbody>
+            <tr><td><code>Zahl</code></td><td><code>int</code> oder <code>double</code></td><td>Sind nur ganze Zahlen sinnvoll? Dann <code>int</code>, sonst <code>double</code>. Lebenskraft: <code>int</code>, Trefferquote: <code>double</code>.</td></tr>
+            <tr><td><code>Text</code></td><td><code>String</code>, bei genau einem Zeichen auch <code>char</code></td><td>Name: <code>String</code></td></tr>
+            <tr><td><code>Wahrheitswert</code></td><td><code>boolean</code></td><td>immer <code>boolean</code></td></tr>
+            <tr><td>eine Klasse</td><td>dieselbe Klasse</td><td><code>Monsterkarte</code> bleibt <code>Monsterkarte</code></td></tr>
+            <tr><td><code>Datensammlung&lt;…&gt;</code></td><td>eine Datenstruktur</td><td>behandeln wir später</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="grenzen">
+      <h2 id="grenzen">Wertebereich und Genauigkeit</h2>
+      <dl class="begriffe">
+        <dt id="wertebereich">Wertebereich</dt><dd>Die Menge aller Werte, die ein Datentyp darstellen kann. Ein <code>int</code> reicht von etwa −2,1 Milliarden bis +2,1 Milliarden. Die genauen Grenzen stehen in <code>Integer.MIN_VALUE</code> und <code>Integer.MAX_VALUE</code>.</dd>
+      </dl>
+      <ul>
+        <li>Wird eine Rechnung mit <code>int</code> größer als der Wertebereich, entsteht ohne Warnung ein falsches Ergebnis. Bei Lebenskraft und Angriffskraft ist das kein Problem.</li>
+        <li><code>double</code> rechnet nicht immer exakt. <code>0.1 + 0.2</code> ergibt <code>0.30000000000000004</code>. Für Geldbeträge rechnet man deshalb oft in Cent mit <code>int</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="umwandlung">
+      <h2 id="umwandlung">Typumwandlung</h2>
+      <dl class="begriffe">
+        <dt id="typumwandlung">Typumwandlung (Cast)</dt><dd>Das Umwandeln eines Werts in einen anderen Datentyp. Ein <code>int</code> wird automatisch zu einem <code>double</code>, wenn nötig. Umgekehrt muss man die Umwandlung ausdrücklich hinschreiben: <code>(int) 7.9</code>. Dabei werden die Nachkommastellen abgeschnitten, das Ergebnis ist <code>7</code>.</dd>
+      </dl>
+      <pre class="code"><code><span class="zeile"><span class="w">double</span> quote = <span class="z">12</span>;                    <span class="k">// automatisch: 12.0</span></span><span class="zeile"><span class="w">int</span> gerundet = (<span class="w">int</span>) <span class="t">Math</span>.round(<span class="z">7.6</span>); <span class="k">// Math.round rundet: 8</span></span><span class="zeile"><span class="w">int</span> abgeschnitten = (<span class="w">int</span>) <span class="z">7.6</span>;        <span class="k">// Cast schneidet ab: 7</span></span></code></pre>
+      <p>Zahlen und Texte wandelt man mit Methoden der Klassen <code>Integer</code>, <code>Double</code> und <code>String</code> um: <code>Integer.parseInt("40")</code> liefert die Zahl <code>40</code>, <code>Integer.toString(40)</code> den Text <code>"40"</code>.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="kommentare.html">← Kommentare und Dokumentation</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="implementationsdiagramm.html">Das Implementationsdiagramm →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

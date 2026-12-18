@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verzweigungen | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="verzweigungen.html" aria-current="page">Verzweigungen</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Verzweigungen</h1><p>Wie führt ein Programm Anweisungen nur dann aus, wenn eine Bedingung erfüllt ist?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#kontrollstruktur">Kontrollstrukturen</a>
+      <a href="#if">if</a>
+      <a href="#if-else">if … else</a>
+      <a href="#mehrfach">Mehrere Fälle</a>
+      <a href="#switch">switch</a>
+    </nav>
+
+    <section class="card" aria-labelledby="kontrollstruktur">
+      <h2 id="kontrollstruktur">Kontrollstrukturen</h2>
+      <p>Bisher wurden die Anweisungen einer Methode immer der Reihe nach von oben nach unten ausgeführt. Oft soll das Programm aber je nach Situation unterschiedlich handeln.</p>
+      <dl class="begriffe">
+        <dt id="kontrollstruktur-begriff">Kontrollstruktur</dt><dd>Ein Sprachelement, das die Reihenfolge steuert, in der Anweisungen ausgeführt werden. Es gibt Verzweigungen und Schleifen.</dd>
+        <dt id="bedingung">Bedingung</dt><dd>Ein Ausdruck vom Typ <code>boolean</code>, der entscheidet, wie das Programm weiterläuft, zum Beispiel <code>lebenskraft &lt; 0</code>. Bedingungen bildet man mit <a href="variablen-und-operatoren.html#vergleich">Vergleichsoperatoren</a> und <a href="variablen-und-operatoren.html#logik">logischen Operatoren</a>.</dd>
+        <dt id="verzweigung">Verzweigung</dt><dd>Eine Kontrollstruktur, bei der abhängig von einer Bedingung unterschiedliche Anweisungen ausgeführt werden.</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="if">
+      <h2 id="if">Einseitige Verzweigung: if</h2>
+      <dl class="begriffe">
+        <dt id="einseitige-verzweigung">Einseitige Verzweigung (if)</dt><dd>Der Block nach <code>if (bedingung)</code> wird nur ausgeführt, wenn die Bedingung <code>true</code> ist. Sonst wird er übersprungen.</dd>
+      </dl>
+      <p>Bisher konnte die Lebenskraft eines Monsters negativ werden. Das ist nicht sinnvoll. Mit einer Verzweigung wird sie auf 0 gesetzt, falls sie unter 0 fällt:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">void</span> verteidigen(<span class="w">int</span> pAngriffskraft) {</span><span class="zeile">    lebenskraft = lebenskraft - pAngriffskraft;</span><span class="zeile">    <span class="w">if</span> (lebenskraft &lt; <span class="z">0</span>) {</span><span class="zeile">        lebenskraft = <span class="z">0</span>;</span><span class="zeile">    }</span><span class="zeile">}</span></code></pre>
+      <p>Hat Granitox noch 5 Lebenskraft und wird mit 12 getroffen, ergibt Zeile 2 den Wert −7. Die Bedingung in Zeile 3 ist dann <code>true</code>, also wird Zeile 4 ausgeführt. Hatte Granitox 50, ist die Bedingung <code>false</code>, und die Lebenskraft bleibt bei 38.</p>
+      <div class="hinweis">
+        <p>Die Bedingung steht immer in runden Klammern. Nach der Klammer folgt kein Semikolon. <code>if (lebenskraft &lt; 0);</code> wäre ein Fehler, den der Compiler nicht meldet: Der Block danach würde dann immer ausgeführt.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="if-else">
+      <h2 id="if-else">Zweiseitige Verzweigung: if … else</h2>
+      <dl class="begriffe">
+        <dt id="zweiseitige-verzweigung">Zweiseitige Verzweigung (if … else)</dt><dd>Ist die Bedingung <code>true</code>, wird der Block nach <code>if</code> ausgeführt, sonst der Block nach <code>else</code>. Es wird also immer genau einer der beiden Blöcke ausgeführt.</dd>
+      </dl>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="t">String</span> gibZustand() {</span><span class="zeile">    <span class="t">String</span> zustand;</span><span class="zeile">    <span class="w">if</span> (lebenskraft &gt; <span class="z">0</span>) {</span><span class="zeile">        zustand = <span class="s">&quot;kampfbereit&quot;</span>;</span><span class="zeile">    } <span class="w">else</span> {</span><span class="zeile">        zustand = <span class="s">&quot;besiegt&quot;</span>;</span><span class="zeile">    }</span><span class="zeile">    <span class="w">return</span> zustand;</span><span class="zeile">}</span></code></pre>
+      <p>Die lokale Variable <code>zustand</code> bekommt je nach Lebenskraft einen von zwei Texten. In beiden Fällen geht es danach in Zeile 8 weiter.</p>
+    </section>
+
+    <section class="card" aria-labelledby="mehrfach">
+      <h2 id="mehrfach">Mehrere Fälle: else if</h2>
+      <p>Sind mehr als zwei Fälle zu unterscheiden, hängt man weitere Verzweigungen mit <code>else if</code> an. Die Bedingungen werden von oben nach unten geprüft. Der Block der <strong>ersten</strong> zutreffenden Bedingung wird ausgeführt, alle weiteren werden übersprungen.</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="t">String</span> gibZustand() {</span><span class="zeile">    <span class="t">String</span> zustand;</span><span class="zeile">    <span class="w">if</span> (lebenskraft &gt; <span class="z">30</span>) {</span><span class="zeile">        zustand = <span class="s">&quot;fit&quot;</span>;</span><span class="zeile">    } <span class="w">else</span> <span class="w">if</span> (lebenskraft &gt; <span class="z">10</span>) {</span><span class="zeile">        zustand = <span class="s">&quot;angeschlagen&quot;</span>;</span><span class="zeile">    } <span class="w">else</span> <span class="w">if</span> (lebenskraft &gt; <span class="z">0</span>) {</span><span class="zeile">        zustand = <span class="s">&quot;kritisch&quot;</span>;</span><span class="zeile">    } <span class="w">else</span> {</span><span class="zeile">        zustand = <span class="s">&quot;besiegt&quot;</span>;</span><span class="zeile">    }</span><span class="zeile">    <span class="w">return</span> zustand;</span><span class="zeile">}</span></code></pre>
+      <p>Granitox mit 38 Lebenskraft ist „fit“. Bei 38 ist zwar auch <code>lebenskraft &gt; 10</code> wahr, aber diese Bedingung wird gar nicht mehr geprüft, weil schon die erste zutraf.</p>
+      <dl class="begriffe">
+        <dt id="verschachtelung">Verschachtelung</dt><dd>Eine Kontrollstruktur, die im Block einer anderen steht, zum Beispiel ein <code>if</code> innerhalb eines <code>if</code> oder innerhalb einer Schleife. Die Einrückung zeigt, was wozu gehört.</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="switch">
+      <h2 id="switch">Mehrfachauswahl: switch</h2>
+      <dl class="begriffe">
+        <dt id="switch-begriff">Mehrfachauswahl (switch)</dt><dd>Eine Verzweigung, die einen Wert mit mehreren festen Fällen vergleicht. Jeder Fall beginnt mit <code>case</code>. Nach den Anweisungen eines Falls steht <code>break</code>, sonst würden die Anweisungen des nächsten Falls auch ausgeführt. Der Fall <code>default</code> gilt, wenn kein anderer passt.</dd>
+      </dl>
+      <p>Angenommen, jedes Monster gehört zu einem Element, das als Zahl gespeichert ist: 1 für Feuer, 2 für Wasser, 3 für Erde. Die folgende Methode liefert den Namen des Elements:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="t">String</span> gibElementname(<span class="w">int</span> pElement) {</span><span class="zeile">    <span class="t">String</span> text;</span><span class="zeile">    <span class="w">switch</span> (pElement) {</span><span class="zeile">        <span class="w">case</span> <span class="z">1</span>:</span><span class="zeile">            text = <span class="s">&quot;Feuer&quot;</span>;</span><span class="zeile">            <span class="w">break</span>;</span><span class="zeile">        <span class="w">case</span> <span class="z">2</span>:</span><span class="zeile">            text = <span class="s">&quot;Wasser&quot;</span>;</span><span class="zeile">            <span class="w">break</span>;</span><span class="zeile">        <span class="w">case</span> <span class="z">3</span>:</span><span class="zeile">            text = <span class="s">&quot;Erde&quot;</span>;</span><span class="zeile">            <span class="w">break</span>;</span><span class="zeile">        <span class="w">default</span>:</span><span class="zeile">            text = <span class="s">&quot;unbekannt&quot;</span>;</span><span class="zeile">    }</span><span class="zeile">    <span class="w">return</span> text;</span><span class="zeile">}</span></code></pre>
+      <p><code>switch</code> eignet sich, wenn ein einzelner Wert mit festen Werten verglichen wird. Für Bereiche wie „größer als 30“ braucht man <code>if … else if</code>. Mit <code>switch</code> kann man Werte vom Typ <code>int</code>, <code>char</code> und <code>String</code> unterscheiden.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="variablen-und-operatoren.html">← Variablen und Operatoren</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="schleifen.html">Schleifen →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aufbau einer Java-Klasse | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="aufbau-einer-klasse.html" aria-current="page">Aufbau einer Java-Klasse</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Aufbau einer Java-Klasse</h1><p>Wie sieht eine Klasse aus, wenn man sie in Java aufschreibt?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#programm">Vom Quelltext zum Programm</a>
+      <a href="#klasse">Die leere Klasse</a>
+      <a href="#regeln">Schreibregeln</a>
+      <a href="#bluej">Arbeiten mit BlueJ</a>
+    </nav>
+
+    <section class="card" aria-labelledby="programm">
+      <h2 id="programm">Vom Quelltext zum Programm</h2>
+      <dl class="begriffe">
+        <dt id="programmiersprache">Programmiersprache</dt><dd>Eine künstliche Sprache mit festen Regeln, in der man einem Computer genau beschreibt, was er tun soll. Java ist eine objektorientierte Programmiersprache: Ein Java-Programm besteht aus Klassen, von denen Objekte erzeugt werden.</dd>
+        <dt id="quelltext">Quelltext (Quellcode)</dt><dd>Der Text eines Programms, wie ein Mensch ihn schreibt. In Java steht der Quelltext jeder Klasse in einer eigenen Datei mit der Endung <code>.java</code>.</dd>
+        <dt id="compiler">Compiler</dt><dd>Ein Programm, das den Quelltext prüft und in eine Form übersetzt, die der Computer ausführen kann. Diesen Vorgang nennt man <em>Übersetzen</em> oder <em>Kompilieren</em>.</dd>
+        <dt id="syntax">Syntax</dt><dd>Die Schreibregeln einer Programmiersprache: welche Wörter, Zeichen und Klammern an welcher Stelle stehen dürfen.</dd>
+        <dt id="syntaxfehler">Syntaxfehler</dt><dd>Ein Verstoß gegen die Syntax, etwa ein fehlendes Semikolon oder eine fehlende Klammer. Der Compiler meldet ihn und übersetzt die Klasse nicht.</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="klasse">
+      <h2 id="klasse">Die leere Klasse</h2>
+      <p>Aus der Klassenkarte <a href="../objektorientierte-modellierung/klassenkarten.html"><code>Monsterkarte</code></a> wird zuerst eine leere Java-Klasse:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">class</span> <span class="t">Monsterkarte</span> {</span><span class="zeile">}</span></code></pre>
+      <dl class="begriffe">
+        <dt id="schluesselwort">Schlüsselwort</dt><dd>Ein Wort mit fester Bedeutung in Java, zum Beispiel <code>class</code>, <code>public</code> oder <code>int</code>. Schlüsselwörter darf man nicht als Bezeichner verwenden.</dd>
+        <dt id="klassenrumpf">Klassenrumpf</dt><dd>Alles zwischen der öffnenden geschweiften Klammer <code>{</code> und der schließenden <code>}</code> nach dem Klassennamen. Dort stehen die Attribute, der Konstruktor und die Methoden.</dd>
+      </dl>
+      <ul>
+        <li><code>class</code> leitet die Klasse ein, danach folgt der Klassenname.</li>
+        <li><code>public</code> heißt öffentlich: Die Klasse darf von überall benutzt werden.</li>
+        <li>Die Datei muss genauso heißen wie die öffentliche Klasse, hier also <code>Monsterkarte.java</code>, mit derselben Groß- und Kleinschreibung.</li>
+      </ul>
+      <p>Der Klassenrumpf wird nach und nach gefüllt, immer in dieser Reihenfolge:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">class</span> <span class="t">Monsterkarte</span> {</span><span class="zeile">    <span class="k">// 1. Attribute</span></span><span class="zeile">    <span class="k">// 2. Konstruktor</span></span><span class="zeile">    <span class="k">// 3. Methoden</span></span><span class="zeile">}</span></code></pre>
+      <p>Die Zeilen mit <code>//</code> sind <a href="kommentare.html">Kommentare</a>. Der Compiler beachtet sie nicht.</p>
+    </section>
+
+    <section class="card" aria-labelledby="regeln">
+      <h2 id="regeln">Schreibregeln</h2>
+      <dl class="begriffe">
+        <dt id="anweisung">Anweisung</dt><dd>Ein einzelner Befehl im Programm, zum Beispiel eine Zuweisung oder ein Methodenaufruf. In Java endet jede Anweisung mit einem Semikolon <code>;</code>.</dd>
+        <dt id="block">Block</dt><dd>Eine Folge von Anweisungen zwischen geschweiften Klammern <code>{ … }</code>. Blöcke bilden den Rumpf einer Klasse, einer Methode oder einer Kontrollstruktur.</dd>
+        <dt id="einrueckung">Einrückung</dt><dd>Das Einrücken von Zeilen nach rechts, meist um vier Leerzeichen pro Ebene. Für den Compiler ist sie bedeutungslos, für Menschen zeigt sie, was in welchem Block steht.</dd>
+      </dl>
+      <ul>
+        <li>Java unterscheidet Groß- und Kleinschreibung: <code>Monsterkarte</code> und <code>monsterkarte</code> sind verschiedene Namen.</li>
+        <li>Jede geöffnete Klammer muss wieder geschlossen werden. Das gilt für <code>{ }</code>, <code>( )</code> und später auch <code>[ ]</code>.</li>
+        <li>Es gelten die Konventionen aus der Modellierung: Klassen beginnen groß, Attribute, Methoden und Parameter klein, Parameter mit <code>p</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="bluej">
+      <h2 id="bluej">Arbeiten mit BlueJ</h2>
+      <dl class="begriffe">
+        <dt id="entwicklungsumgebung">Entwicklungsumgebung</dt><dd>Ein Programm, mit dem man Quelltext schreibt, übersetzt und ausprobiert. Wir verwenden die Entwicklungsumgebung <em>BlueJ</em>.</dd>
+      </dl>
+      <ol>
+        <li>Ein neues Projekt anlegen. Ein Projekt ist ein Ordner, in dem alle Klassen eines Programms liegen.</li>
+        <li>Mit „Neue Klasse“ die Klasse <code>Monsterkarte</code> anlegen und den Quelltext im Editor eintragen.</li>
+        <li>Mit „Übersetzen“ den Compiler starten. Meldet er einen Syntaxfehler, markiert BlueJ die Zeile.</li>
+        <li>Nach dem Übersetzen kann man über das Klassensymbol Objekte erzeugen. Sie erscheinen auf der <em>Objektbank</em>, wo man ihre Methoden aufrufen kann.</li>
+      </ol>
+      <p>BlueJ zeigt die Klassen eines Projekts wie ein Klassendiagramm an. Pfeile zwischen den Klassen entstehen, sobald eine Klasse eine andere benutzt.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="index.html">← Java</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="attribute-und-konstruktor.html">Attribute und Konstruktor →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

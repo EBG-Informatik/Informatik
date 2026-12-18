@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Das Implementationsdiagramm | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="implementationsdiagramm.html" aria-current="page">Das Implementationsdiagramm</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Das Implementationsdiagramm</h1><p>Wie sieht das Klassendiagramm aus, wenn feststeht, dass in Java programmiert wird?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#vom-entwurf">Vom Entwurf zur Implementation</a>
+      <a href="#sichtbarkeit">Sichtbarkeit</a>
+      <a href="#klassenkarte">Die Klassenkarte im Implementationsdiagramm</a>
+      <a href="#assoziation">Assoziationen</a>
+      <a href="#vergleich">Vergleich</a>
+    </nav>
+
+    <section class="card" aria-labelledby="vom-entwurf">
+      <h2 id="vom-entwurf">Vom Entwurf zur Implementation</h2>
+      <p>Das <a href="../objektorientierte-modellierung/klassenkarten.html#implementationsdiagramm">Implementationsdiagramm</a> entsteht, indem man ein Entwurfsdiagramm genauer ausarbeitet. Es orientiert sich an der Programmiersprache, hier Java:</p>
+      <ul>
+        <li>Attribute und Parameter bekommen <a href="datentypen.html">Java-Datentypen</a>: <code>int</code>, <code>double</code>, <code>boolean</code>, <code>char</code>, <code>String</code> oder eine Klasse.</li>
+        <li>Vor jedem Attribut und jeder Methode steht die Sichtbarkeit.</li>
+        <li>Der Konstruktor wird bei den Methoden mit aufgeführt.</li>
+        <li>An den Pfeilen der Assoziationen steht der Bezeichner des Attributs mit seiner Sichtbarkeit.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="sichtbarkeit">
+      <h2 id="sichtbarkeit">Sichtbarkeit</h2>
+      <dl class="begriffe">
+        <dt id="sichtbarkeit-begriff">Sichtbarkeit</dt><dd>Die Angabe, wer auf ein Attribut oder eine Methode zugreifen darf. Im Implementationsdiagramm steht <code>-</code> für <code><a href="attribute-und-konstruktor.html#private">private</a></code> und <code>+</code> für <code><a href="methoden.html#public">public</a></code>.</dd>
+      </dl>
+      <p>Die Regel für unsere Klassen: <strong>Attribute sind privat, Methoden und Konstruktoren sind öffentlich.</strong> So können andere Objekte den Zustand eines Objekts nur über dessen Methoden lesen und ändern.</p>
+    </section>
+
+    <section class="card" aria-labelledby="klassenkarte">
+      <h2 id="klassenkarte">Die Klassenkarte im Implementationsdiagramm</h2>
+      <div class="klassenkarten-scroll">
+        <div class="objektkarten">
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Monsterkarte im Implementationsdiagramm">
+            <div class="objektkarte-kopf">Monsterkarte</div>
+            <ul><li>-name: String</li><li>-lebenskraft: int</li><li>-angriffskraft: int</li></ul>
+            <ul><li>+Monsterkarte(pName: String, pLebenskraft: int, pAngriffskraft: int)</li><li>+angreifen(pZiel: Monsterkarte)</li><li>+verteidigen(pAngriffskraft: int)</li><li>+setzeAngriffskraft(pAngriffskraft: int)</li><li>+gibName(): String</li><li>+gibLebenskraft(): int</li><li>+istBesiegt(): boolean</li></ul>
+          </div>
+        </div>
+      </div>
+      <p>Aus jeder Zeile der Klassenkarte wird genau ein Teil des Quelltexts:</p>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Implementationsdiagramm</th><th>Java</th></tr></thead>
+          <tbody>
+            <tr><td><code>-lebenskraft: int</code></td><td><code>private int lebenskraft;</code></td></tr>
+            <tr><td><code>+Monsterkarte(pName: String, …)</code></td><td><code>public Monsterkarte(String pName, …) { … }</code></td></tr>
+            <tr><td><code>+verteidigen(pAngriffskraft: int)</code></td><td><code>public void verteidigen(int pAngriffskraft) { … }</code></td></tr>
+            <tr><td><code>+gibLebenskraft(): int</code></td><td><code>public int gibLebenskraft() { … }</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Im Diagramm steht der Datentyp hinter dem Namen, in Java davor. Hat eine Methode im Diagramm keinen Rückgabetyp, steht in Java <code>void</code>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="assoziation">
+      <h2 id="assoziation">Assoziationen</h2>
+      <figure class="diagramm">
+        <svg viewBox="0 25 700 75" role="img" aria-labelledby="id-titel" style="max-width: 44rem">
+          <title id="id-titel">Implementationsdiagramm: Ein Pfeil mit der Beschriftung -aktivesMonster führt von Trainer zu Monsterkarte.</title>
+          <defs>
+            <marker id="id-pfeil" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1,1 L11,6 L1,11" fill="none" stroke="#182a36" stroke-width="1.5"/>
+            </marker>
+          </defs>
+          <line class="linie" x1="180" y1="62" x2="480" y2="62" marker-end="url(#id-pfeil)"/>
+          <text class="mono" x="190" y="54">-aktivesMonster</text>
+          <rect class="karte" x="20" y="40" width="160" height="44"/>
+          <text class="klasse" x="100" y="67" text-anchor="middle">Trainer</text>
+          <rect class="karte" x="480" y="40" width="200" height="44"/>
+          <text class="klasse" x="580" y="67" text-anchor="middle">Monsterkarte</text>
+        </svg>
+        <figcaption>Ausschnitt aus dem Implementationsdiagramm des Monsterspiels.</figcaption>
+      </figure>
+      <p>Der Pfeil bedeutet in Java: Die Klasse <code>Trainer</code> hat ein Attribut <code>private Monsterkarte aktivesMonster;</code>. Das Attribut steht deshalb <strong>nicht</strong> noch einmal in der Klassenkarte von <code>Trainer</code>.</p>
+      <div class="klassenkarten-scroll">
+        <div class="objektkarten">
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Trainer im Implementationsdiagramm">
+            <div class="objektkarte-kopf">Trainer</div>
+            <ul><li>-name: String</li></ul>
+            <ul><li>+Trainer(pName: String, pStartmonster: Monsterkarte)</li><li>+waehleAktivesMonster(pMonster: Monsterkarte)</li><li>+gibAktivesMonster(): Monsterkarte</li><li>+gibName(): String</li></ul>
+          </div>
+        </div>
+      </div>
+      <p>Die Assoziation <code>karten</code> mit der Datensammlung aus dem Entwurf fehlt hier noch. Im Implementationsdiagramm muss man für eine Datensammlung eine konkrete Datenstruktur wählen. Das behandeln wir später.</p>
+    </section>
+
+    <section class="card" aria-labelledby="vergleich">
+      <h2 id="vergleich">Entwurfsdiagramm und Implementationsdiagramm</h2>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th></th><th>Entwurfsdiagramm</th><th>Implementationsdiagramm</th></tr></thead>
+          <tbody>
+            <tr><td>Programmiersprache</td><td>unabhängig</td><td>Java</td></tr>
+            <tr><td>Datentypen</td><td><code>Zahl</code>, <code>Text</code>, <code>Wahrheitswert</code>, <code>Datensammlung&lt;…&gt;</code></td><td><code>int</code>, <code>double</code>, <code>boolean</code>, <code>char</code>, <code>String</code>, Klassen, Datenstrukturen</td></tr>
+            <tr><td>Sichtbarkeit</td><td>keine</td><td><code>-</code> und <code>+</code></td></tr>
+            <tr><td>Attribute und Methoden</td><td>nur die wesentlichen</td><td>alle, auch der Konstruktor</td></tr>
+            <tr><td>Beschriftung der Pfeile</td><td>Attributname</td><td>Attributname mit Sichtbarkeit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="datentypen.html">← Datentypen in Java</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="variablen-und-operatoren.html">Variablen und Operatoren →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

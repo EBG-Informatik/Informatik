@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methoden | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Java</a></li><li><a href="methoden.html" aria-current="page">Methoden</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Methoden</h1><p>Wie bringt man einem Objekt in Java bei, was es können soll?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#aufbau">Aufbau einer Methode</a>
+      <a href="#auftraege">Aufträge</a>
+      <a href="#anfragen">Anfragen</a>
+      <a href="#aufruf">Methoden aufrufen</a>
+      <a href="#gesamt">Die ganze Klasse</a>
+    </nav>
+
+    <section class="card" aria-labelledby="aufbau">
+      <h2 id="aufbau">Aufbau einer Methode</h2>
+      <p>Jede Methode der Klassenkarte wird im Klassenrumpf nach dem Konstruktor ausgeschrieben. Eine Methode besteht aus zwei Teilen:</p>
+      <dl class="begriffe">
+        <dt id="methodenkopf">Methodenkopf</dt><dd>Die erste Zeile einer Methode: Sichtbarkeit, Rückgabetyp, Name und in Klammern die Parameter mit ihren Datentypen, zum Beispiel <code>public int gibLebenskraft()</code>. Er entspricht der <a href="../objektorientierte-modellierung/klassenkarten.html#signatur">Signatur</a> in der Klassenkarte.</dd>
+        <dt id="methodenrumpf">Methodenrumpf</dt><dd>Der Block in geschweiften Klammern nach dem Methodenkopf. Er enthält die Anweisungen, die beim Aufruf der Methode ausgeführt werden.</dd>
+        <dt id="public">public</dt><dd>Ein Schlüsselwort für die Sichtbarkeit. Eine öffentliche Methode darf von allen anderen Objekten aufgerufen werden.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Klassenkarte (Entwurf)</th><th>Methodenkopf in Java</th></tr></thead>
+          <tbody>
+            <tr><td><code>verteidigen(pAngriffskraft: Zahl)</code></td><td><code>public void verteidigen(int pAngriffskraft)</code></td></tr>
+            <tr><td><code>gibLebenskraft(): Zahl</code></td><td><code>public int gibLebenskraft()</code></td></tr>
+            <tr><td><code>angreifen(pZiel: Monsterkarte)</code></td><td><code>public void angreifen(Monsterkarte pZiel)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Der Rückgabetyp wandert in Java nach vorn vor den Methodennamen. Bei den Parametern steht wie bei Attributen zuerst der Datentyp, dann der Bezeichner.</p>
+    </section>
+
+    <section class="card" aria-labelledby="auftraege">
+      <h2 id="auftraege">Aufträge</h2>
+      <dl class="begriffe">
+        <dt id="void">void</dt><dd>Das Schlüsselwort für „kein Rückgabewert“. Es steht als Rückgabetyp vor allen Methoden, die nichts zurückliefern, also vor den meisten <a href="../objektorientierte-modellierung/nachrichten.html#auftrag">Aufträgen</a>.</dd>
+      </dl>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">void</span> verteidigen(<span class="w">int</span> pAngriffskraft) {</span><span class="zeile">    lebenskraft = lebenskraft - pAngriffskraft;</span><span class="zeile">}</span><span class="zeile"></span><span class="zeile"><span class="w">public</span> <span class="w">void</span> setzeAngriffskraft(<span class="w">int</span> pAngriffskraft) {</span><span class="zeile">    angriffskraft = pAngriffskraft;</span><span class="zeile">}</span></code></pre>
+      <p>Bei <code>monster2.verteidigen(12)</code> hat <code>pAngriffskraft</code> während des Aufrufs den Wert 12. Zeile 2 rechnet mit der Lebenskraft von <code>monster2</code>: Aus 50 wird 38. Methoden arbeiten immer mit den Attributen des Objekts, bei dem sie aufgerufen werden.</p>
+    </section>
+
+    <section class="card" aria-labelledby="anfragen">
+      <h2 id="anfragen">Anfragen</h2>
+      <dl class="begriffe">
+        <dt id="return">return</dt><dd>Das Schlüsselwort, mit dem eine Methode ihren Rückgabewert an den Aufrufer zurückgibt. Nach <code>return</code> ist die Ausführung der Methode beendet. Der Wert muss zum Rückgabetyp passen.</dd>
+      </dl>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">int</span> gibLebenskraft() {</span><span class="zeile">    <span class="w">return</span> lebenskraft;</span><span class="zeile">}</span><span class="zeile"></span><span class="zeile"><span class="w">public</span> <span class="t">String</span> gibName() {</span><span class="zeile">    <span class="w">return</span> name;</span><span class="zeile">}</span></code></pre>
+      <p><code>monster2.gibLebenskraft()</code> liefert nach dem ersten Angriff <code>38</code>. Die Lebenskraft ändert sich dabei nicht. Weil das Attribut <code>private</code> ist, ist eine solche Anfrage der einzige Weg, wie andere Objekte den Wert erfahren können.</p>
+      <div class="hinweis">
+        <p>Anfragen nach der Konvention <code>gib…</code> und Aufträge nach der Konvention <code>setze…</code> gibt es zu sehr vielen Attributen. Man nennt sie auch <em>Getter</em> und <em>Setter</em>, nach den englischen Wörtern <em>get</em> und <em>set</em>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="aufruf">
+      <h2 id="aufruf">Methoden aufrufen</h2>
+      <p>Eine Nachricht an ein anderes Objekt schreibt man in Java genauso wie in der Modellierung, in <a href="../objektorientierte-modellierung/nachrichten.html#punktschreibweise">Punktschreibweise</a>, und schließt sie mit einem Semikolon ab:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">void</span> angreifen(<span class="t">Monsterkarte</span> pZiel) {</span><span class="zeile">    pZiel.verteidigen(angriffskraft);</span><span class="zeile">}</span></code></pre>
+      <p>Wird <code>monster1.angreifen(monster2)</code> aufgerufen, steht <code>pZiel</code> während dieses Aufrufs für <code>monster2</code>. Zeile 2 schickt also <code>monster2</code> die Nachricht <code>verteidigen</code>. Als Argument wird die Angriffskraft des angreifenden Objekts übergeben, bei Dravion 12.</p>
+      <p>Das ist genau der Ablauf aus dem <a href="../objektorientierte-modellierung/sequenzdiagramme.html#beispiel-angriff">Sequenzdiagramm</a>: Während <code>angreifen</code> läuft, wird <code>verteidigen</code> beim Ziel ausgeführt.</p>
+      <p>Den Rückgabewert einer Anfrage kann man direkt weiterverwenden, zum Beispiel in einer Zuweisung oder als Argument:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">int</span> rest = monster2.gibLebenskraft();</span><span class="zeile">pZiel.verteidigen(angriffskraft + <span class="z">3</span>);</span></code></pre>
+    </section>
+
+    <section class="card" aria-labelledby="gesamt">
+      <h2 id="gesamt">Die ganze Klasse</h2>
+      <p>So sieht die Klasse <code>Monsterkarte</code> mit allen bisherigen Teilen aus:</p>
+      <pre class="code"><code><span class="zeile"><span class="w">public</span> <span class="w">class</span> <span class="t">Monsterkarte</span> {</span><span class="zeile">    <span class="w">private</span> <span class="t">String</span> name;</span><span class="zeile">    <span class="w">private</span> <span class="w">int</span> lebenskraft;</span><span class="zeile">    <span class="w">private</span> <span class="w">int</span> angriffskraft;</span><span class="zeile"></span><span class="zeile">    <span class="w">public</span> <span class="t">Monsterkarte</span>(<span class="t">String</span> pName, <span class="w">int</span> pLebenskraft, <span class="w">int</span> pAngriffskraft) {</span><span class="zeile">        name = pName;</span><span class="zeile">        lebenskraft = pLebenskraft;</span><span class="zeile">        angriffskraft = pAngriffskraft;</span><span class="zeile">    }</span><span class="zeile"></span><span class="zeile">    <span class="w">public</span> <span class="w">void</span> angreifen(<span class="t">Monsterkarte</span> pZiel) {</span><span class="zeile">        pZiel.verteidigen(angriffskraft);</span><span class="zeile">    }</span><span class="zeile"></span><span class="zeile">    <span class="w">public</span> <span class="w">void</span> verteidigen(<span class="w">int</span> pAngriffskraft) {</span><span class="zeile">        lebenskraft = lebenskraft - pAngriffskraft;</span><span class="zeile">    }</span><span class="zeile"></span><span class="zeile">    <span class="w">public</span> <span class="w">void</span> setzeAngriffskraft(<span class="w">int</span> pAngriffskraft) {</span><span class="zeile">        angriffskraft = pAngriffskraft;</span><span class="zeile">    }</span><span class="zeile"></span><span class="zeile">    <span class="w">public</span> <span class="t">String</span> gibName() {</span><span class="zeile">        <span class="w">return</span> name;</span><span class="zeile">    }</span><span class="zeile"></span><span class="zeile">    <span class="w">public</span> <span class="w">int</span> gibLebenskraft() {</span><span class="zeile">        <span class="w">return</span> lebenskraft;</span><span class="zeile">    }</span><span class="zeile">}</span></code></pre>
+      <p>Die Anfrage <code>istBesiegt()</code> fehlt noch. Für sie braucht man einen Vergleich, siehe <a href="variablen-und-operatoren.html#vergleich">Variablen und Operatoren</a>.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="attribute-und-konstruktor.html">← Attribute und Konstruktor</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="kommentare.html">Kommentare und Dokumentation →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>
