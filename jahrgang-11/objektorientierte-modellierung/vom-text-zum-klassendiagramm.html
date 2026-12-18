@@ -31,7 +31,7 @@
         <li>Alle Substantive markieren.</li>
         <li>Entscheiden, welche Substantive Klassen und welche Attribute sind. Unwichtiges streichen.</li>
         <li>Alle Verben markieren und den Klassen als Methoden zuordnen.</li>
-        <li>Assoziationen mit Navigierbarkeit und Multiplizitäten festlegen.</li>
+        <li>Gerichtete Assoziationen festlegen.</li>
         <li>Das Modell an einem Ablauf prüfen.</li>
       </ol>
       <p>Das Vorgehen ist eine Hilfe, kein Rezept. Ob etwas eine Klasse oder ein Attribut wird, muss man in jedem Schritt selbst begründen. Hier wird es an einem neuen Beispiel gezeigt, einem Fahrradverleih.</p>
@@ -84,18 +84,18 @@
         <div class="objektkarten">
           <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Station">
             <div class="objektkarte-kopf">Station</div>
-            <ul><li>- name : Zeichenkette</li></ul>
-            <ul><li>+ ausleihen(kunde : Kunde) : Fahrrad</li><li>+ zurueckgeben(fahrrad : Fahrrad, kunde : Kunde)</li></ul>
+            <ul><li>name: Text</li></ul>
+            <ul><li>ausleihen(pKunde: Kunde): Fahrrad</li><li>zurueckgeben(pFahrrad: Fahrrad, pKunde: Kunde)</li></ul>
           </div>
           <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Fahrrad">
             <div class="objektkarte-kopf">Fahrrad</div>
-            <ul><li>- nummer : GanzeZahl</li><li>- akkustand : GanzeZahl</li></ul>
-            <ul><li>+ gibNummer() : GanzeZahl</li><li>+ gibAkkustand() : GanzeZahl</li></ul>
+            <ul><li>nummer: Zahl</li><li>akkustand: Zahl</li></ul>
+            <ul><li>gibNummer(): Zahl</li><li>gibAkkustand(): Zahl</li></ul>
           </div>
           <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Kunde">
             <div class="objektkarte-kopf">Kunde</div>
-            <ul><li>- kundennummer : GanzeZahl</li><li>- guthaben : Kommazahl</li></ul>
-            <ul><li>+ abbuchen(betrag : Kommazahl)</li><li>+ gibGuthaben() : Kommazahl</li></ul>
+            <ul><li>kundennummer: Zahl</li><li>guthaben: Zahl</li></ul>
+            <ul><li>abbuchen(pBetrag: Zahl)</li><li>gibGuthaben(): Zahl</li></ul>
           </div>
         </div>
       </div>
@@ -103,10 +103,10 @@
 
     <section class="card" aria-labelledby="schritt4">
       <h2 id="schritt4">Schritt 4: Beziehungen festlegen</h2>
-      <p>Für jedes Paar von Klassen fragt man: Muss ein Objekt der einen Klasse ein Objekt der anderen kennen? Wenn ja: in welche Richtung, und wie viele?</p>
+      <p>Für jedes Paar von Klassen fragt man: Muss ein Objekt der einen Klasse ein Objekt der anderen kennen? Wenn ja: in welche Richtung? Und kennt es genau ein Objekt oder eine ganze Datensammlung?</p>
       <figure class="diagramm">
-        <svg viewBox="0 35 760 75" role="img" aria-labelledby="fv-titel">
-          <title id="fv-titel">Klassendiagramm des Fahrradverleihs: Eine Station hat null bis beliebig viele Fahrräder, ein Fahrrad steht an höchstens einer Station. Ein Kunde fährt höchstens ein Fahrrad, ein Fahrrad wird von höchstens einem Kunden gefahren.</title>
+        <svg viewBox="0 0 760 140" role="img" aria-labelledby="fv-titel">
+          <title id="fv-titel">Entwurfsdiagramm des Fahrradverleihs: Ein Pfeil mit der Beschriftung fahrraeder führt von Station zu Fahrrad. Ein Pfeil mit der Beschriftung fahrrad führt von Kunde zu Fahrrad.</title>
           <defs>
             <marker id="fv-pfeil" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
               <path d="M1,1 L11,6 L1,11" fill="none" stroke="#182a36" stroke-width="1.5"/>
@@ -114,12 +114,8 @@
           </defs>
           <line class="linie" x1="160" y1="72" x2="310" y2="72" marker-end="url(#fv-pfeil)"/>
           <line class="linie" x1="600" y1="72" x2="450" y2="72" marker-end="url(#fv-pfeil)"/>
-          <text class="beschriftung" x="235" y="62" text-anchor="middle">hat ▸</text>
-          <text class="beschriftung" x="525" y="62" text-anchor="middle">◂ fährt</text>
-          <text class="mono" x="168" y="92">0..1</text>
-          <text class="mono" x="300" y="92" text-anchor="end">0..*</text>
-          <text class="mono" x="592" y="92" text-anchor="end">0..1</text>
-          <text class="mono" x="458" y="92">0..1</text>
+          <text class="mono" x="168" y="64">fahrraeder</text>
+          <text class="mono" x="592" y="64" text-anchor="end">fahrrad</text>
           <rect class="karte" x="20" y="50" width="140" height="44"/>
           <text class="klasse" x="90" y="77" text-anchor="middle">Station</text>
           <rect class="karte" x="310" y="50" width="140" height="44"/>
@@ -127,12 +123,12 @@
           <rect class="karte" x="600" y="50" width="140" height="44"/>
           <text class="klasse" x="670" y="77" text-anchor="middle">Kunde</text>
         </svg>
-        <figcaption>Klassendiagramm des Fahrradverleihs, nur mit den Klassennamen.</figcaption>
+        <figcaption>Entwurfsdiagramm des Fahrradverleihs, nur mit den Klassennamen.</figcaption>
       </figure>
       <ul>
-        <li>Eine Station hat keins bis beliebig viele Fahrräder. Ein Fahrrad steht an höchstens einer Station, denn während der Fahrt steht es an keiner.</li>
-        <li>Ein Kunde fährt höchstens ein Fahrrad. Ein Fahrrad wird von höchstens einem Kunden gefahren.</li>
-        <li>Die Station muss ihre Fahrräder kennen, um eins herauszugeben. Der Kunde muss sein Fahrrad kennen, um es zurückzugeben. Umgekehrt muss ein Fahrrad weder Station noch Kunde kennen.</li>
+        <li>Die Station muss ihre Fahrräder kennen, um eins herauszugeben. Weil an einer Station viele Fahrräder stehen, ist das Attribut <code>fahrraeder</code> eine <code>Datensammlung&lt;Fahrrad&gt;</code>.</li>
+        <li>Der Kunde muss sein Fahrrad kennen, um es zurückzugeben. Er fährt immer nur ein Fahrrad, deshalb hat das Attribut <code>fahrrad</code> den Datentyp <code>Fahrrad</code>.</li>
+        <li>Ein Fahrrad muss weder Station noch Kunde kennen. Deshalb gibt es keine Pfeile, die von <code>Fahrrad</code> wegführen.</li>
       </ul>
     </section>
 
@@ -142,7 +138,7 @@
       <ul>
         <li>Gibt es für jede Nachricht im Sequenzdiagramm eine passende Methode in der Klasse des Empfängers?</li>
         <li>Kennt der Sender den Empfänger, über eine Assoziation oder einen Parameter?</li>
-        <li>Halten die Links im Objektdiagramm die Multiplizitäten ein?</li>
+        <li>Passt jeder Link im Objektdiagramm zu einer Assoziation in derselben Richtung?</li>
         <li>Fehlt ein Attribut, das für einen Ablauf gebraucht wird, zum Beispiel die Ausleihzeit, um den Preis zu berechnen?</li>
       </ul>
       <p>Findet man dabei eine Lücke, geht man zu einem früheren Schritt zurück. Modellieren ist ein Kreislauf aus Entwerfen und Prüfen.</p>
