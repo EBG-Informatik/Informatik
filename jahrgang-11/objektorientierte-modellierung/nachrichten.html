@@ -15,58 +15,61 @@
     <nav class="sections" aria-label="Auf dieser Seite">
       <a href="#nachricht">Nachrichten</a>
       <a href="#schreibweise">Schreibweise</a>
-      <a href="#parameter">Parameter</a>
+      <a href="#parameter">Parameter und Argument</a>
       <a href="#rueckgabe">Rückgabewert</a>
       <a href="#auftrag-anfrage">Aufträge und Anfragen</a>
       <a href="#kapselung">Datenkapselung</a>
-      <a href="#ablauf">Ablauf</a>
+      <a href="#ablauf">Ein Angriff in zwei Schritten</a>
     </nav>
 
     <section class="card" aria-labelledby="nachricht">
       <h2 id="nachricht">Nachrichten</h2>
-      <p>Objekte arbeiten zusammen, indem sie einander Nachrichten schicken. Die Ausleihtheke leiht ein Buch nicht selbst aus. Sie bittet das Buch, sich als ausgeliehen zu merken.</p>
+      <p>Objekte arbeiten zusammen, indem eines bei einem anderen eine Methode aufruft. Ein angreifendes Monster zieht dem Ziel die Lebenskraft nicht selbst ab. Es teilt dem Ziel mit, wie stark der Treffer ist, und das Ziel verringert seine Lebenskraft selbst.</p>
       <dl class="begriffe">
-        <dt id="nachricht-begriff">Nachricht</dt><dd>Die Aufforderung eines Objekts an ein anderes Objekt, eine bestimmte Methode auszuführen.</dd>
-        <dt id="sender">Sender</dt><dd>Das Objekt, das die Nachricht schickt.</dd>
+        <dt id="nachricht-begriff">Nachricht</dt><dd>Die Aufforderung eines Objekts an ein anderes Objekt, eine bestimmte Methode auszuführen. Zu einer Nachricht gehören der Empfänger, die aufgerufene Methode und gegebenenfalls übergebene Werte oder Objekte.</dd>
+        <dt id="sender">Sender</dt><dd>Das Objekt, von dem die Nachricht ausgeht.</dd>
         <dt id="empfaenger">Empfänger</dt><dd>Das Objekt, das die Nachricht erhält und daraufhin die passende Methode ausführt. Ein Objekt versteht nur Nachrichten, für die es eine Methode hat.</dd>
         <dt id="methodenaufruf">Methodenaufruf</dt><dd>Ein anderer Name für das Schicken einer Nachricht: Der Sender ruft eine Methode des Empfängers auf.</dd>
       </dl>
       <div class="beispiel">
         <p class="beispiel-titel">Beispiel</p>
-        <p>Die Theke schickt dem Buch die Nachricht <code>ausleihen()</code>. Sender ist <code>theke</code>, Empfänger ist <code>buch1</code>. Das Buch führt seine Methode <code>ausleihen()</code> aus und setzt dabei sein Attribut <code>ausgeliehen</code> auf <code>true</code>.</p>
+        <p><code>monster1</code> schickt <code>monster2</code> die Nachricht <code>verteidigen(12)</code>. Sender ist <code>monster1</code>, Empfänger ist <code>monster2</code>. Granitox führt seine Methode <code>verteidigen</code> aus und verringert seine Lebenskraft um 12.</p>
       </div>
     </section>
 
     <section class="card" aria-labelledby="schreibweise">
       <h2 id="schreibweise">Schreibweise</h2>
       <dl class="begriffe">
-        <dt id="punktschreibweise">Punktschreibweise</dt><dd>Eine Nachricht wird als <code>empfaenger.methode()</code> geschrieben: zuerst der Empfänger, dann ein Punkt, dann der Name der Methode mit runden Klammern. Die Klammern stehen immer, auch wenn sie leer sind.</dd>
+        <dt id="punktschreibweise">Punktschreibweise</dt><dd>Eine Nachricht wird als <code>empfaenger.methode(angaben)</code> geschrieben: zuerst der Empfänger, dann ein Punkt, dann der Name der Methode mit runden Klammern. Die Klammern stehen immer, auch wenn sie leer sind.</dd>
       </dl>
       <div class="beispiel">
         <p class="beispiel-titel">Beispiele</p>
         <ul>
-          <li><code>ampel1.weiterschalten()</code>: Die Ampel soll weiterschalten.</li>
-          <li><code>buch1.ausleihen()</code>: Das Buch soll sich als ausgeliehen merken.</li>
-          <li><code>buch1.istAusgeliehen()</code>: Das Buch soll sagen, ob es ausgeliehen ist.</li>
+          <li><code>monster1.angreifen(monster2)</code>: Dravion soll Granitox angreifen.</li>
+          <li><code>monster2.verteidigen(12)</code>: Granitox wird mit der Angriffskraft 12 getroffen.</li>
+          <li><code>monster2.gibLebenskraft()</code>: Granitox soll sagen, wie viel Lebenskraft es noch hat.</li>
         </ul>
       </div>
     </section>
 
     <section class="card" aria-labelledby="parameter">
-      <h2 id="parameter">Parameter</h2>
+      <h2 id="parameter">Parameter und Argument</h2>
       <dl class="begriffe">
-        <dt id="parameter-begriff">Parameter</dt><dd>Eine Zusatzangabe, die mit der Nachricht übergeben wird, weil der Empfänger sie zum Ausführen der Methode braucht. Parameter stehen in den runden Klammern. Mehrere Parameter werden durch Kommas getrennt.</dd>
+        <dt id="parameter-begriff">Parameter</dt><dd>Ein Platzhalter in der Beschreibung einer Methode für eine Angabe, die die Methode zum Ausführen braucht, zum Beispiel <code>pZiel</code> in <code>angreifen(pZiel)</code>. Parameter stehen in den runden Klammern. Mehrere Parameter werden durch Kommas getrennt.</dd>
+        <dt id="argument">Argument</dt><dd>Der konkrete Wert oder das konkrete Objekt, das beim Aufruf für einen Parameter übergeben wird. In <code>monster1.angreifen(monster2)</code> ist <code>monster2</code> das Argument für den Parameter <code>pZiel</code>.</dd>
       </dl>
-      <div class="beispiel">
-        <p class="beispiel-titel">Beispiele</p>
-        <ul>
-          <li><code>ampel1.setzeFarbe("gruen")</code>: Der Parameter <code>"gruen"</code> sagt, welche Farbe die Ampel zeigen soll.</li>
-          <li><code>anna.ausleiheHinzufuegen(buch1)</code>: Der Parameter ist hier ein Objekt. Anna erfährt so, welches Buch sie ausgeliehen hat, und kann es sich merken.</li>
-          <li><code>theke.ausleihen(anna, buch1)</code>: zwei Parameter, wer leiht und was geliehen wird.</li>
-        </ul>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Methode mit Parameter</th><th>Nachricht mit Argument</th><th>Bedeutung</th></tr></thead>
+          <tbody>
+            <tr><td><code>angreifen(pZiel)</code></td><td><code>monster1.angreifen(monster2)</code></td><td>Das Argument ist ein Objekt: das Monster, das angegriffen wird.</td></tr>
+            <tr><td><code>verteidigen(pAngriffskraft)</code></td><td><code>monster2.verteidigen(12)</code></td><td>Das Argument ist eine Zahl: die Stärke des Treffers.</td></tr>
+            <tr><td><code>setzeAngriffskraft(pAngriffskraft)</code></td><td><code>monster1.setzeAngriffskraft(15)</code></td><td>Dravion hat trainiert und greift ab jetzt mit 15 an.</td></tr>
+          </tbody>
+        </table>
       </div>
       <div class="hinweis">
-        <p>Wird ein Objekt als Parameter übergeben, lernt der Empfänger es dadurch kennen. Die Theke kennt Anna vorher nicht, kann ihr aber eine Nachricht schicken, sobald sie <code>anna</code> als Parameter erhalten hat.</p>
+        <p>Parameter und Argument erfüllen verschiedene Rollen: Der Parameter steht in der Beschreibung der Methode und ist ein Name. Das Argument steht im Aufruf und ist ein Wert. Wird ein Objekt als Argument übergeben, lernt der Empfänger es dadurch kennen.</p>
       </div>
     </section>
 
@@ -78,33 +81,33 @@
       <div class="beispiel">
         <p class="beispiel-titel">Beispiele</p>
         <ul>
-          <li><code>buch2.istAusgeliehen()</code> liefert <code>false</code>.</li>
-          <li><code>ampel1.gibFarbe()</code> liefert <code>"rot"</code>, wenn die Ampel gerade rot zeigt.</li>
-          <li><code>theke.ausleihen(anna, buch1)</code> liefert <code>true</code>, wenn die Ausleihe geklappt hat.</li>
+          <li><code>monster2.gibLebenskraft()</code> liefert vor dem Angriff <code>50</code>, danach <code>38</code>.</li>
+          <li><code>monster1.gibName()</code> liefert <code>"Dravion"</code>.</li>
+          <li><code>monster2.istBesiegt()</code> liefert <code>false</code>, solange Granitox noch Lebenskraft hat.</li>
         </ul>
       </div>
     </section>
 
     <section class="card" aria-labelledby="auftrag-anfrage">
       <h2 id="auftrag-anfrage">Aufträge und Anfragen</h2>
-      <p>Nach ihrer Wirkung unterscheidet man zwei Arten von Methoden.</p>
+      <p>Nach ihrer Wirkung unterscheidet man zwei Arten von Nachrichten.</p>
       <dl class="begriffe">
-        <dt id="auftrag">Auftrag (verändernde Methode)</dt><dd>Eine Methode, die den Zustand des Empfängers verändert. Sie hat meist keinen Rückgabewert. Beispiele: <code>weiterschalten()</code>, <code>ausleihen()</code>.</dd>
-        <dt id="anfrage">Anfrage (sondierende Methode)</dt><dd>Eine Methode, die Auskunft über den Zustand des Empfängers gibt und dafür einen Rückgabewert liefert. Sie verändert den Zustand nicht. Beispiele: <code>gibFarbe()</code>, <code>istAusgeliehen()</code>.</dd>
+        <dt id="auftrag">Auftrag (verändernde Methode)</dt><dd>Eine Nachricht, die eine Handlung anstößt und dabei den Zustand eines Objekts verändern kann. Sie hat meist keinen Rückgabewert. Beispiele: <code>angreifen(…)</code>, <code>verteidigen(…)</code>.</dd>
+        <dt id="anfrage">Anfrage (sondierende Methode)</dt><dd>Eine Nachricht, die eine Information über den Zustand des Empfängers zurückliefert. Sie verändert den Zustand nicht. Beispiele: <code>gibLebenskraft()</code>, <code>istBesiegt()</code>.</dd>
       </dl>
       <div class="tabelle-scroll">
         <table class="tabelle">
           <thead><tr><th>Nachricht</th><th>Art</th><th>Wirkung</th><th>Rückgabewert</th></tr></thead>
           <tbody>
-            <tr><td><code>ampel1.weiterschalten()</code></td><td>Auftrag</td><td><code>farbe</code> wechselt von <code>"rot"</code> zu <code>"rotgelb"</code></td><td>keiner</td></tr>
-            <tr><td><code>ampel1.gibFarbe()</code></td><td>Anfrage</td><td>keine Änderung</td><td><code>"rotgelb"</code></td></tr>
-            <tr><td><code>buch1.ausleihen()</code></td><td>Auftrag</td><td><code>ausgeliehen</code> wird <code>true</code></td><td>keiner</td></tr>
-            <tr><td><code>buch1.istAusgeliehen()</code></td><td>Anfrage</td><td>keine Änderung</td><td><code>true</code></td></tr>
+            <tr><td><code>monster2.verteidigen(12)</code></td><td>Auftrag</td><td><code>lebenskraft</code> sinkt von 50 auf 38</td><td>keiner</td></tr>
+            <tr><td><code>monster2.gibLebenskraft()</code></td><td>Anfrage</td><td>keine Änderung</td><td><code>38</code></td></tr>
+            <tr><td><code>monster1.setzeAngriffskraft(15)</code></td><td>Auftrag</td><td><code>angriffskraft</code> wird 15</td><td>keiner</td></tr>
+            <tr><td><code>monster2.istBesiegt()</code></td><td>Anfrage</td><td>keine Änderung</td><td><code>false</code></td></tr>
           </tbody>
         </table>
       </div>
       <div class="hinweis">
-        <p><strong>Konvention:</strong> Eine Anfrage, die den Wert eines Attributs liefert, heißt <code>gib…</code>, etwa <code>gibFarbe()</code>. Ein Auftrag, der einem Attribut einen neuen Wert gibt, heißt <code>setze…</code>, etwa <code>setzeFarbe("gruen")</code>. Anfragen, die einen Wahrheitswert liefern, beginnen mit <code>ist…</code> oder <code>hat…</code>, etwa <code>istAusgeliehen()</code>. Andere Aufträge sind Verben, die sagen, was passiert: <code>ausleihen()</code>, <code>weiterschalten()</code>.</p>
+        <p><strong>Konvention:</strong> Eine Anfrage, die den Wert eines Attributs liefert, heißt <code>gib…</code>, etwa <code>gibLebenskraft()</code>. Ein Auftrag, der einem Attribut einen neuen Wert gibt, heißt <code>setze…</code>, etwa <code>setzeAngriffskraft(15)</code>. Anfragen, die einen Wahrheitswert liefern, beginnen mit <code>ist…</code> oder <code>hat…</code>, etwa <code>istBesiegt()</code>. Andere Aufträge sind Verben, die sagen, was passiert: <code>angreifen(…)</code>, <code>verteidigen(…)</code>.</p>
       </div>
     </section>
 
@@ -115,20 +118,19 @@
       </dl>
       <div class="beispiel">
         <p class="beispiel-titel">Beispiel</p>
-        <p>Die Theke schreibt nicht selbst <code>ausgeliehen = true</code> in das Buch. Sie schickt <code>buch1.ausleihen()</code>. So bleibt das Buch für seinen Zustand verantwortlich und könnte zum Beispiel verhindern, dass es zweimal gleichzeitig ausgeliehen wird.</p>
+        <p>Dravion schreibt nicht selbst <code>lebenskraft = 38</code> in die Karte von Granitox. Es schickt <code>monster2.verteidigen(12)</code>. So bleibt Granitox für seinen Zustand verantwortlich. Später könnte Granitox zum Beispiel eine Rüstung haben und nur einen Teil des Schadens abziehen, ohne dass sich am angreifenden Monster etwas ändern muss.</p>
       </div>
     </section>
 
     <section class="card" aria-labelledby="ablauf">
-      <h2 id="ablauf">Ablauf einer Nachricht</h2>
+      <h2 id="ablauf">Ein Angriff in zwei Schritten</h2>
       <ol>
-        <li>Der Sender schickt die Nachricht, gegebenenfalls mit Parametern, an den Empfänger.</li>
-        <li>Der Sender wartet, bis der Empfänger fertig ist.</li>
-        <li>Der Empfänger führt die passende Methode aus. Dabei kann er seinen Zustand ändern und selbst Nachrichten an andere Objekte schicken.</li>
-        <li>Der Empfänger schickt gegebenenfalls einen Rückgabewert zurück.</li>
-        <li>Der Sender macht weiter.</li>
+        <li>Die Spielerin gibt <code>monster1</code> den Auftrag <code>angreifen(monster2)</code>.</li>
+        <li>Während dieser Auftrag ausgeführt wird, schickt <code>monster1</code> die Nachricht <code>verteidigen(12)</code> an <code>monster2</code>. Die 12 ist die aktuelle Angriffskraft von Dravion.</li>
+        <li><code>monster2</code> verringert seine eigene Lebenskraft von 50 auf 38.</li>
+        <li>Danach ist auch der Auftrag <code>angreifen</code> fertig. <code>monster1</code> behält seine Werte.</li>
       </ol>
-      <p>Wie man eine Folge solcher Nachrichten übersichtlich darstellt, zeigt die Seite <a href="sequenzdiagramme.html">Sequenzdiagramme</a>.</p>
+      <p>Für dieses einfache Modell gilt: Jeder Treffer verringert die Lebenskraft um die übergebene Angriffskraft. Weitere Spielregeln wie Rüstung oder Zufall kommen noch nicht vor. Wie man einen solchen Ablauf übersichtlich zeichnet, zeigt die Seite <a href="sequenzdiagramme.html">Sequenzdiagramme</a>.</p>
     </section>
     <nav class="blaettern" aria-label="Blättern">
       <a href="beziehungen.html">← Beziehungen zwischen Objekten</a>

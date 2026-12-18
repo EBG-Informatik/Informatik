@@ -608,3 +608,4 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 /* Objektkarten haben abgerundete Ecken, Klassenkarten bleiben eckig */
 .objektkarte { border-radius: .9rem; overflow: hidden; }
 .objektkarte.klassenkarte { border-radius: 0; }
+.objektkarte ul + ul { border-top: 2px solid #182a36; }

@@ -15,31 +15,35 @@
     <nav class="sections" aria-label="Auf dieser Seite">
       <a href="#gemeinsamkeiten">Gemeinsamkeiten</a>
       <a href="#klasse">Klasse und Instanz</a>
+      <a href="#objektkopf">Der Kopf der Objektkarte</a>
       <a href="#instanziierung">Instanziierung</a>
       <a href="#vergleich">Klasse oder Objekt?</a>
     </nav>
 
     <section class="card" aria-labelledby="gemeinsamkeiten">
       <h2 id="gemeinsamkeiten">Gemeinsamkeiten erkennen</h2>
-      <p>Eine Schulbibliothek hat nicht zwei Bücher, sondern Tausende. Für jedes Buch einzeln aufzuschreiben, welche Attribute und Methoden es hat, wäre mühsam, denn alle Bücher sind gleich aufgebaut.</p>
+      <p>Ein Kartenspiel hat nicht zwei Monster, sondern Dutzende. Für jedes Monster einzeln aufzuschreiben, welche Attribute und Methoden es hat, wäre mühsam, denn alle Monster sind gleich aufgebaut.</p>
       <div class="beispiel">
-        <p class="beispiel-titel">Beispiel: drei Bücher</p>
+        <p class="beispiel-titel">Beispiel: drei Monster</p>
         <div class="objektkarten">
-          <div class="objektkarte" role="img" aria-label="Objektkarte buch1 : Buch">
-            <div class="objektkarte-kopf">buch1 : Buch</div>
-            <ul><li>titel = "Momo"</li><li>autor = "Michael Ende"</li><li>ausgeliehen = true</li></ul>
+          <div class="objektkarte" role="img" aria-label="Objektkarte monster1">
+            <div class="objektkarte-kopf">monster1</div>
+            <ul><li>name = "Dravion"</li><li>lebenskraft = 40</li><li>angriffskraft = 12</li></ul>
+            <ul><li>angreifen(pZiel)</li><li>verteidigen(pAngriffskraft)</li></ul>
           </div>
-          <div class="objektkarte" role="img" aria-label="Objektkarte buch2 : Buch">
-            <div class="objektkarte-kopf">buch2 : Buch</div>
-            <ul><li>titel = "Krabat"</li><li>autor = "Otfried Preußler"</li><li>ausgeliehen = false</li></ul>
+          <div class="objektkarte" role="img" aria-label="Objektkarte monster2">
+            <div class="objektkarte-kopf">monster2</div>
+            <ul><li>name = "Granitox"</li><li>lebenskraft = 50</li><li>angriffskraft = 9</li></ul>
+            <ul><li>angreifen(pZiel)</li><li>verteidigen(pAngriffskraft)</li></ul>
           </div>
-          <div class="objektkarte" role="img" aria-label="Objektkarte buch3 : Buch">
-            <div class="objektkarte-kopf">buch3 : Buch</div>
-            <ul><li>titel = "Tschick"</li><li>autor = "Wolfgang Herrndorf"</li><li>ausgeliehen = false</li></ul>
+          <div class="objektkarte" role="img" aria-label="Objektkarte monster3">
+            <div class="objektkarte-kopf">monster3</div>
+            <ul><li>name = "Flammox"</li><li>lebenskraft = 35</li><li>angriffskraft = 14</li></ul>
+            <ul><li>angreifen(pZiel)</li><li>verteidigen(pAngriffskraft)</li></ul>
           </div>
         </div>
         <ul>
-          <li><strong>Gleich</strong> sind bei allen drei Büchern die Attribute <code>titel</code>, <code>autor</code> und <code>ausgeliehen</code> und die Methoden <code>ausleihen()</code> und <code>istAusgeliehen()</code>.</li>
+          <li><strong>Gleich</strong> sind bei allen drei Monstern die Attribute <code>name</code>, <code>lebenskraft</code> und <code>angriffskraft</code> und die Methoden <code>angreifen</code> und <code>verteidigen</code>.</li>
           <li><strong>Verschieden</strong> sind die Attributwerte, also der Zustand, und die Identität.</li>
         </ul>
       </div>
@@ -49,33 +53,45 @@
     <section class="card" aria-labelledby="klasse">
       <h2 id="klasse">Klasse und Instanz</h2>
       <dl class="begriffe">
-        <dt id="klasse-begriff">Klasse</dt><dd>Die gemeinsame Beschreibung aller gleichartigen Objekte. Eine Klasse legt fest, welche Attribute und welche Methoden ihre Objekte haben, aber nicht, welche Attributwerte sie haben. Man kann sie sich als Bauplan vorstellen.</dd>
-        <dt id="instanz">Instanz (Exemplar)</dt><dd>Ein Objekt, das nach dem Bauplan einer Klasse gebaut ist. Jedes Objekt ist Instanz genau einer Klasse. <code>buch1</code>, <code>buch2</code> und <code>buch3</code> sind Instanzen der Klasse <code>Buch</code>.</dd>
-        <dt id="klassenname">Klassenname</dt><dd>Der Name einer Klasse. Er ist ein Substantiv im Singular und beginnt mit einem Großbuchstaben: <code>Buch</code>, nicht <code>Bücher</code> oder <code>buch</code>.</dd>
+        <dt id="klasse-begriff">Klasse</dt><dd>Die gemeinsame Beschreibung einer Gruppe gleichartiger Objekte. Eine Klasse legt fest, welche Attribute und welche Methoden ihre Objekte haben, aber nicht, welche Attributwerte sie haben. Man kann sie sich als Bauplan vorstellen.</dd>
+        <dt id="instanz">Instanz (Exemplar)</dt><dd>Ein Objekt, das zu einer Klasse gehört und nach ihrem Bauplan gebaut ist. Jedes Objekt ist Instanz genau einer Klasse. <code>monster1</code>, <code>monster2</code> und <code>monster3</code> sind Instanzen der Klasse <code>Monsterkarte</code>.</dd>
+        <dt id="klassenname">Klassenname</dt><dd>Der Bezeichner einer Klasse. Er ist ein Substantiv im Singular und beginnt mit einem Großbuchstaben: <code>Monsterkarte</code>, nicht <code>Monsterkarten</code> oder <code>monsterkarte</code>.</dd>
       </dl>
-      <p>Jetzt wird auch der Kopf der Objektkarte verständlich: <code>buch1 : Buch</code> heißt „<code>buch1</code> ist eine Instanz der Klasse <code>Buch</code>“.</p>
       <div class="beispiel">
         <p class="beispiel-titel">Beispiel: eine Klasse, viele Instanzen</p>
-        <div class="objektkarten">
-          <div class="objektkarte klassenkarte" role="img" aria-label="Klasse Buch mit den Attributen titel, autor, ausgeliehen">
-            <div class="objektkarte-kopf">Buch</div>
-            <ul><li>titel</li><li>autor</li><li>ausgeliehen</li></ul>
-          </div>
-          <div class="objektkarten-pfeil" aria-hidden="true">→<small>Instanzen</small></div>
-          <div class="objektkarte" role="img" aria-label="Objektkarte buch1 : Buch">
-            <div class="objektkarte-kopf">buch1 : Buch</div>
-            <ul><li>titel = "Momo"</li><li>autor = "Michael Ende"</li><li>ausgeliehen = true</li></ul>
-          </div>
-          <div class="objektkarte" role="img" aria-label="Objektkarte buch2 : Buch">
-            <div class="objektkarte-kopf">buch2 : Buch</div>
-            <ul><li>titel = "Krabat"</li><li>autor = "Otfried Preußler"</li><li>ausgeliehen = false</li></ul>
+        <div class="klassenkarten-scroll">
+          <div class="objektkarten">
+            <div class="objektkarte klassenkarte" role="img" aria-label="Klasse Monsterkarte mit den Attributen name, lebenskraft, angriffskraft">
+              <div class="objektkarte-kopf">Monsterkarte</div>
+              <ul><li>name</li><li>lebenskraft</li><li>angriffskraft</li></ul>
+              <ul><li>angreifen(pZiel)</li><li>verteidigen(pAngriffskraft)</li></ul>
+            </div>
+            <div class="objektkarten-pfeil" aria-hidden="true">→<small>Instanzen</small></div>
+            <div class="objektkarte" role="img" aria-label="Objektkarte monster1 : Monsterkarte">
+              <div class="objektkarte-kopf">monster1 : Monsterkarte</div>
+              <ul><li>name = "Dravion"</li><li>lebenskraft = 40</li><li>angriffskraft = 12</li></ul>
+              <ul><li>angreifen(pZiel)</li><li>verteidigen(pAngriffskraft)</li></ul>
+            </div>
+            <div class="objektkarte" role="img" aria-label="Objektkarte monster2 : Monsterkarte">
+              <div class="objektkarte-kopf">monster2 : Monsterkarte</div>
+              <ul><li>name = "Granitox"</li><li>lebenskraft = 50</li><li>angriffskraft = 9</li></ul>
+              <ul><li>angreifen(pZiel)</li><li>verteidigen(pAngriffskraft)</li></ul>
+            </div>
           </div>
         </div>
-        <p>Die Klasse nennt nur die Attribute, ohne Werte. Wie eine Klasse vollständig dargestellt wird, steht auf der Seite <a href="klassenkarten.html">Klassenkarten</a>.</p>
+        <p>Die Klasse nennt nur die Attribute, ohne Werte. Wie eine Klasse vollständig mit Datentypen dargestellt wird, steht auf der Seite <a href="klassenkarten.html">Klassenkarten</a>.</p>
       </div>
       <div class="hinweis">
-        <p><strong>Vergleich:</strong> Ein Formular für die Anmeldung zum Bibliotheksausweis ist wie eine Klasse. Es legt fest, welche Angaben gemacht werden: Name, Geburtsdatum, Klasse. Jedes ausgefüllte Formular ist wie eine Instanz, mit eigenen Werten.</p>
+        <p><strong>Vergleich:</strong> Ein leerer Vordruck für eine Monsterkarte ist wie eine Klasse. Er legt fest, welche Felder es gibt: Name, Lebenskraft, Angriffskraft. Jede ausgefüllte Karte ist wie eine Instanz, mit eigenen Werten.</p>
       </div>
+    </section>
+
+    <section class="card" aria-labelledby="objektkopf">
+      <h2 id="objektkopf">Der Kopf der Objektkarte</h2>
+      <p>Bisher stand im Kopf einer Objektkarte nur der Bezeichner. Jetzt kann man zusätzlich angeben, zu welcher Klasse das Objekt gehört: <code>monster1 : Monsterkarte</code> heißt „<code>monster1</code> ist eine Instanz der Klasse <code>Monsterkarte</code>“. Der ganze Kopf bleibt unterstrichen.</p>
+      <dl class="begriffe">
+        <dt id="anonymes-objekt">Anonymes Objekt</dt><dd>Ein Objekt, bei dem der Bezeichner weggelassen wird, weil es nur auf die Klasse ankommt. Der Kopf lautet dann zum Beispiel <code>: Monsterkarte</code>. Der Doppelpunkt bleibt stehen.</dd>
+      </dl>
     </section>
 
     <section class="card" aria-labelledby="instanziierung">
@@ -83,8 +99,8 @@
       <dl class="begriffe">
         <dt id="instanziierung-begriff">Instanziierung</dt><dd>Das Erzeugen eines neuen Objekts nach dem Bauplan einer Klasse. Das neue Objekt bekommt alle Attribute und Methoden der Klasse und eigene Attributwerte.</dd>
       </dl>
-      <p>Die Instanziierung ist genau das, was im Sequenzdiagramm als <a href="sequenzdiagramme.html#erzeugung">Objekterzeugung</a> mit <code>«create»</code> dargestellt wird. Dort erzeugt <code>kreuzung</code> eine neue Instanz der Klasse <code>Ampel</code>.</p>
-      <p>Eine Klasse kann beliebig oft instanziiert werden. Alle Instanzen haben dieselben Methoden. Schickt man zwei Ampeln die Nachricht <code>weiterschalten()</code>, so schalten beide nach denselben Regeln weiter, jede ausgehend von ihrem eigenen Zustand.</p>
+      <p>Die Instanziierung ist genau das, was im Sequenzdiagramm als <a href="sequenzdiagramme.html#erzeugung">Objekterzeugung</a> mit <code>«create»</code> dargestellt wird. Dort erzeugt <code>lena</code> eine neue Instanz der Klasse <code>Monsterkarte</code>, das Monster Flammox.</p>
+      <p>Eine Klasse kann beliebig oft instanziiert werden. Alle Instanzen haben dieselben Methoden. Wird Dravion oder Flammox die Nachricht <code>verteidigen(10)</code> geschickt, so verlieren beide nach derselben Regel 10 Lebenskraft, jedes ausgehend von seinem eigenen Zustand.</p>
     </section>
 
     <section class="card" aria-labelledby="vergleich">
@@ -93,16 +109,16 @@
         <table class="tabelle">
           <thead><tr><th></th><th>Klasse</th><th>Objekt</th></tr></thead>
           <tbody>
-            <tr><td>Was ist es?</td><td>Bauplan, Beschreibung einer Art</td><td>einzelnes Ding, Instanz einer Klasse</td></tr>
-            <tr><td>Wie viele?</td><td>eine Klasse <code>Buch</code></td><td>beliebig viele Bücher</td></tr>
+            <tr><td>Was ist es?</td><td>Bauplan, Beschreibung einer Art</td><td>einzelnes Element, Instanz einer Klasse</td></tr>
+            <tr><td>Wie viele?</td><td>eine Klasse <code>Monsterkarte</code></td><td>beliebig viele Monster</td></tr>
             <tr><td>Attribute</td><td>nennt die Attribute</td><td>hat zu jedem Attribut einen Wert</td></tr>
-            <tr><td>Name</td><td>beginnt groß: <code>Buch</code></td><td>beginnt klein: <code>buch1</code></td></tr>
+            <tr><td>Bezeichner</td><td>beginnt groß: <code>Monsterkarte</code></td><td>beginnt klein: <code>monster1</code></td></tr>
             <tr><td>UML-Darstellung</td><td><a href="klassenkarten.html">Klassenkarte</a>: eckig, Name nicht unterstrichen</td><td><a href="objektkarten.html">Objektkarte</a>: abgerundete Ecken, Kopf unterstrichen</td></tr>
           </tbody>
         </table>
       </div>
       <div class="hinweis">
-        <p>Achte im Sprachgebrauch auf den Unterschied: „Ein Buch hat einen Titel“ ist eine Aussage über die Klasse. „Dieses Buch heißt Momo“ ist eine Aussage über ein Objekt.</p>
+        <p>Achte im Sprachgebrauch auf den Unterschied: „Eine Monsterkarte hat eine Lebenskraft“ ist eine Aussage über die Klasse. „Granitox hat noch 38 Lebenskraft“ ist eine Aussage über ein Objekt.</p>
       </div>
     </section>
     <nav class="blaettern" aria-label="Blättern">

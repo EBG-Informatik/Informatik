@@ -16,12 +16,13 @@
       <a href="#kennen">Objekte kennen einander</a>
       <a href="#objektdiagramm">Das Objektdiagramm</a>
       <a href="#referenz">Beziehung als Attribut</a>
+      <a href="#parameter">Kennen über einen Parameter</a>
       <a href="#veraenderung">Beziehungen ändern sich</a>
     </nav>
 
     <section class="card" aria-labelledby="kennen">
       <h2 id="kennen">Objekte kennen einander</h2>
-      <p>Ein einzelnes Objekt kann wenig allein erledigen. Die Ausleihtheke muss wissen, welche Bücher es gibt, und Anna muss wissen, welches Buch sie ausgeliehen hat. Ein Objekt kann einem anderen nur dann eine Nachricht schicken, wenn es dieses Objekt <strong>kennt</strong>.</p>
+      <p>Ein einzelnes Objekt kann wenig allein erledigen. Im Monsterspiel schickt die Trainerin Lena ihr aktives Monster in den Kampf. Dafür muss sie wissen, welches Monster gerade ihr aktives ist. Ein Objekt kann einem anderen nur dann eine Nachricht schicken, wenn es dieses Objekt <strong>kennt</strong>.</p>
       <dl class="begriffe">
         <dt id="beziehung" data-synonyme="Link">Beziehung</dt><dd>Eine Verbindung zwischen zwei Objekten. Sie drückt aus, dass ein Objekt ein anderes kennt und es deshalb ansprechen kann. In der UML heißt eine Beziehung zwischen zwei einzelnen Objekten auch <em>Link</em>.</dd>
         <dt id="gerichtete-beziehung">Gerichtete Beziehung</dt><dd>Eine Beziehung, die nur in eine Richtung gilt. Eine Pfeilspitze zeigt die Richtung: Das Objekt am Anfang des Pfeils kennt das Objekt an der Spitze, aber nicht unbedingt umgekehrt.</dd>
@@ -34,84 +35,85 @@
         <dt id="objektdiagramm-begriff">Objektdiagramm</dt><dd>Ein UML-Diagramm aus mehreren Objektkarten und den Beziehungen zwischen ihnen. Es zeigt eine Momentaufnahme des ganzen Modells: welche Objekte es gibt, in welchem Zustand sie sind und wer wen kennt.</dd>
       </dl>
       <figure class="diagramm">
-        <svg viewBox="0 0 990 320" role="img" aria-labelledby="od-titel">
-          <title id="od-titel">Objektdiagramm der Schulbibliothek nach der Ausleihe: theke verwaltet buch1 und buch2, anna hat buch1 ausgeliehen.</title>
+        <svg viewBox="0 0 700 300" role="img" aria-labelledby="od-titel">
+          <title id="od-titel">Objektdiagramm des Monsterspiels nach dem ersten Angriff: lena kennt über aktivesMonster das Objekt monster1, tim kennt über aktivesMonster das Objekt monster2.</title>
           <defs>
             <marker id="od-pfeil" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
               <path d="M1,1 L11,6 L1,11" fill="none" stroke="#182a36" stroke-width="1.5"/>
             </marker>
           </defs>
-          <line class="linie" x1="250" y1="165" x2="380" y2="74" marker-end="url(#od-pfeil)"/>
-          <line class="linie" x1="250" y1="185" x2="380" y2="254" marker-end="url(#od-pfeil)"/>
-          <line class="linie" x1="760" y1="74" x2="630" y2="74" marker-end="url(#od-pfeil)"/>
-          <text class="beschriftung" x="318" y="124" text-anchor="middle">verwaltet</text>
-          <text class="beschriftung" x="318" y="226" text-anchor="middle">verwaltet</text>
-          <text class="beschriftung" x="695" y="64" text-anchor="middle">hat ausgeliehen</text>
-
-          <rect class="karte" x="20" y="140" width="230" height="68" rx="14"/>
-          <path class="karte-kopf" d="M20,170 V154 Q20,140 34,140 H236 Q250,140 250,154 V170 Z"/>
-          <rect class="karte" x="20" y="140" width="230" height="68" rx="14" style="fill: none"/>
-          <text class="mono kopf" x="135" y="160" text-anchor="middle">theke : Theke</text>
-          <text class="mono" x="30" y="194">name = "Schulbibliothek"</text>
-
-          <rect class="karte" x="380" y="20" width="250" height="108" rx="14"/>
-          <path class="karte-kopf" d="M380,50 V34 Q380,20 394,20 H616 Q630,20 630,34 V50 Z"/>
-          <rect class="karte" x="380" y="20" width="250" height="108" rx="14" style="fill: none"/>
-          <text class="mono kopf" x="505" y="40" text-anchor="middle">buch1 : Buch</text>
-          <text class="mono" x="390" y="72">titel = "Momo"</text>
-          <text class="mono" x="390" y="94">autor = "Michael Ende"</text>
-          <text class="mono" x="390" y="116">ausgeliehen = true</text>
-
-          <rect class="karte" x="380" y="200" width="250" height="108" rx="14"/>
-          <path class="karte-kopf" d="M380,230 V214 Q380,200 394,200 H616 Q630,200 630,214 V230 Z"/>
-          <rect class="karte" x="380" y="200" width="250" height="108" rx="14" style="fill: none"/>
-          <text class="mono kopf" x="505" y="220" text-anchor="middle">buch2 : Buch</text>
-          <text class="mono" x="390" y="252">titel = "Krabat"</text>
-          <text class="mono" x="390" y="274">autor = "Otfried Preußler"</text>
-          <text class="mono" x="390" y="296">ausgeliehen = false</text>
-
-          <rect class="karte" x="760" y="20" width="210" height="108" rx="14"/>
-          <path class="karte-kopf" d="M760,50 V34 Q760,20 774,20 H956 Q970,20 970,34 V50 Z"/>
-          <rect class="karte" x="760" y="20" width="210" height="108" rx="14" style="fill: none"/>
-          <text class="mono kopf" x="865" y="40" text-anchor="middle">anna : Leser</text>
-          <text class="mono" x="770" y="72">name = "Anna Berg"</text>
-          <text class="mono" x="770" y="94">ausweisnummer = 1043</text>
-          <text class="mono" x="770" y="116">anzahlAusleihen = 1</text>
+          <line class="linie" x1="220" y1="54" x2="440" y2="54" marker-end="url(#od-pfeil)"/>
+          <line class="linie" x1="220" y1="214" x2="440" y2="214" marker-end="url(#od-pfeil)"/>
+          <text class="mono beschriftung" x="330" y="46" text-anchor="middle">aktivesMonster</text>
+          <text class="mono beschriftung" x="330" y="206" text-anchor="middle">aktivesMonster</text>
+          <rect class="karte" x="20" y="20" width="200" height="64" rx="14"/>
+          <path class="karte-kopf" d="M20,50 V34 Q20,20 34,20 H206 Q220,20 220,34 V50 Z"/>
+          <rect class="karte" x="20" y="20" width="200" height="64" rx="14" style="fill: none"/>
+          <text class="mono kopf" x="120" y="40" text-anchor="middle">lena</text>
+          <text class="mono" x="30" y="72">name = "Lena"</text>
+          <rect class="karte" x="440" y="20" width="240" height="108" rx="14"/>
+          <path class="karte-kopf" d="M440,50 V34 Q440,20 454,20 H666 Q680,20 680,34 V50 Z"/>
+          <rect class="karte" x="440" y="20" width="240" height="108" rx="14" style="fill: none"/>
+          <text class="mono kopf" x="560" y="40" text-anchor="middle">monster1</text>
+          <text class="mono" x="450" y="72">name = "Dravion"</text>
+          <text class="mono" x="450" y="94">lebenskraft = 40</text>
+          <text class="mono" x="450" y="116">angriffskraft = 12</text>
+          <rect class="karte" x="20" y="180" width="200" height="64" rx="14"/>
+          <path class="karte-kopf" d="M20,210 V194 Q20,180 34,180 H206 Q220,180 220,194 V210 Z"/>
+          <rect class="karte" x="20" y="180" width="200" height="64" rx="14" style="fill: none"/>
+          <text class="mono kopf" x="120" y="200" text-anchor="middle">tim</text>
+          <text class="mono" x="30" y="232">name = "Tim"</text>
+          <rect class="karte" x="440" y="180" width="240" height="108" rx="14"/>
+          <path class="karte-kopf" d="M440,210 V194 Q440,180 454,180 H666 Q680,180 680,194 V210 Z"/>
+          <rect class="karte" x="440" y="180" width="240" height="108" rx="14" style="fill: none"/>
+          <text class="mono kopf" x="560" y="200" text-anchor="middle">monster2</text>
+          <text class="mono" x="450" y="232">name = "Granitox"</text>
+          <text class="mono" x="450" y="254">lebenskraft = 38</text>
+          <text class="mono" x="450" y="276">angriffskraft = 9</text>
         </svg>
-        <figcaption>Objektdiagramm der Schulbibliothek, nachdem Anna „Momo“ ausgeliehen hat.</figcaption>
+        <figcaption>Objektdiagramm des Monsterspiels nach dem ersten Angriff. Die Methoden sind in den Objektkarten weggelassen.</figcaption>
       </figure>
       <p>So liest man das Diagramm:</p>
       <ul>
         <li>Jede <strong>Linie</strong> ist eine Beziehung zwischen zwei Objekten.</li>
-        <li>Die <strong>Beschriftung</strong> sagt, worin die Beziehung besteht, zum Beispiel „verwaltet“ oder „hat ausgeliehen“.</li>
-        <li>Die <strong>Pfeilspitze</strong> zeigt, wer wen kennt: <code>theke</code> kennt beide Bücher, und <code>anna</code> kennt <code>buch1</code>. Das Buch selbst weiß nicht, wer es ausgeliehen hat.</li>
+        <li>Die <strong>Beschriftung</strong> sagt, worin die Beziehung besteht: <code>monster1</code> ist das aktive Monster von <code>lena</code>.</li>
+        <li>Die <strong>Pfeilspitze</strong> zeigt, wer wen kennt: <code>lena</code> kennt <code>monster1</code>, <code>tim</code> kennt <code>monster2</code>. Die Monster selbst wissen nicht, wem sie gehören.</li>
       </ul>
+      <div class="hinweis">
+        <p>In einem Objektdiagramm lässt man die Methoden in den Objektkarten meist weg. Es geht hier um die Zustände und die Beziehungen.</p>
+      </div>
     </section>
 
     <section class="card" aria-labelledby="referenz">
       <h2 id="referenz">Beziehung als Attribut</h2>
-      <p>Dass Anna ein Buch kennt, kann man auch als Attribut von <code>anna</code> auffassen. Sein Wert ist dann keine Zahl und kein Text, sondern ein anderes Objekt.</p>
+      <p>Dass Lena ihr aktives Monster kennt, kann man auch als Attribut von <code>lena</code> auffassen. Sein Wert ist dann keine Zahl und kein Text, sondern ein anderes Objekt.</p>
       <dl class="begriffe">
-        <dt id="referenz-begriff">Referenz (Verweis)</dt><dd>Ein Attributwert, der auf ein anderes Objekt zeigt. Über die Referenz kann das Objekt das andere Objekt ansprechen.</dd>
+        <dt id="referenz-begriff">Referenz (Verweis)</dt><dd>Ein Attributwert, der auf ein anderes Objekt zeigt. Über die Referenz kann das Objekt das andere Objekt ansprechen. Die Referenz ist nicht das Objekt selbst, sondern ermöglicht den Zugriff darauf.</dd>
       </dl>
       <div class="beispiel">
         <p class="beispiel-titel">Beispiel: dieselbe Beziehung als Attribut</p>
         <div class="objektkarten">
-          <div class="objektkarte" role="img" aria-label="Objektkarte anna : Leser mit ausgeliehenesBuch = buch1">
-            <div class="objektkarte-kopf">anna : Leser</div>
-            <ul><li>name = "Anna Berg"</li><li>ausweisnummer = 1043</li><li>anzahlAusleihen = 1</li><li>ausgeliehenesBuch = buch1</li></ul>
+          <div class="objektkarte" role="img" aria-label="Objektkarte lena mit name = Lena und aktivesMonster = monster1">
+            <div class="objektkarte-kopf">lena</div>
+            <ul><li>name = "Lena"</li><li>aktivesMonster = monster1</li></ul>
           </div>
         </div>
-        <p>Der Wert <code>buch1</code> steht ohne Anführungszeichen. Er ist nicht der Text „buch1“, sondern ein Verweis auf das Objekt <code>buch1</code>.</p>
+        <p>Der Wert <code>monster1</code> steht ohne Anführungszeichen. Er ist nicht der Text „monster1“, sondern ein Verweis auf das Objekt <code>monster1</code>.</p>
       </div>
       <div class="hinweis">
         <p>Im Objektdiagramm zeichnet man eine Beziehung entweder als Linie <strong>oder</strong> als Attribut, nicht beides. Die Linie ist übersichtlicher. In Java wird eine Beziehung später genau als ein solches Attribut mit einer Referenz umgesetzt.</p>
       </div>
     </section>
 
+    <section class="card" aria-labelledby="parameter">
+      <h2 id="parameter">Kennen über einen Parameter</h2>
+      <p>Ein Objekt kann ein anderes auch nur für kurze Zeit kennen. Greift Dravion Granitox an, so bekommt <code>monster1</code> das Ziel <code>monster2</code> als <a href="nachrichten.html#parameter-begriff">Parameter</a> der Nachricht <code>angreifen(monster2)</code> übergeben. Solange der Angriff dauert, kann <code>monster1</code> dem Ziel Nachrichten schicken. Danach kennt es Granitox nicht mehr.</p>
+      <p>Im Objektdiagramm erscheint eine solche kurze Bekanntschaft deshalb nicht als Linie. Linien zeigen nur Beziehungen, die das Objekt sich dauerhaft merkt.</p>
+    </section>
+
     <section class="card" aria-labelledby="veraenderung">
       <h2 id="veraenderung">Beziehungen ändern sich</h2>
-      <p>Auch Beziehungen gehören zur Momentaufnahme. Bevor Anna „Momo“ ausgeliehen hatte, gab es die Linie „hat ausgeliehen“ noch nicht. Gibt sie das Buch zurück, verschwindet die Linie wieder. Ein Objektdiagramm zeigt also immer nur die Beziehungen, die zu diesem Zeitpunkt bestehen.</p>
+      <p>Auch Beziehungen gehören zur Momentaufnahme. Wählt Lena ein anderes Monster als aktives, zeigt ihre Linie danach auf das neue Monster. Ein Objektdiagramm zeigt also immer nur die Beziehungen, die zu diesem Zeitpunkt bestehen.</p>
     </section>
     <nav class="blaettern" aria-label="Blättern">
       <a href="objektkarten.html">← Objektkarten</a>

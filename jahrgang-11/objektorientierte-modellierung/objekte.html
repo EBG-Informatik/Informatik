@@ -22,78 +22,77 @@
 
     <section class="card" aria-labelledby="modell">
       <h2 id="modell">Modell und Modellierung</h2>
-      <p>Software bildet oft einen Ausschnitt der Wirklichkeit ab: die Ausleihe in einer Bibliothek, eine Ampelkreuzung, ein Spiel. Bevor man programmiert, legt man fest, welche Dinge in diesem Ausschnitt vorkommen und was man über sie wissen muss.</p>
+      <p>Software bildet oft einen Ausschnitt der Wirklichkeit oder einer Spielwelt ab. Bevor man programmiert, legt man fest, welche Dinge in diesem Ausschnitt vorkommen und was man über sie wissen muss.</p>
       <dl class="begriffe">
         <dt id="modell-begriff">Modell</dt><dd>Ein vereinfachtes Abbild eines Ausschnitts der Wirklichkeit. Es enthält nur das, was für einen bestimmten Zweck wichtig ist.</dd>
         <dt id="abstraktion">Abstraktion</dt><dd>Das bewusste Weglassen von Einzelheiten, die für den Zweck des Modells keine Rolle spielen.</dd>
         <dt id="modellierung">Modellierung</dt><dd>Der Vorgang, ein Modell zu erstellen: Man wählt aus, was wichtig ist, und lässt alles andere weg.</dd>
-        <dt id="objektorientierte-modellierung">Objektorientierte Modellierung</dt><dd>Eine Art der Modellierung, bei der man den Ausschnitt der Wirklichkeit als eine Menge von Objekten beschreibt, die Eigenschaften haben und miteinander zusammenarbeiten.</dd>
+        <dt id="objektorientierte-modellierung">Objektorientierte Modellierung (OOM)</dt><dd>Eine Art der Modellierung, bei der man den Ausschnitt der Wirklichkeit als eine Menge von Objekten beschreibt, die Eigenschaften haben, etwas tun können und miteinander zusammenarbeiten.</dd>
       </dl>
       <div class="beispiel">
-        <p class="beispiel-titel">Beispiel: Schulbibliothek</p>
-        <p>Für die Ausleihe ist wichtig, welchen Titel ein Buch hat, wer es geschrieben hat und ob es gerade ausgeliehen ist. Die Farbe des Einbands oder das Gewicht spielen keine Rolle und kommen im Modell nicht vor.</p>
-        <p>Für ein Versandlager wäre das Gewicht dagegen wichtig. Welches Modell passend ist, hängt also immer vom Zweck ab.</p>
+        <p class="beispiel-titel">Beispiel: das Monsterspiel</p>
+        <p>In einem Kartenspiel kämpfen Monsterkarten gegeneinander. Für den Kampf ist wichtig, wie ein Monster heißt, wie viel Lebenskraft es noch hat und wie stark es angreift. Wer die Karte gezeichnet hat oder welche Farbe ihr Rahmen hat, spielt für den Kampf keine Rolle und kommt im Modell nicht vor.</p>
+        <p>Für einen Sammlerkatalog wären Zeichner und Seltenheit dagegen wichtig. Welches Modell passend ist, hängt also immer vom Zweck ab.</p>
       </div>
     </section>
 
     <section class="card" aria-labelledby="objekt">
       <h2 id="objekt">Objekte</h2>
       <dl class="begriffe">
-        <dt id="objekt-begriff">Objekt</dt><dd>Ein einzelnes, eindeutig unterscheidbares Ding im Modell. Das kann etwas Gegenständliches sein, etwa ein Buch oder eine Ampel, oder etwas Gedachtes, etwa ein Termin oder ein Konto.</dd>
-        <dt id="identitaet">Identität</dt><dd>Jedes Objekt ist ein eigenes Objekt, auch wenn es einem anderen in allen Eigenschaften gleicht. Zwei Exemplare von „Momo“ mit denselben Angaben sind trotzdem zwei verschiedene Objekte.</dd>
-        <dt id="objektname">Objektname (Bezeichner)</dt><dd>Der Name, unter dem ein Objekt im Modell angesprochen wird, zum Beispiel <code>buch1</code>, <code>anna</code> oder <code>ampel1</code>.</dd>
+        <dt id="objekt-begriff">Objekt</dt><dd>Ein einzelnes, eindeutig unterscheidbares Element im Modell. Das kann etwas Gegenständliches sein, etwa eine Spielkarte oder ein Fahrrad, oder etwas Gedachtes, etwa ein Bankkonto oder ein Spielstand.</dd>
+        <dt id="bezeichner">Bezeichner</dt><dd>Der Name, unter dem ein Objekt im Modell angesprochen wird, zum Beispiel <code>monster1</code>. Zwei verschiedene Objekte brauchen verschiedene Bezeichner.</dd>
+        <dt id="identitaet">Identität</dt><dd>Jedes Objekt ist ein eigenes Objekt, auch wenn es einem anderen in allen Eigenschaften gleicht. Zwei Karten „Dravion“ mit denselben Werten sind trotzdem zwei verschiedene Objekte mit zwei Bezeichnern.</dd>
       </dl>
       <div class="beispiel">
-        <p class="beispiel-titel">Beispiel: Objekte in der Schulbibliothek</p>
+        <p class="beispiel-titel">Beispiel: Objekte im Monsterspiel</p>
         <ul>
-          <li>das Buch „Momo“ von Michael Ende, Objektname <code>buch1</code></li>
-          <li>das Buch „Krabat“ von Otfried Preußler, Objektname <code>buch2</code></li>
-          <li>die Leserin Anna Berg, Objektname <code>anna</code></li>
-          <li>die Ausleihtheke, an der Bücher verliehen werden, Objektname <code>theke</code></li>
+          <li>das Monster „Dravion“, Bezeichner <code>monster1</code></li>
+          <li>das Monster „Granitox“, Bezeichner <code>monster2</code></li>
+          <li>die Trainerin Lena, der Karten gehören, Bezeichner <code>lena</code></li>
         </ul>
+        <p><code>monster1</code> und <code>monster2</code> sind dieselbe Art von Spielkarte. Trotzdem hat jedes Monster seine eigene Lebenskraft.</p>
       </div>
       <div class="hinweis">
-        <p><strong>Tipp: Objekte finden.</strong> Unterstreiche in einer Beschreibung der Situation alle Substantive. Sie sind Kandidaten für Objekte oder für Attribute. Nicht jedes Substantiv wird ein Objekt: „Titel“ ist kein eigenes Ding, sondern eine Eigenschaft des Buchs.</p>
+        <p><strong>Tipp: Objekte finden.</strong> Unterstreiche in einer Beschreibung der Situation alle Substantive. Sie sind Kandidaten für Objekte oder für Attribute. Nicht jedes Substantiv wird ein Objekt: „Lebenskraft“ ist kein eigenes Ding, sondern eine Eigenschaft des Monsters.</p>
       </div>
     </section>
 
     <section class="card" aria-labelledby="attribute">
       <h2 id="attribute">Attribute und Zustand</h2>
       <dl class="begriffe">
-        <dt id="attribut">Attribut</dt><dd>Eine Eigenschaft eines Objekts, die für das Modell wichtig ist, zum Beispiel <code>titel</code> oder <code>ausgeliehen</code> bei einem Buch.</dd>
-        <dt id="attributwert">Attributwert</dt><dd>Der konkrete Wert, den ein Attribut bei einem bestimmten Objekt hat, zum Beispiel <code>"Momo"</code> für das Attribut <code>titel</code> von <code>buch1</code>.</dd>
+        <dt id="attribut">Attribut</dt><dd>Eine Eigenschaft, die wir für ein Objekt festhalten, zum Beispiel <code>lebenskraft</code>.</dd>
+        <dt id="attributwert">Attributwert</dt><dd>Der Wert, den ein Attribut bei einem bestimmten Objekt gerade hat, zum Beispiel <code>40</code> für die Lebenskraft von <code>monster1</code>. Der Attributname ist nicht mit dem Wert zu verwechseln: <code>lebenskraft</code> ist der Name, <code>40</code> der Wert.</dd>
         <dt id="zustand">Zustand</dt><dd>Die Gesamtheit aller Attributwerte eines Objekts zu einem bestimmten Zeitpunkt. Ändert sich ein Attributwert, so ändert sich der Zustand des Objekts.</dd>
       </dl>
       <div class="beispiel">
-        <p class="beispiel-titel">Beispiel: Eine Ampel wechselt ihren Zustand</p>
-        <p>Die Ampel <code>ampel1</code> hat die Attribute <code>farbe</code> und <code>standort</code>. Wenn sie weiterschaltet, ändert sich der Wert von <code>farbe</code>. Der Standort bleibt gleich.</p>
-        <div class="objektkarten">
-          <div class="objektkarte" role="img" aria-label="Objektkarte ampel1 : Ampel mit farbe = rot und standort = Schulstraße">
-            <div class="objektkarte-kopf">ampel1 : Ampel</div>
-            <ul><li>farbe = "rot"</li><li>standort = "Schulstraße"</li></ul>
-          </div>
-          <div class="objektkarten-pfeil" aria-hidden="true">→<small>schaltet weiter</small></div>
-          <div class="objektkarte" role="img" aria-label="Objektkarte ampel1 : Ampel mit farbe = rotgelb und standort = Schulstraße">
-            <div class="objektkarte-kopf">ampel1 : Ampel</div>
-            <ul><li class="geaendert">farbe = "rotgelb"</li><li>standort = "Schulstraße"</li></ul>
-          </div>
+        <p class="beispiel-titel">Beispiel: zwei Monster</p>
+        <div class="tabelle-scroll">
+          <table class="tabelle">
+            <thead><tr><th>Attribut</th><th>Wert bei <code>monster1</code></th><th>Wert bei <code>monster2</code></th></tr></thead>
+            <tbody>
+              <tr><td><code>name</code></td><td><code>"Dravion"</code></td><td><code>"Granitox"</code></td></tr>
+              <tr><td><code>lebenskraft</code></td><td><code>40</code></td><td><code>50</code></td></tr>
+              <tr><td><code>angriffskraft</code></td><td><code>12</code></td><td><code>9</code></td></tr>
+            </tbody>
+          </table>
         </div>
-        <p>Es ist dasselbe Objekt mit derselben Identität, aber in einem anderen Zustand.</p>
+        <p>Beide Monster haben dieselben Attribute, aber verschiedene Werte. Wird <code>monster2</code> von Dravion getroffen, sinkt seine Lebenskraft von 50 auf 38. Sein Zustand ändert sich, es bleibt aber dasselbe Objekt mit demselben Bezeichner.</p>
       </div>
     </section>
 
     <section class="card" aria-labelledby="methoden">
       <h2 id="methoden">Methoden: was Objekte können</h2>
       <dl class="begriffe">
-        <dt id="methode">Methode</dt><dd>Eine Fähigkeit eines Objekts, also etwas, das es tun kann. Methoden schreibt man mit runden Klammern, zum Beispiel <code>weiterschalten()</code>. Eine Methode kann den Zustand des Objekts verändern oder Auskunft über ihn geben.</dd>
+        <dt id="methode">Methode</dt><dd>Eine Handlung oder eine Auskunft, die man von einem Objekt verlangen kann. Methoden schreibt man mit runden Klammern, zum Beispiel <code>gibLebenskraft()</code>. In den Klammern können Angaben stehen, die die Methode braucht. Welche Wirkung eine Methode hat, legt man bei der Modellierung fest.</dd>
       </dl>
       <div class="beispiel">
-        <p class="beispiel-titel">Beispiel</p>
+        <p class="beispiel-titel">Beispiel: Methoden eines Monsters</p>
         <ul>
-          <li>Eine Ampel kann weiterschalten: <code>weiterschalten()</code>. Dabei ändert sich ihre Farbe.</li>
-          <li>Ein Buch kann ausgeliehen werden: <code>ausleihen()</code>. Danach ist das Attribut <code>ausgeliehen</code> wahr.</li>
-          <li>Ein Buch kann Auskunft geben, ob es ausgeliehen ist: <code>istAusgeliehen()</code>. Dabei ändert sich nichts.</li>
+          <li><code>angreifen(pZiel)</code>: Das Monster greift ein anderes Monster an, das Ziel.</li>
+          <li><code>verteidigen(pAngriffskraft)</code>: Das Monster wird getroffen und verliert so viel Lebenskraft, wie die Angriffskraft angibt.</li>
+          <li><code>gibLebenskraft()</code>: Das Monster sagt, wie viel Lebenskraft es noch hat. Dabei ändert sich nichts.</li>
         </ul>
+        <p>Die Bezeichnungen in den Klammern, <code>pZiel</code> und <code>pAngriffskraft</code>, heißen <a href="nachrichten.html#parameter-begriff">Parameter</a>. Sie stehen für die Angaben, die die Methode braucht.</p>
       </div>
       <p>Wie ein Objekt ein anderes auffordert, eine Methode auszuführen, steht auf der Seite <a href="nachrichten.html">Nachrichten zwischen Objekten</a>.</p>
     </section>
@@ -103,13 +102,14 @@
       <p>Ein Objekt hat <strong>Attribute</strong>, die beschreiben, wie es ist, und <strong>Methoden</strong>, die beschreiben, was es kann.</p>
       <div class="tabelle-scroll">
         <table class="tabelle">
-          <thead><tr><th>Begriff</th><th>Frage</th><th>Beispiel Ampel</th></tr></thead>
+          <thead><tr><th>Begriff</th><th>Frage</th><th>Beispiel Monster</th></tr></thead>
           <tbody>
-            <tr><td>Objekt</td><td>Um welches Ding geht es?</td><td><code>ampel1</code></td></tr>
-            <tr><td>Attribut</td><td>Welche Eigenschaften hat es?</td><td><code>farbe</code>, <code>standort</code></td></tr>
-            <tr><td>Attributwert</td><td>Welchen Wert hat eine Eigenschaft gerade?</td><td><code>"rot"</code></td></tr>
-            <tr><td>Zustand</td><td>Wie ist das Objekt gerade insgesamt?</td><td>rot, in der Schulstraße</td></tr>
-            <tr><td>Methode</td><td>Was kann das Objekt?</td><td><code>weiterschalten()</code></td></tr>
+            <tr><td>Objekt</td><td>Um welches Ding geht es?</td><td>das Monster Dravion</td></tr>
+            <tr><td>Bezeichner</td><td>Wie spricht man es an?</td><td><code>monster1</code></td></tr>
+            <tr><td>Attribut</td><td>Welche Eigenschaften hat es?</td><td><code>name</code>, <code>lebenskraft</code>, <code>angriffskraft</code></td></tr>
+            <tr><td>Attributwert</td><td>Welchen Wert hat eine Eigenschaft gerade?</td><td><code>40</code></td></tr>
+            <tr><td>Zustand</td><td>Wie ist das Objekt gerade insgesamt?</td><td>Dravion mit 40 Lebenskraft und 12 Angriffskraft</td></tr>
+            <tr><td>Methode</td><td>Was kann das Objekt?</td><td><code>angreifen(pZiel)</code></td></tr>
           </tbody>
         </table>
       </div>
