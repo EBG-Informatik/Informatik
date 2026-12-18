@@ -514,3 +514,82 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 @media (max-width: 44rem) {
   .werkstatt { grid-template-columns: 1fr; }
 }
+
+/* Jahrgang 11: Skript zum Nachschlagen */
+.begriffe dt[id] { scroll-margin-top: 1rem; }
+.begriffe dt:target, .begriffe dt:target + dd { background: #ffe5a0; border-radius: .25rem; }
+.beispiel {
+  margin-block: 1rem;
+  padding: .75rem 1rem;
+  background: #f6f1e7;
+  border-left: 4px solid #c9a24a;
+  border-radius: 0 .5rem .5rem 0;
+}
+.beispiel > :first-child { margin-top: 0; }
+.beispiel > :last-child { margin-bottom: 0; }
+.beispiel-titel { font-weight: 700; color: #6b5214; }
+.hinweis {
+  margin-block: 1rem;
+  padding: .75rem 1rem;
+  background: #eaf5f4;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 .5rem .5rem 0;
+}
+.hinweis > :first-child { margin-top: 0; }
+.hinweis > :last-child { margin-bottom: 0; }
+.objektkarten { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-block: 1rem; }
+.objektkarte {
+  display: inline-block;
+  min-width: 13rem;
+  background: white;
+  border: 2px solid #182a36;
+  font: .95rem/1.5 ui-monospace, monospace;
+}
+.objektkarte-kopf {
+  padding: .3rem .8rem;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-weight: 700;
+  border-bottom: 2px solid #182a36;
+  background: #edf5f5;
+}
+.objektkarte ul { list-style: none; margin: 0; padding: .4rem .8rem; }
+.objektkarte .geaendert { background: #ffe5a0; }
+.objektkarten-pfeil { font-size: 1.5rem; color: #435965; text-align: center; }
+.objektkarten-pfeil small { display: block; font: .85rem ui-monospace, monospace; }
+.diagramm { margin: 1rem 0; overflow-x: auto; }
+.diagramm svg { display: block; width: 100%; min-width: 34rem; height: auto; }
+.diagramm figcaption { margin-top: .5rem; font-size: .9rem; color: #435965; }
+.diagramm text { font: 14px system-ui, sans-serif; fill: #182a36; }
+.diagramm .mono { font-family: ui-monospace, monospace; }
+.diagramm .kopf { font-weight: 700; text-decoration: underline; }
+.diagramm .karte { fill: white; stroke: #182a36; stroke-width: 2; }
+.diagramm .karte-kopf { fill: #edf5f5; stroke: #182a36; stroke-width: 2; }
+.diagramm .linie { stroke: #182a36; stroke-width: 1.5; fill: none; }
+.diagramm .lebenslinie { stroke: #566a76; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.diagramm .aktiv { fill: #cce9e7; stroke: #182a36; stroke-width: 1.5; }
+.diagramm .antwort { stroke: #182a36; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.diagramm .beschriftung { font-style: italic; fill: #435965; }
+.tabelle { border-collapse: collapse; margin-block: 1rem; }
+.tabelle :is(th, td) { border: 1px solid var(--border); padding: .35rem .7rem; text-align: left; vertical-align: top; }
+.tabelle thead th { background: #eaf5f4; }
+.tabelle-scroll { overflow-x: auto; }
+.blaettern {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.stichwort-buchstaben { margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-weight: 700; }
+.stichwoerter { columns: 2 16rem; column-gap: 2rem; margin: 0; }
+.stichwoerter > div { break-inside: avoid; margin-bottom: 1.25rem; }
+.stichwoerter h3 { margin: 0 0 .3rem; color: var(--accent); }
+.stichwoerter ul { list-style: none; margin: 0; padding: 0; }
+.stichwoerter li { margin-bottom: .2rem; }
+.stichwoerter small { color: #435965; }
+.diagramm .beschriftung { paint-order: stroke; stroke: white; stroke-width: 5px; stroke-linejoin: round; }
+.diagramm .mono.beschriftung { font-style: normal; fill: #182a36; }

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beziehungen zwischen Objekten | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Objektorientierte Modellierung</a></li><li><a href="beziehungen.html" aria-current="page">Beziehungen zwischen Objekten</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Beziehungen zwischen Objekten</h1><p>Objekte arbeiten zusammen. Dafür müssen sie einander kennen.</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#kennen">Objekte kennen einander</a>
+      <a href="#objektdiagramm">Das Objektdiagramm</a>
+      <a href="#referenz">Beziehung als Attribut</a>
+      <a href="#veraenderung">Beziehungen ändern sich</a>
+    </nav>
+
+    <section class="card" aria-labelledby="kennen">
+      <h2 id="kennen">Objekte kennen einander</h2>
+      <p>Ein einzelnes Objekt kann wenig allein erledigen. Die Ausleihtheke muss wissen, welche Bücher es gibt, und Anna muss wissen, welches Buch sie ausgeliehen hat. Ein Objekt kann einem anderen nur dann eine Nachricht schicken, wenn es dieses Objekt <strong>kennt</strong>.</p>
+      <dl class="begriffe">
+        <dt id="beziehung">Beziehung</dt><dd>Eine Verbindung zwischen zwei Objekten. Sie drückt aus, dass ein Objekt ein anderes kennt und es deshalb ansprechen kann. In der UML heißt eine Beziehung zwischen zwei einzelnen Objekten auch <em>Link</em>.</dd>
+        <dt id="gerichtete-beziehung">Gerichtete Beziehung</dt><dd>Eine Beziehung, die nur in eine Richtung gilt. Eine Pfeilspitze zeigt die Richtung: Das Objekt am Anfang des Pfeils kennt das Objekt an der Spitze, aber nicht unbedingt umgekehrt.</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="objektdiagramm">
+      <h2 id="objektdiagramm">Das Objektdiagramm</h2>
+      <dl class="begriffe">
+        <dt id="objektdiagramm-begriff">Objektdiagramm</dt><dd>Ein UML-Diagramm aus mehreren Objektkarten und den Beziehungen zwischen ihnen. Es zeigt eine Momentaufnahme des ganzen Modells: welche Objekte es gibt, in welchem Zustand sie sind und wer wen kennt.</dd>
+      </dl>
+      <figure class="diagramm">
+        <svg viewBox="0 0 990 320" role="img" aria-labelledby="od-titel">
+          <title id="od-titel">Objektdiagramm der Schulbibliothek nach der Ausleihe: theke verwaltet buch1 und buch2, anna hat buch1 ausgeliehen.</title>
+          <defs>
+            <marker id="od-pfeil" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1,1 L11,6 L1,11" fill="none" stroke="#182a36" stroke-width="1.5"/>
+            </marker>
+          </defs>
+          <line class="linie" x1="250" y1="165" x2="380" y2="74" marker-end="url(#od-pfeil)"/>
+          <line class="linie" x1="250" y1="185" x2="380" y2="254" marker-end="url(#od-pfeil)"/>
+          <line class="linie" x1="760" y1="74" x2="630" y2="74" marker-end="url(#od-pfeil)"/>
+          <text class="beschriftung" x="318" y="124" text-anchor="middle">verwaltet</text>
+          <text class="beschriftung" x="318" y="226" text-anchor="middle">verwaltet</text>
+          <text class="beschriftung" x="695" y="64" text-anchor="middle">hat ausgeliehen</text>
+
+          <rect class="karte" x="20" y="140" width="230" height="68"/>
+          <rect class="karte-kopf" x="20" y="140" width="230" height="30"/>
+          <text class="mono kopf" x="135" y="160" text-anchor="middle">theke : Theke</text>
+          <text class="mono" x="30" y="194">name = "Schulbibliothek"</text>
+
+          <rect class="karte" x="380" y="20" width="250" height="108"/>
+          <rect class="karte-kopf" x="380" y="20" width="250" height="30"/>
+          <text class="mono kopf" x="505" y="40" text-anchor="middle">buch1 : Buch</text>
+          <text class="mono" x="390" y="72">titel = "Momo"</text>
+          <text class="mono" x="390" y="94">autor = "Michael Ende"</text>
+          <text class="mono" x="390" y="116">ausgeliehen = true</text>
+
+          <rect class="karte" x="380" y="200" width="250" height="108"/>
+          <rect class="karte-kopf" x="380" y="200" width="250" height="30"/>
+          <text class="mono kopf" x="505" y="220" text-anchor="middle">buch2 : Buch</text>
+          <text class="mono" x="390" y="252">titel = "Krabat"</text>
+          <text class="mono" x="390" y="274">autor = "Otfried Preußler"</text>
+          <text class="mono" x="390" y="296">ausgeliehen = false</text>
+
+          <rect class="karte" x="760" y="20" width="210" height="108"/>
+          <rect class="karte-kopf" x="760" y="20" width="210" height="30"/>
+          <text class="mono kopf" x="865" y="40" text-anchor="middle">anna : Leser</text>
+          <text class="mono" x="770" y="72">name = "Anna Berg"</text>
+          <text class="mono" x="770" y="94">ausweisnummer = 1043</text>
+          <text class="mono" x="770" y="116">anzahlAusleihen = 1</text>
+        </svg>
+        <figcaption>Objektdiagramm der Schulbibliothek, nachdem Anna „Momo“ ausgeliehen hat.</figcaption>
+      </figure>
+      <p>So liest man das Diagramm:</p>
+      <ul>
+        <li>Jede <strong>Linie</strong> ist eine Beziehung zwischen zwei Objekten.</li>
+        <li>Die <strong>Beschriftung</strong> sagt, worin die Beziehung besteht, zum Beispiel „verwaltet“ oder „hat ausgeliehen“.</li>
+        <li>Die <strong>Pfeilspitze</strong> zeigt, wer wen kennt: <code>theke</code> kennt beide Bücher, und <code>anna</code> kennt <code>buch1</code>. Das Buch selbst weiß nicht, wer es ausgeliehen hat.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="referenz">
+      <h2 id="referenz">Beziehung als Attribut</h2>
+      <p>Dass Anna ein Buch kennt, kann man auch als Attribut von <code>anna</code> auffassen. Sein Wert ist dann keine Zahl und kein Text, sondern ein anderes Objekt.</p>
+      <dl class="begriffe">
+        <dt id="referenz-begriff">Referenz (Verweis)</dt><dd>Ein Attributwert, der auf ein anderes Objekt zeigt. Über die Referenz kann das Objekt das andere Objekt ansprechen.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: dieselbe Beziehung als Attribut</p>
+        <div class="objektkarten">
+          <div class="objektkarte" role="img" aria-label="Objektkarte anna : Leser mit ausgeliehenesBuch = buch1">
+            <div class="objektkarte-kopf">anna : Leser</div>
+            <ul><li>name = "Anna Berg"</li><li>ausweisnummer = 1043</li><li>anzahlAusleihen = 1</li><li>ausgeliehenesBuch = buch1</li></ul>
+          </div>
+        </div>
+        <p>Der Wert <code>buch1</code> steht ohne Anführungszeichen. Er ist nicht der Text „buch1“, sondern ein Verweis auf das Objekt <code>buch1</code>.</p>
+      </div>
+      <div class="hinweis">
+        <p>Im Objektdiagramm zeichnet man eine Beziehung entweder als Linie <strong>oder</strong> als Attribut, nicht beides. Die Linie ist übersichtlicher. In Java wird eine Beziehung später genau als ein solches Attribut mit einer Referenz umgesetzt.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="veraenderung">
+      <h2 id="veraenderung">Beziehungen ändern sich</h2>
+      <p>Auch Beziehungen gehören zur Momentaufnahme. Bevor Anna „Momo“ ausgeliehen hatte, gab es die Linie „hat ausgeliehen“ noch nicht. Gibt sie das Buch zurück, verschwindet die Linie wieder. Ein Objektdiagramm zeigt also immer nur die Beziehungen, die zu diesem Zeitpunkt bestehen.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="objektkarten.html">← Objektkarten</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="nachrichten.html">Nachrichten zwischen Objekten →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

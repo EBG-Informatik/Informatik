@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nachrichten zwischen Objekten | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Objektorientierte Modellierung</a></li><li><a href="nachrichten.html" aria-current="page">Nachrichten zwischen Objekten</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Nachrichten zwischen Objekten</h1><p>Wie bringt ein Objekt ein anderes dazu, etwas zu tun?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#nachricht">Nachrichten</a>
+      <a href="#schreibweise">Schreibweise</a>
+      <a href="#parameter">Parameter</a>
+      <a href="#rueckgabe">Rückgabewert</a>
+      <a href="#auftrag-anfrage">Aufträge und Anfragen</a>
+      <a href="#kapselung">Datenkapselung</a>
+      <a href="#ablauf">Ablauf</a>
+    </nav>
+
+    <section class="card" aria-labelledby="nachricht">
+      <h2 id="nachricht">Nachrichten</h2>
+      <p>Objekte arbeiten zusammen, indem sie einander Nachrichten schicken. Die Ausleihtheke leiht ein Buch nicht selbst aus. Sie bittet das Buch, sich als ausgeliehen zu merken.</p>
+      <dl class="begriffe">
+        <dt id="nachricht-begriff">Nachricht</dt><dd>Die Aufforderung eines Objekts an ein anderes Objekt, eine bestimmte Methode auszuführen.</dd>
+        <dt id="sender">Sender</dt><dd>Das Objekt, das die Nachricht schickt.</dd>
+        <dt id="empfaenger">Empfänger</dt><dd>Das Objekt, das die Nachricht erhält und daraufhin die passende Methode ausführt. Ein Objekt versteht nur Nachrichten, für die es eine Methode hat.</dd>
+        <dt id="methodenaufruf">Methodenaufruf</dt><dd>Ein anderer Name für das Schicken einer Nachricht: Der Sender ruft eine Methode des Empfängers auf.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel</p>
+        <p>Die Theke schickt dem Buch die Nachricht <code>ausleihen()</code>. Sender ist <code>theke</code>, Empfänger ist <code>buch1</code>. Das Buch führt seine Methode <code>ausleihen()</code> aus und setzt dabei sein Attribut <code>ausgeliehen</code> auf <code>true</code>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="schreibweise">
+      <h2 id="schreibweise">Schreibweise</h2>
+      <dl class="begriffe">
+        <dt id="punktschreibweise">Punktschreibweise</dt><dd>Eine Nachricht wird als <code>empfaenger.methode()</code> geschrieben: zuerst der Empfänger, dann ein Punkt, dann der Name der Methode mit runden Klammern. Die Klammern stehen immer, auch wenn sie leer sind.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiele</p>
+        <ul>
+          <li><code>ampel1.weiterschalten()</code>: Die Ampel soll weiterschalten.</li>
+          <li><code>buch1.ausleihen()</code>: Das Buch soll sich als ausgeliehen merken.</li>
+          <li><code>buch1.istAusgeliehen()</code>: Das Buch soll sagen, ob es ausgeliehen ist.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="parameter">
+      <h2 id="parameter">Parameter</h2>
+      <dl class="begriffe">
+        <dt id="parameter-begriff">Parameter</dt><dd>Eine Zusatzangabe, die mit der Nachricht übergeben wird, weil der Empfänger sie zum Ausführen der Methode braucht. Parameter stehen in den runden Klammern. Mehrere Parameter werden durch Kommas getrennt.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiele</p>
+        <ul>
+          <li><code>ampel1.farbeSetzen("gruen")</code>: Der Parameter <code>"gruen"</code> sagt, welche Farbe die Ampel zeigen soll.</li>
+          <li><code>anna.ausleiheHinzufuegen(buch1)</code>: Der Parameter ist hier ein Objekt. Anna erfährt so, welches Buch sie ausgeliehen hat, und kann es sich merken.</li>
+          <li><code>theke.ausleihen(anna, buch1)</code>: zwei Parameter, wer leiht und was geliehen wird.</li>
+        </ul>
+      </div>
+      <div class="hinweis">
+        <p>Wird ein Objekt als Parameter übergeben, lernt der Empfänger es dadurch kennen. Die Theke kennt Anna vorher nicht, kann ihr aber eine Nachricht schicken, sobald sie <code>anna</code> als Parameter erhalten hat.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="rueckgabe">
+      <h2 id="rueckgabe">Rückgabewert</h2>
+      <dl class="begriffe">
+        <dt id="rueckgabewert">Rückgabewert</dt><dd>Der Wert, den der Empfänger nach dem Ausführen der Methode an den Sender zurückschickt. Er ist die Antwort auf die Nachricht.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiele</p>
+        <ul>
+          <li><code>buch2.istAusgeliehen()</code> liefert <code>false</code>.</li>
+          <li><code>ampel1.gibFarbe()</code> liefert <code>"rot"</code>, wenn die Ampel gerade rot zeigt.</li>
+          <li><code>theke.ausleihen(anna, buch1)</code> liefert <code>true</code>, wenn die Ausleihe geklappt hat.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="auftrag-anfrage">
+      <h2 id="auftrag-anfrage">Aufträge und Anfragen</h2>
+      <p>Nach ihrer Wirkung unterscheidet man zwei Arten von Methoden.</p>
+      <dl class="begriffe">
+        <dt id="auftrag">Auftrag (verändernde Methode)</dt><dd>Eine Methode, die den Zustand des Empfängers verändert. Sie hat meist keinen Rückgabewert. Beispiele: <code>weiterschalten()</code>, <code>ausleihen()</code>.</dd>
+        <dt id="anfrage">Anfrage (sondierende Methode)</dt><dd>Eine Methode, die Auskunft über den Zustand des Empfängers gibt und dafür einen Rückgabewert liefert. Sie verändert den Zustand nicht. Beispiele: <code>gibFarbe()</code>, <code>istAusgeliehen()</code>.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Nachricht</th><th>Art</th><th>Wirkung</th><th>Rückgabewert</th></tr></thead>
+          <tbody>
+            <tr><td><code>ampel1.weiterschalten()</code></td><td>Auftrag</td><td><code>farbe</code> wechselt von <code>"rot"</code> zu <code>"rotgelb"</code></td><td>keiner</td></tr>
+            <tr><td><code>ampel1.gibFarbe()</code></td><td>Anfrage</td><td>keine Änderung</td><td><code>"rotgelb"</code></td></tr>
+            <tr><td><code>buch1.ausleihen()</code></td><td>Auftrag</td><td><code>ausgeliehen</code> wird <code>true</code></td><td>keiner</td></tr>
+            <tr><td><code>buch1.istAusgeliehen()</code></td><td>Anfrage</td><td>keine Änderung</td><td><code>true</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hinweis">
+        <p><strong>Konvention:</strong> Namen von Anfragen beginnen oft mit <code>gib…</code>, <code>ist…</code> oder <code>hat…</code>. Namen von Aufträgen sind meist Verben: <code>ausleihen</code>, <code>weiterschalten</code>, <code>farbeSetzen</code>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="kapselung">
+      <h2 id="kapselung">Datenkapselung</h2>
+      <dl class="begriffe">
+        <dt id="datenkapselung">Datenkapselung</dt><dd>Der Grundsatz, dass andere Objekte die Attributwerte eines Objekts nicht direkt ändern. Sie schicken stattdessen eine Nachricht, und das Objekt verändert seinen Zustand selbst mit einer seiner Methoden.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel</p>
+        <p>Die Theke schreibt nicht selbst <code>ausgeliehen = true</code> in das Buch. Sie schickt <code>buch1.ausleihen()</code>. So bleibt das Buch für seinen Zustand verantwortlich und könnte zum Beispiel verhindern, dass es zweimal gleichzeitig ausgeliehen wird.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ablauf">
+      <h2 id="ablauf">Ablauf einer Nachricht</h2>
+      <ol>
+        <li>Der Sender schickt die Nachricht, gegebenenfalls mit Parametern, an den Empfänger.</li>
+        <li>Der Sender wartet, bis der Empfänger fertig ist.</li>
+        <li>Der Empfänger führt die passende Methode aus. Dabei kann er seinen Zustand ändern und selbst Nachrichten an andere Objekte schicken.</li>
+        <li>Der Empfänger schickt gegebenenfalls einen Rückgabewert zurück.</li>
+        <li>Der Sender macht weiter.</li>
+      </ol>
+      <p>Wie man eine Folge solcher Nachrichten übersichtlich darstellt, zeigt die Seite <a href="sequenzdiagramme.html">Sequenzdiagramme</a>.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="beziehungen.html">← Beziehungen zwischen Objekten</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="sequenzdiagramme.html">Sequenzdiagramme →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

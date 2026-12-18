@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Objektkarten | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Objektorientierte Modellierung</a></li><li><a href="objektkarten.html" aria-current="page">Objektkarten</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Objektkarten</h1><p>Wie stellt man ein einzelnes Objekt und seinen Zustand übersichtlich dar?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#objektkarte">Die Objektkarte</a>
+      <a href="#schreibweise">Schreibweisen</a>
+      <a href="#werte">Arten von Werten</a>
+      <a href="#momentaufnahme">Momentaufnahmen</a>
+      <a href="#fehler">Typische Fehler</a>
+    </nav>
+
+    <section class="card" aria-labelledby="objektkarte">
+      <h2 id="objektkarte">Die Objektkarte</h2>
+      <dl class="begriffe">
+        <dt id="uml">UML</dt><dd>Abkürzung für <em>Unified Modeling Language</em>, eine weltweit einheitliche grafische Sprache zur Modellierung von Software. Sie besteht aus verschiedenen Diagrammarten, zum Beispiel Objektdiagrammen und Sequenzdiagrammen.</dd>
+        <dt id="objektkarte-begriff">Objektkarte</dt><dd>Die Darstellung eines einzelnen Objekts in der UML. Sie zeigt den Objektnamen und die Attributwerte des Objekts.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: Objektkarte des Buchs „Momo“</p>
+        <div class="objektkarten">
+          <div class="objektkarte" role="img" aria-label="Objektkarte buch1 : Buch mit titel = Momo, autor = Michael Ende, ausgeliehen = false">
+            <div class="objektkarte-kopf">buch1 : Buch</div>
+            <ul><li>titel = "Momo"</li><li>autor = "Michael Ende"</li><li>ausgeliehen = false</li></ul>
+          </div>
+        </div>
+      </div>
+      <p>Eine Objektkarte besteht aus zwei Teilen:</p>
+      <dl class="begriffe">
+        <dt>Kopf</dt><dd>Oben steht <code>objektname : Klasse</code>, <strong>unterstrichen</strong>. Die Unterstreichung zeigt, dass ein einzelnes Objekt gemeint ist. Nach dem Doppelpunkt steht, zu welcher Art von Objekten es gehört, hier zu den Büchern. Diese Art heißt Klasse und ist Thema des nächsten Abschnitts.</dd>
+        <dt>Rumpf</dt><dd>Darunter steht in jeder Zeile ein Attribut mit seinem Wert: <code>attribut = wert</code>.</dd>
+      </dl>
+      <dl class="begriffe">
+        <dt id="anonymes-objekt">Anonymes Objekt</dt><dd>Ein Objekt, bei dem der Objektname weggelassen wird, weil es nur auf die Art ankommt. Der Kopf lautet dann zum Beispiel <code>: Buch</code>. Der Doppelpunkt bleibt stehen.</dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="schreibweise">
+      <h2 id="schreibweise">Schreibweisen</h2>
+      <dl class="begriffe">
+        <dt id="konvention">Konvention</dt><dd>Eine Vereinbarung darüber, wie etwas geschrieben wird. Sie ist keine Pflicht der Sprache, macht Diagramme und Programme aber für alle leichter lesbar.</dd>
+        <dt id="camelcase">Kamelschreibweise (camelCase)</dt><dd>Besteht ein Name aus mehreren Wörtern, schreibt man sie ohne Leerzeichen zusammen und beginnt jedes weitere Wort mit einem Großbuchstaben: <code>anzahlAusleihen</code>, <code>istAusgeliehen</code>. Die Großbuchstaben ragen heraus wie die Höcker eines Kamels.</dd>
+      </dl>
+      <p>Für Objektkarten verwenden wir diese Konventionen, die auch später in Java gelten:</p>
+      <ul>
+        <li>Objektnamen und Attributnamen beginnen mit einem <strong>Kleinbuchstaben</strong>: <code>buch1</code>, <code>titel</code>.</li>
+        <li>Klassennamen beginnen mit einem <strong>Großbuchstaben</strong>: <code>Buch</code>, <code>Leser</code>.</li>
+        <li>Namen enthalten keine Leerzeichen, keine Umlaute und kein ß: <code>standort</code> statt <code>Standort der Ampel</code>, <code>ausleiheHinzufuegen</code> statt <code>ausleiheHinzufügen</code>.</li>
+        <li>Mehrere Wörter werden in Kamelschreibweise verbunden.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="werte">
+      <h2 id="werte">Arten von Werten</h2>
+      <dl class="begriffe">
+        <dt id="datentyp">Datentyp</dt><dd>Die Art eines Werts. Der Datentyp legt fest, welche Werte ein Attribut annehmen kann, zum Beispiel nur ganze Zahlen oder nur wahr und falsch.</dd>
+        <dt id="zeichenkette">Zeichenkette</dt><dd>Ein Text aus beliebigen Zeichen. Zeichenketten stehen in Anführungszeichen: <code>"Momo"</code>, <code>"Schulstraße"</code>. Im Inhalt der Zeichenkette sind Umlaute und Leerzeichen erlaubt.</dd>
+        <dt id="wahrheitswert">Wahrheitswert</dt><dd>Ein Wert, der nur wahr oder falsch sein kann. Er wird <code>true</code> (wahr) oder <code>false</code> (falsch) geschrieben, ohne Anführungszeichen.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Art des Werts</th><th>Schreibweise</th><th>Beispiel</th></tr></thead>
+          <tbody>
+            <tr><td>ganze Zahl</td><td>Ziffern, ohne Anführungszeichen</td><td><code>ausweisnummer = 1043</code></td></tr>
+            <tr><td>Kommazahl</td><td>mit Punkt statt Komma</td><td><code>gebuehr = 2.50</code></td></tr>
+            <tr><td>Zeichenkette</td><td>in Anführungszeichen</td><td><code>titel = "Momo"</code></td></tr>
+            <tr><td>Wahrheitswert</td><td><code>true</code> oder <code>false</code></td><td><code>ausgeliehen = false</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hinweis">
+        <p>Der Wert <code>1043</code> ist eine Zahl, mit der man rechnen kann. Der Wert <code>"1043"</code> ist eine Zeichenkette, die zufällig aus Ziffern besteht. Für Java ist dieser Unterschied wichtig.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="momentaufnahme">
+      <h2 id="momentaufnahme">Momentaufnahmen</h2>
+      <p>Eine Objektkarte zeigt den Zustand eines Objekts zu <strong>einem</strong> Zeitpunkt, wie ein Foto. Ändert sich ein Attributwert, braucht man eine neue Objektkarte. Mit zwei Karten nebeneinander lässt sich zeigen, was eine Methode bewirkt.</p>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: Anna leiht „Momo“ aus</p>
+        <div class="objektkarten">
+          <div class="objektkarte" role="img" aria-label="Vorher: buch1 : Buch mit ausgeliehen = false">
+            <div class="objektkarte-kopf">buch1 : Buch</div>
+            <ul><li>titel = "Momo"</li><li>autor = "Michael Ende"</li><li>ausgeliehen = false</li></ul>
+          </div>
+          <div class="objektkarten-pfeil" aria-hidden="true">→<small>ausleihen()</small></div>
+          <div class="objektkarte" role="img" aria-label="Nachher: buch1 : Buch mit ausgeliehen = true">
+            <div class="objektkarte-kopf">buch1 : Buch</div>
+            <ul><li>titel = "Momo"</li><li>autor = "Michael Ende"</li><li class="geaendert">ausgeliehen = true</li></ul>
+          </div>
+        </div>
+        <div class="objektkarten">
+          <div class="objektkarte" role="img" aria-label="Vorher: anna : Leser mit anzahlAusleihen = 0">
+            <div class="objektkarte-kopf">anna : Leser</div>
+            <ul><li>name = "Anna Berg"</li><li>ausweisnummer = 1043</li><li>anzahlAusleihen = 0</li></ul>
+          </div>
+          <div class="objektkarten-pfeil" aria-hidden="true">→<small>ausleiheHinzufuegen(buch1)</small></div>
+          <div class="objektkarte" role="img" aria-label="Nachher: anna : Leser mit anzahlAusleihen = 1">
+            <div class="objektkarte-kopf">anna : Leser</div>
+            <ul><li>name = "Anna Berg"</li><li>ausweisnummer = 1043</li><li class="geaendert">anzahlAusleihen = 1</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="fehler">
+      <h2 id="fehler">Typische Fehler</h2>
+      <ul>
+        <li>Der Kopf ist nicht unterstrichen. Dann ist nicht erkennbar, dass ein einzelnes Objekt gemeint ist.</li>
+        <li>Zeichenketten stehen ohne Anführungszeichen oder Wahrheitswerte mit Anführungszeichen.</li>
+        <li>Methoden werden in die Objektkarte geschrieben. Eine Objektkarte zeigt nur Attribute und ihre Werte.</li>
+        <li>Ein Attribut steht ohne Wert in der Karte. In einer Objektkarte hat jedes Attribut einen Wert.</li>
+      </ul>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="objekte.html">← Objekte</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="beziehungen.html">Beziehungen zwischen Objekten →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

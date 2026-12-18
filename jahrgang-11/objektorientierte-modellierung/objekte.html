@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Objekte | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Objektorientierte Modellierung</a></li><li><a href="objekte.html" aria-current="page">Objekte</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Objekte</h1><p>Woraus besteht ein objektorientiertes Modell, und was weiß und kann ein einzelnes Objekt?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#modell">Modell und Modellierung</a>
+      <a href="#objekt">Objekte</a>
+      <a href="#attribute">Attribute und Zustand</a>
+      <a href="#methoden">Methoden</a>
+      <a href="#ueberblick">Überblick</a>
+    </nav>
+
+    <section class="card" aria-labelledby="modell">
+      <h2 id="modell">Modell und Modellierung</h2>
+      <p>Software bildet oft einen Ausschnitt der Wirklichkeit ab: die Ausleihe in einer Bibliothek, eine Ampelkreuzung, ein Spiel. Bevor man programmiert, legt man fest, welche Dinge in diesem Ausschnitt vorkommen und was man über sie wissen muss.</p>
+      <dl class="begriffe">
+        <dt id="modell-begriff">Modell</dt><dd>Ein vereinfachtes Abbild eines Ausschnitts der Wirklichkeit. Es enthält nur das, was für einen bestimmten Zweck wichtig ist.</dd>
+        <dt id="abstraktion">Abstraktion</dt><dd>Das bewusste Weglassen von Einzelheiten, die für den Zweck des Modells keine Rolle spielen.</dd>
+        <dt id="modellierung">Modellierung</dt><dd>Der Vorgang, ein Modell zu erstellen: Man wählt aus, was wichtig ist, und lässt alles andere weg.</dd>
+        <dt id="objektorientierte-modellierung">Objektorientierte Modellierung</dt><dd>Eine Art der Modellierung, bei der man den Ausschnitt der Wirklichkeit als eine Menge von Objekten beschreibt, die Eigenschaften haben und miteinander zusammenarbeiten.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: Schulbibliothek</p>
+        <p>Für die Ausleihe ist wichtig, welchen Titel ein Buch hat, wer es geschrieben hat und ob es gerade ausgeliehen ist. Die Farbe des Einbands oder das Gewicht spielen keine Rolle und kommen im Modell nicht vor.</p>
+        <p>Für ein Versandlager wäre das Gewicht dagegen wichtig. Welches Modell passend ist, hängt also immer vom Zweck ab.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="objekt">
+      <h2 id="objekt">Objekte</h2>
+      <dl class="begriffe">
+        <dt id="objekt-begriff">Objekt</dt><dd>Ein einzelnes, eindeutig unterscheidbares Ding im Modell. Das kann etwas Gegenständliches sein, etwa ein Buch oder eine Ampel, oder etwas Gedachtes, etwa ein Termin oder ein Konto.</dd>
+        <dt id="identitaet">Identität</dt><dd>Jedes Objekt ist ein eigenes Objekt, auch wenn es einem anderen in allen Eigenschaften gleicht. Zwei Exemplare von „Momo“ mit denselben Angaben sind trotzdem zwei verschiedene Objekte.</dd>
+        <dt id="objektname">Objektname (Bezeichner)</dt><dd>Der Name, unter dem ein Objekt im Modell angesprochen wird, zum Beispiel <code>buch1</code>, <code>anna</code> oder <code>ampel1</code>.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: Objekte in der Schulbibliothek</p>
+        <ul>
+          <li>das Buch „Momo“ von Michael Ende, Objektname <code>buch1</code></li>
+          <li>das Buch „Krabat“ von Otfried Preußler, Objektname <code>buch2</code></li>
+          <li>die Leserin Anna Berg, Objektname <code>anna</code></li>
+          <li>die Ausleihtheke, an der Bücher verliehen werden, Objektname <code>theke</code></li>
+        </ul>
+      </div>
+      <div class="hinweis">
+        <p><strong>Tipp: Objekte finden.</strong> Unterstreiche in einer Beschreibung der Situation alle Substantive. Sie sind Kandidaten für Objekte oder für Attribute. Nicht jedes Substantiv wird ein Objekt: „Titel“ ist kein eigenes Ding, sondern eine Eigenschaft des Buchs.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="attribute">
+      <h2 id="attribute">Attribute und Zustand</h2>
+      <dl class="begriffe">
+        <dt id="attribut">Attribut</dt><dd>Eine Eigenschaft eines Objekts, die für das Modell wichtig ist, zum Beispiel <code>titel</code> oder <code>ausgeliehen</code> bei einem Buch.</dd>
+        <dt id="attributwert">Attributwert</dt><dd>Der konkrete Wert, den ein Attribut bei einem bestimmten Objekt hat, zum Beispiel <code>"Momo"</code> für das Attribut <code>titel</code> von <code>buch1</code>.</dd>
+        <dt id="zustand">Zustand</dt><dd>Die Gesamtheit aller Attributwerte eines Objekts zu einem bestimmten Zeitpunkt. Ändert sich ein Attributwert, so ändert sich der Zustand des Objekts.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: Eine Ampel wechselt ihren Zustand</p>
+        <p>Die Ampel <code>ampel1</code> hat die Attribute <code>farbe</code> und <code>standort</code>. Wenn sie weiterschaltet, ändert sich der Wert von <code>farbe</code>. Der Standort bleibt gleich.</p>
+        <div class="objektkarten">
+          <div class="objektkarte" role="img" aria-label="Objektkarte ampel1 : Ampel mit farbe = rot und standort = Schulstraße">
+            <div class="objektkarte-kopf">ampel1 : Ampel</div>
+            <ul><li>farbe = "rot"</li><li>standort = "Schulstraße"</li></ul>
+          </div>
+          <div class="objektkarten-pfeil" aria-hidden="true">→<small>schaltet weiter</small></div>
+          <div class="objektkarte" role="img" aria-label="Objektkarte ampel1 : Ampel mit farbe = rotgelb und standort = Schulstraße">
+            <div class="objektkarte-kopf">ampel1 : Ampel</div>
+            <ul><li class="geaendert">farbe = "rotgelb"</li><li>standort = "Schulstraße"</li></ul>
+          </div>
+        </div>
+        <p>Es ist dasselbe Objekt mit derselben Identität, aber in einem anderen Zustand.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="methoden">
+      <h2 id="methoden">Methoden: was Objekte können</h2>
+      <dl class="begriffe">
+        <dt id="methode">Methode</dt><dd>Eine Fähigkeit eines Objekts, also etwas, das es tun kann. Methoden schreibt man mit runden Klammern, zum Beispiel <code>weiterschalten()</code>. Eine Methode kann den Zustand des Objekts verändern oder Auskunft über ihn geben.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel</p>
+        <ul>
+          <li>Eine Ampel kann weiterschalten: <code>weiterschalten()</code>. Dabei ändert sich ihre Farbe.</li>
+          <li>Ein Buch kann ausgeliehen werden: <code>ausleihen()</code>. Danach ist das Attribut <code>ausgeliehen</code> wahr.</li>
+          <li>Ein Buch kann Auskunft geben, ob es ausgeliehen ist: <code>istAusgeliehen()</code>. Dabei ändert sich nichts.</li>
+        </ul>
+      </div>
+      <p>Wie ein Objekt ein anderes auffordert, eine Methode auszuführen, steht auf der Seite <a href="nachrichten.html">Nachrichten zwischen Objekten</a>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ueberblick">
+      <h2 id="ueberblick">Überblick</h2>
+      <p>Ein Objekt hat <strong>Attribute</strong>, die beschreiben, wie es ist, und <strong>Methoden</strong>, die beschreiben, was es kann.</p>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Begriff</th><th>Frage</th><th>Beispiel Ampel</th></tr></thead>
+          <tbody>
+            <tr><td>Objekt</td><td>Um welches Ding geht es?</td><td><code>ampel1</code></td></tr>
+            <tr><td>Attribut</td><td>Welche Eigenschaften hat es?</td><td><code>farbe</code>, <code>standort</code></td></tr>
+            <tr><td>Attributwert</td><td>Welchen Wert hat eine Eigenschaft gerade?</td><td><code>"rot"</code></td></tr>
+            <tr><td>Zustand</td><td>Wie ist das Objekt gerade insgesamt?</td><td>rot, in der Schulstraße</td></tr>
+            <tr><td>Methode</td><td>Was kann das Objekt?</td><td><code>weiterschalten()</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="index.html">← Objektorientierte Modellierung</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="objektkarten.html">Objektkarten →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>
