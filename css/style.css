@@ -604,3 +604,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .modelltext .verb { background: #ffe5a0; padding: 0 .15em; border-radius: .2rem; }
 .diagramm .klasse { font-weight: 700; font-size: 15px; }
 .klassenkarten-scroll .objektkarten { align-items: flex-start; }
+
+/* Objektkarten haben abgerundete Ecken, Klassenkarten bleiben eckig */
+.objektkarte { border-radius: .9rem; overflow: hidden; }
+.objektkarte.klassenkarte { border-radius: 0; }
