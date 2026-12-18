@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klassenkarten | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Objektorientierte Modellierung</a></li><li><a href="klassenkarten.html" aria-current="page">Klassenkarten</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Klassenkarten</h1><p>Wie stellt man eine Klasse mit ihren Attributen und Methoden in der UML dar?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#aufbau">Aufbau</a>
+      <a href="#attribute">Attribute mit Datentyp</a>
+      <a href="#methoden">Methoden</a>
+      <a href="#sichtbarkeit">Sichtbarkeit</a>
+      <a href="#beispiele">Beispiele</a>
+      <a href="#fehler">Typische Fehler</a>
+    </nav>
+
+    <section class="card" aria-labelledby="aufbau">
+      <h2 id="aufbau">Aufbau einer Klassenkarte</h2>
+      <dl class="begriffe">
+        <dt id="klassenkarte">Klassenkarte</dt><dd>Die Darstellung einer Klasse in der UML. Sie ist ein Rechteck mit drei Teilen, die man auch <em>Fächer</em> nennt: oben der Klassenname, in der Mitte die Attribute, unten die Methoden.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: die Klasse Buch</p>
+        <div class="klassenkarten-scroll">
+          <div class="objektkarten">
+            <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Buch">
+              <div class="objektkarte-kopf">Buch</div>
+              <ul><li>- titel : Zeichenkette</li><li>- autor : Zeichenkette</li><li>- ausgeliehen : Wahrheitswert</li></ul>
+              <ul><li>+ ausleihen()</li><li>+ zurueckgeben()</li><li>+ istAusgeliehen() : Wahrheitswert</li><li>+ gibTitel() : Zeichenkette</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dl class="begriffe">
+        <dt>Oberes Fach</dt><dd>Der Klassenname, fett und mittig, <strong>nicht</strong> unterstrichen. Unterstrichen wird nur der Kopf einer Objektkarte.</dd>
+        <dt>Mittleres Fach</dt><dd>Die Attribute, jedes mit seinem Datentyp, aber ohne Wert.</dd>
+        <dt>Unteres Fach</dt><dd>Die Methoden mit ihren Parametern und gegebenenfalls ihrem Rückgabetyp.</dd>
+      </dl>
+      <p>Wenn es nur auf die Klassen und ihre Beziehungen ankommt, darf man die unteren Fächer weglassen und nur den Klassennamen zeichnen.</p>
+    </section>
+
+    <section class="card" aria-labelledby="attribute">
+      <h2 id="attribute">Attribute mit Datentyp</h2>
+      <p>Ein Attribut wird als <code>name : Datentyp</code> notiert, zum Beispiel <code>titel : Zeichenkette</code>. Der <a href="objektkarten.html#datentyp">Datentyp</a> legt fest, welche Werte die Instanzen in diesem Attribut haben dürfen.</p>
+      <p>Solange wir ohne Programmiersprache modellieren, verwenden wir deutsche Namen für die Datentypen:</p>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Datentyp</th><th>mögliche Werte</th><th>Beispiel in der Klasse</th><th>Wert in einer Instanz</th></tr></thead>
+          <tbody>
+            <tr><td><code>GanzeZahl</code></td><td>ganze Zahlen</td><td><code>ausweisnummer : GanzeZahl</code></td><td><code>1043</code></td></tr>
+            <tr><td><code>Kommazahl</code></td><td>Zahlen mit Nachkommastellen</td><td><code>gebuehr : Kommazahl</code></td><td><code>2.50</code></td></tr>
+            <tr><td><code>Zeichenkette</code></td><td>Texte</td><td><code>titel : Zeichenkette</code></td><td><code>"Momo"</code></td></tr>
+            <tr><td><code>Wahrheitswert</code></td><td><code>true</code> oder <code>false</code></td><td><code>ausgeliehen : Wahrheitswert</code></td><td><code>false</code></td></tr>
+            <tr><td>eine Klasse, z. B. <code>Buch</code></td><td>Referenzen auf Instanzen dieser Klasse</td><td><code>ausgeliehenesBuch : Buch</code></td><td><code>buch1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Die letzte Zeile zeigt: Auch eine Klasse kann als Datentyp dienen. Ein solches Attribut enthält eine <a href="beziehungen.html#referenz-begriff">Referenz</a> auf ein anderes Objekt.</p>
+    </section>
+
+    <section class="card" aria-labelledby="methoden">
+      <h2 id="methoden">Methoden</h2>
+      <p>Methoden werden in der Klasse beschrieben, weil alle Instanzen dieselben Methoden haben. In der Klassenkarte steht von jeder Methode die Signatur.</p>
+      <dl class="begriffe">
+        <dt id="signatur">Signatur</dt><dd>Die Kurzbeschreibung einer Methode: ihr Name, ihre Parameter mit Datentyp und, falls vorhanden, ihr Rückgabetyp. Die Signatur sagt, wie man die Methode aufruft und was man zurückbekommt, aber nicht, was sie im Einzelnen tut.</dd>
+        <dt id="rueckgabetyp">Rückgabetyp</dt><dd>Der Datentyp des Rückgabewerts einer Methode. Er steht nach einem Doppelpunkt hinter den Klammern: <code>istAusgeliehen() : Wahrheitswert</code>. Ein Auftrag ohne Rückgabewert hat keinen Rückgabetyp.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Signatur in der Klassenkarte</th><th>Bedeutung</th><th>Passende Nachricht</th></tr></thead>
+          <tbody>
+            <tr><td><code>weiterschalten()</code></td><td>Auftrag ohne Parameter</td><td><code>ampel1.weiterschalten()</code></td></tr>
+            <tr><td><code>farbeSetzen(neueFarbe : Zeichenkette)</code></td><td>Auftrag mit einem Parameter vom Typ Zeichenkette</td><td><code>ampel1.farbeSetzen("gruen")</code></td></tr>
+            <tr><td><code>gibFarbe() : Zeichenkette</code></td><td>Anfrage, liefert eine Zeichenkette</td><td><code>ampel1.gibFarbe()</code> liefert <code>"gruen"</code></td></tr>
+            <tr><td><code>ausleihen(leser : Leser, buch : Buch) : Wahrheitswert</code></td><td>zwei Parameter, deren Datentypen Klassen sind; liefert einen Wahrheitswert</td><td><code>theke.ausleihen(anna, buch1)</code> liefert <code>true</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In der Signatur stehen für die Parameter ein Name und ein Datentyp, etwa <code>neueFarbe : Zeichenkette</code>. In der Nachricht steht dagegen ein konkreter Wert, etwa <code>"gruen"</code>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="sichtbarkeit">
+      <h2 id="sichtbarkeit">Sichtbarkeit</h2>
+      <p>Das Zeichen vor jedem Attribut und jeder Methode gibt an, wer darauf zugreifen darf. So wird die <a href="nachrichten.html#datenkapselung">Datenkapselung</a> im Diagramm sichtbar.</p>
+      <dl class="begriffe">
+        <dt id="sichtbarkeit-begriff">Sichtbarkeit</dt><dd>Die Angabe, ob ein Attribut oder eine Methode nur innerhalb des eigenen Objekts oder auch von anderen Objekten benutzt werden darf.</dd>
+        <dt id="privat">privat</dt><dd>Zeichen <code>-</code>. Nur das Objekt selbst darf darauf zugreifen. Attribute sind in der Regel privat. Andere Objekte können sie also nicht direkt lesen oder ändern.</dd>
+        <dt id="oeffentlich">öffentlich</dt><dd>Zeichen <code>+</code>. Alle Objekte dürfen darauf zugreifen. Methoden, die andere Objekte als Nachricht schicken sollen, sind öffentlich.</dd>
+      </dl>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel</p>
+        <p>Das Attribut <code>- ausgeliehen : Wahrheitswert</code> ist privat. Die Theke kann es nicht selbst ändern. Sie schickt die öffentliche Nachricht <code>ausleihen()</code>, und das Buch ändert sein Attribut selbst. Will die Theke wissen, ob das Buch ausgeliehen ist, fragt sie mit der öffentlichen Anfrage <code>istAusgeliehen()</code> nach.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="beispiele">
+      <h2 id="beispiele">Die Klassen der Schulbibliothek</h2>
+      <div class="klassenkarten-scroll">
+        <div class="objektkarten">
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Leser">
+            <div class="objektkarte-kopf">Leser</div>
+            <ul><li>- name : Zeichenkette</li><li>- ausweisnummer : GanzeZahl</li><li>- anzahlAusleihen : GanzeZahl</li></ul>
+            <ul><li>+ ausleiheHinzufuegen(buch : Buch)</li><li>+ gibAnzahlAusleihen() : GanzeZahl</li></ul>
+          </div>
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Theke">
+            <div class="objektkarte-kopf">Theke</div>
+            <ul><li>- name : Zeichenkette</li></ul>
+            <ul><li>+ ausleihen(leser : Leser, buch : Buch) : Wahrheitswert</li></ul>
+          </div>
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Ampel">
+            <div class="objektkarte-kopf">Ampel</div>
+            <ul><li>- farbe : Zeichenkette</li><li>- standort : Zeichenkette</li></ul>
+            <ul><li>+ weiterschalten()</li><li>+ farbeSetzen(neueFarbe : Zeichenkette)</li><li>+ gibFarbe() : Zeichenkette</li></ul>
+          </div>
+        </div>
+      </div>
+      <p>Vergleiche mit den <a href="objektkarten.html">Objektkarten</a>: Jedes Attribut der Klasse findet sich in jeder Instanz wieder, dort mit einem passenden Wert.</p>
+    </section>
+
+    <section class="card" aria-labelledby="fehler">
+      <h2 id="fehler">Typische Fehler</h2>
+      <ul>
+        <li>Der Klassenname ist unterstrichen oder steht im Plural.</li>
+        <li>In der Klassenkarte stehen Attributwerte wie <code>titel = "Momo"</code>. Werte gehören in die Objektkarte, in die Klassenkarte gehören Datentypen.</li>
+        <li>Der Rückgabetyp fehlt bei einer Anfrage, oder ein Auftrag bekommt einen Rückgabetyp, obwohl er nichts zurückgibt.</li>
+        <li>Bei Parametern fehlt der Datentyp, zum Beispiel <code>farbeSetzen(neueFarbe)</code>.</li>
+        <li>Die Sichtbarkeit fehlt oder Attribute sind öffentlich, sodass die Datenkapselung verletzt wird.</li>
+      </ul>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="klassen.html">← Von Objekt zu Klasse</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="assoziationen.html">Beziehungen zwischen Klassen →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

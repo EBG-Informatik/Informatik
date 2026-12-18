@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beziehungen zwischen Klassen | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Objektorientierte Modellierung</a></li><li><a href="assoziationen.html" aria-current="page">Beziehungen zwischen Klassen</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Beziehungen zwischen Klassen</h1><p>Welche Objekte können sich überhaupt kennen, und wie viele?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#klassendiagramm">Das Klassendiagramm</a>
+      <a href="#assoziation">Assoziation</a>
+      <a href="#multiplizitaet">Multiplizität</a>
+      <a href="#vergleich">Objekt- und Klassendiagramm</a>
+    </nav>
+
+    <section class="card" aria-labelledby="klassendiagramm">
+      <h2 id="klassendiagramm">Das Klassendiagramm</h2>
+      <p>Ein <a href="beziehungen.html#objektdiagramm">Objektdiagramm</a> zeigt, welche Objekte sich in einem bestimmten Moment kennen. Ein Klassendiagramm beschreibt dagegen allgemein, welche Beziehungen zwischen Objekten der einzelnen Klassen <strong>möglich</strong> sind.</p>
+      <dl class="begriffe">
+        <dt id="klassendiagramm-begriff">Klassendiagramm</dt><dd>Ein UML-Diagramm aus Klassenkarten und den Beziehungen zwischen den Klassen. Es beschreibt den Aufbau eines Modells unabhängig von einem bestimmten Zeitpunkt.</dd>
+      </dl>
+      <figure class="diagramm">
+        <svg viewBox="0 35 760 75" role="img" aria-labelledby="kd-titel">
+          <title id="kd-titel">Klassendiagramm der Schulbibliothek: Eine Theke verwaltet beliebig viele Bücher, jedes Buch wird von genau einer Theke verwaltet. Ein Leser hat null bis beliebig viele Bücher ausgeliehen, ein Buch ist von höchstens einem Leser ausgeliehen.</title>
+          <defs>
+            <marker id="kd-pfeil" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1,1 L11,6 L1,11" fill="none" stroke="#182a36" stroke-width="1.5"/>
+            </marker>
+          </defs>
+          <line class="linie" x1="160" y1="72" x2="310" y2="72" marker-end="url(#kd-pfeil)"/>
+          <line class="linie" x1="600" y1="72" x2="450" y2="72" marker-end="url(#kd-pfeil)"/>
+          <text class="beschriftung" x="235" y="62" text-anchor="middle">verwaltet ▸</text>
+          <text class="beschriftung" x="525" y="62" text-anchor="middle">◂ hat ausgeliehen</text>
+          <text class="mono" x="168" y="92">1</text>
+          <text class="mono" x="300" y="92" text-anchor="end">*</text>
+          <text class="mono" x="592" y="92" text-anchor="end">0..1</text>
+          <text class="mono" x="458" y="92">0..*</text>
+          <rect class="karte" x="20" y="50" width="140" height="44"/>
+          <text class="klasse" x="90" y="77" text-anchor="middle">Theke</text>
+          <rect class="karte" x="310" y="50" width="140" height="44"/>
+          <text class="klasse" x="380" y="77" text-anchor="middle">Buch</text>
+          <rect class="karte" x="600" y="50" width="140" height="44"/>
+          <text class="klasse" x="670" y="77" text-anchor="middle">Leser</text>
+        </svg>
+        <figcaption>Klassendiagramm der Schulbibliothek. Attribute und Methoden sind weggelassen, damit die Beziehungen gut zu sehen sind.</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="assoziation">
+      <h2 id="assoziation">Assoziation</h2>
+      <dl class="begriffe">
+        <dt id="assoziation-begriff">Assoziation</dt><dd>Eine Beziehung zwischen zwei Klassen. Sie legt fest, dass sich Objekte dieser Klassen kennen können. Sie wird als Linie zwischen den Klassenkarten gezeichnet und mit einem Namen beschriftet, meist einem Verb.</dd>
+        <dt id="leserichtung">Leserichtung</dt><dd>Ein kleines Dreieck neben dem Namen der Assoziation zeigt, in welche Richtung man ihn liest: „Theke verwaltet Buch“, „Leser hat Buch ausgeliehen“.</dd>
+        <dt id="navigierbarkeit">Navigierbarkeit</dt><dd>Eine offene Pfeilspitze am Ende der Linie zeigt, welche Klasse die andere kennt. Ein Leser kennt seine ausgeliehenen Bücher, ein Buch kennt seinen Leser nicht. Ohne Pfeilspitze bleibt offen, wer wen kennt.</dd>
+      </dl>
+      <div class="hinweis">
+        <p><strong>Leserichtung und Navigierbarkeit sind verschieden.</strong> Die Leserichtung hilft nur beim Vorlesen des Namens. Die Navigierbarkeit sagt, welches Objekt dem anderen Nachrichten schicken kann.</p>
+      </div>
+      <p>Eine Beziehung zwischen zwei Objekten im Objektdiagramm, ein <a href="beziehungen.html#beziehung">Link</a>, ist eine Instanz einer Assoziation, so wie ein Objekt eine Instanz einer Klasse ist. Der Link „<code>anna</code> hat <code>buch1</code> ausgeliehen“ ist also nur möglich, weil es im Klassendiagramm die Assoziation „Leser hat Buch ausgeliehen“ gibt.</p>
+    </section>
+
+    <section class="card" aria-labelledby="multiplizitaet">
+      <h2 id="multiplizitaet">Multiplizität</h2>
+      <dl class="begriffe">
+        <dt id="multiplizitaet-begriff">Multiplizität (Kardinalität)</dt><dd>Eine Angabe an einem Ende der Assoziation. Sie sagt, mit wie vielen Objekten dieser Klasse ein einzelnes Objekt der anderen Klasse verbunden sein kann.</dd>
+      </dl>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Angabe</th><th>Bedeutung</th></tr></thead>
+          <tbody>
+            <tr><td><code>1</code></td><td>genau eins</td></tr>
+            <tr><td><code>0..1</code></td><td>keins oder eins, also höchstens eins</td></tr>
+            <tr><td><code>*</code> oder <code>0..*</code></td><td>beliebig viele, auch keins</td></tr>
+            <tr><td><code>1..*</code></td><td>mindestens eins</td></tr>
+            <tr><td><code>2..4</code></td><td>zwei bis vier</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: Multiplizitäten lesen</p>
+        <p>Man liest von einem einzelnen Objekt aus zum anderen Ende der Linie:</p>
+        <ul>
+          <li>Eine Theke verwaltet <strong>beliebig viele</strong> Bücher (<code>*</code> am Ende bei Buch).</li>
+          <li>Ein Buch wird von <strong>genau einer</strong> Theke verwaltet (<code>1</code> am Ende bei Theke).</li>
+          <li>Ein Leser hat <strong>keins bis beliebig viele</strong> Bücher ausgeliehen (<code>0..*</code> am Ende bei Buch).</li>
+          <li>Ein Buch ist von <strong>höchstens einem</strong> Leser ausgeliehen (<code>0..1</code> am Ende bei Leser).</li>
+        </ul>
+      </div>
+      <div class="hinweis">
+        <p>Die Multiplizitäten gehören zum Modell, nicht zur Wirklichkeit allein: Ob ein Leser höchstens drei Bücher gleichzeitig ausleihen darf, entscheidet die Bibliothek. Dann stünde am Ende bei Buch <code>0..3</code>.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="vergleich">
+      <h2 id="vergleich">Objektdiagramm und Klassendiagramm</h2>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th></th><th>Klassendiagramm</th><th>Objektdiagramm</th></tr></thead>
+          <tbody>
+            <tr><td>enthält</td><td>Klassen</td><td>Objekte, also Instanzen von Klassen</td></tr>
+            <tr><td>Verbindungen</td><td>Assoziationen mit Multiplizitäten</td><td>Links ohne Multiplizitäten</td></tr>
+            <tr><td>Attribute</td><td>mit Datentyp</td><td>mit Wert</td></tr>
+            <tr><td>Zeit</td><td>gilt immer</td><td>Momentaufnahme</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ein Objektdiagramm muss zum Klassendiagramm passen. Jeder Link braucht eine passende Assoziation, und die Anzahl der Links muss die Multiplizitäten einhalten. Ein Objektdiagramm, in dem <code>buch1</code> gleichzeitig von Anna und von einem zweiten Leser ausgeliehen ist, wäre wegen <code>0..1</code> nicht erlaubt.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="klassenkarten.html">← Klassenkarten</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="vom-text-zum-klassendiagramm.html">Vom Text zum Klassendiagramm →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

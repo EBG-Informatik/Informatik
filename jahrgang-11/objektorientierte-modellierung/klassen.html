@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Von Objekt zu Klasse | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Objektorientierte Modellierung</a></li><li><a href="klassen.html" aria-current="page">Von Objekt zu Klasse</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Von Objekt zu Klasse</h1><p>Viele Objekte sind gleich aufgebaut. Wie beschreibt man sie alle auf einmal?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#gemeinsamkeiten">Gemeinsamkeiten</a>
+      <a href="#klasse">Klasse und Instanz</a>
+      <a href="#instanziierung">Instanziierung</a>
+      <a href="#vergleich">Klasse oder Objekt?</a>
+    </nav>
+
+    <section class="card" aria-labelledby="gemeinsamkeiten">
+      <h2 id="gemeinsamkeiten">Gemeinsamkeiten erkennen</h2>
+      <p>Eine Schulbibliothek hat nicht zwei Bücher, sondern Tausende. Für jedes Buch einzeln aufzuschreiben, welche Attribute und Methoden es hat, wäre mühsam, denn alle Bücher sind gleich aufgebaut.</p>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: drei Bücher</p>
+        <div class="objektkarten">
+          <div class="objektkarte" role="img" aria-label="Objektkarte buch1 : Buch">
+            <div class="objektkarte-kopf">buch1 : Buch</div>
+            <ul><li>titel = "Momo"</li><li>autor = "Michael Ende"</li><li>ausgeliehen = true</li></ul>
+          </div>
+          <div class="objektkarte" role="img" aria-label="Objektkarte buch2 : Buch">
+            <div class="objektkarte-kopf">buch2 : Buch</div>
+            <ul><li>titel = "Krabat"</li><li>autor = "Otfried Preußler"</li><li>ausgeliehen = false</li></ul>
+          </div>
+          <div class="objektkarte" role="img" aria-label="Objektkarte buch3 : Buch">
+            <div class="objektkarte-kopf">buch3 : Buch</div>
+            <ul><li>titel = "Tschick"</li><li>autor = "Wolfgang Herrndorf"</li><li>ausgeliehen = false</li></ul>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Gleich</strong> sind bei allen drei Büchern die Attribute <code>titel</code>, <code>autor</code> und <code>ausgeliehen</code> und die Methoden <code>ausleihen()</code> und <code>istAusgeliehen()</code>.</li>
+          <li><strong>Verschieden</strong> sind die Attributwerte, also der Zustand, und die Identität.</li>
+        </ul>
+      </div>
+      <p>Das Gleiche schreibt man einmal auf, und zwar in einer Klasse.</p>
+    </section>
+
+    <section class="card" aria-labelledby="klasse">
+      <h2 id="klasse">Klasse und Instanz</h2>
+      <dl class="begriffe">
+        <dt id="klasse-begriff">Klasse</dt><dd>Die gemeinsame Beschreibung aller gleichartigen Objekte. Eine Klasse legt fest, welche Attribute und welche Methoden ihre Objekte haben, aber nicht, welche Attributwerte sie haben. Man kann sie sich als Bauplan vorstellen.</dd>
+        <dt id="instanz">Instanz (Exemplar)</dt><dd>Ein Objekt, das nach dem Bauplan einer Klasse gebaut ist. Jedes Objekt ist Instanz genau einer Klasse. <code>buch1</code>, <code>buch2</code> und <code>buch3</code> sind Instanzen der Klasse <code>Buch</code>.</dd>
+        <dt id="klassenname">Klassenname</dt><dd>Der Name einer Klasse. Er ist ein Substantiv im Singular und beginnt mit einem Großbuchstaben: <code>Buch</code>, nicht <code>Bücher</code> oder <code>buch</code>.</dd>
+      </dl>
+      <p>Jetzt wird auch der Kopf der Objektkarte verständlich: <code>buch1 : Buch</code> heißt „<code>buch1</code> ist eine Instanz der Klasse <code>Buch</code>“.</p>
+      <div class="beispiel">
+        <p class="beispiel-titel">Beispiel: eine Klasse, viele Instanzen</p>
+        <div class="objektkarten">
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klasse Buch mit den Attributen titel, autor, ausgeliehen">
+            <div class="objektkarte-kopf">Buch</div>
+            <ul><li>titel</li><li>autor</li><li>ausgeliehen</li></ul>
+          </div>
+          <div class="objektkarten-pfeil" aria-hidden="true">→<small>Instanzen</small></div>
+          <div class="objektkarte" role="img" aria-label="Objektkarte buch1 : Buch">
+            <div class="objektkarte-kopf">buch1 : Buch</div>
+            <ul><li>titel = "Momo"</li><li>autor = "Michael Ende"</li><li>ausgeliehen = true</li></ul>
+          </div>
+          <div class="objektkarte" role="img" aria-label="Objektkarte buch2 : Buch">
+            <div class="objektkarte-kopf">buch2 : Buch</div>
+            <ul><li>titel = "Krabat"</li><li>autor = "Otfried Preußler"</li><li>ausgeliehen = false</li></ul>
+          </div>
+        </div>
+        <p>Die Klasse nennt nur die Attribute, ohne Werte. Wie eine Klasse vollständig dargestellt wird, steht auf der Seite <a href="klassenkarten.html">Klassenkarten</a>.</p>
+      </div>
+      <div class="hinweis">
+        <p><strong>Vergleich:</strong> Ein Formular für die Anmeldung zum Bibliotheksausweis ist wie eine Klasse. Es legt fest, welche Angaben gemacht werden: Name, Geburtsdatum, Klasse. Jedes ausgefüllte Formular ist wie eine Instanz, mit eigenen Werten.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="instanziierung">
+      <h2 id="instanziierung">Instanziierung</h2>
+      <dl class="begriffe">
+        <dt id="instanziierung-begriff">Instanziierung</dt><dd>Das Erzeugen eines neuen Objekts nach dem Bauplan einer Klasse. Das neue Objekt bekommt alle Attribute und Methoden der Klasse und eigene Attributwerte.</dd>
+      </dl>
+      <p>Die Instanziierung ist genau das, was im Sequenzdiagramm als <a href="sequenzdiagramme.html#erzeugung">Objekterzeugung</a> mit <code>«create»</code> dargestellt wird. Dort erzeugt <code>kreuzung</code> eine neue Instanz der Klasse <code>Ampel</code>.</p>
+      <p>Eine Klasse kann beliebig oft instanziiert werden. Alle Instanzen haben dieselben Methoden. Schickt man zwei Ampeln die Nachricht <code>weiterschalten()</code>, so schalten beide nach denselben Regeln weiter, jede ausgehend von ihrem eigenen Zustand.</p>
+    </section>
+
+    <section class="card" aria-labelledby="vergleich">
+      <h2 id="vergleich">Klasse oder Objekt?</h2>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th></th><th>Klasse</th><th>Objekt</th></tr></thead>
+          <tbody>
+            <tr><td>Was ist es?</td><td>Bauplan, Beschreibung einer Art</td><td>einzelnes Ding, Instanz einer Klasse</td></tr>
+            <tr><td>Wie viele?</td><td>eine Klasse <code>Buch</code></td><td>beliebig viele Bücher</td></tr>
+            <tr><td>Attribute</td><td>nennt die Attribute</td><td>hat zu jedem Attribut einen Wert</td></tr>
+            <tr><td>Name</td><td>beginnt groß: <code>Buch</code></td><td>beginnt klein: <code>buch1</code></td></tr>
+            <tr><td>UML-Darstellung</td><td><a href="klassenkarten.html">Klassenkarte</a>, Name nicht unterstrichen</td><td><a href="objektkarten.html">Objektkarte</a>, Kopf unterstrichen</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hinweis">
+        <p>Achte im Sprachgebrauch auf den Unterschied: „Ein Buch hat einen Titel“ ist eine Aussage über die Klasse. „Dieses Buch heißt Momo“ ist eine Aussage über ein Objekt.</p>
+      </div>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="sequenzdiagramme.html">← Sequenzdiagramme</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="klassenkarten.html">Klassenkarten →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

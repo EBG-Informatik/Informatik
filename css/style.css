@@ -594,3 +594,13 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .stichwoerter em { color: #435965; }
 .diagramm .beschriftung { paint-order: stroke; stroke: white; stroke-width: 5px; stroke-linejoin: round; }
 .diagramm .mono.beschriftung { font-style: normal; fill: #182a36; }
+.klassenkarte .objektkarte-kopf { text-decoration: none; }
+.klassenkarte ul + ul { border-top: 2px solid #182a36; }
+.klassenkarte li { white-space: nowrap; }
+.klassenkarten-scroll { overflow-x: auto; }
+.instanz-pfeil { font: .85rem ui-monospace, monospace; color: #435965; }
+.modelltext { line-height: 2; }
+.modelltext .subst { background: #cce9e7; padding: 0 .15em; border-radius: .2rem; }
+.modelltext .verb { background: #ffe5a0; padding: 0 .15em; border-radius: .2rem; }
+.diagramm .klasse { font-weight: 700; font-size: 15px; }
+.klassenkarten-scroll .objektkarten { align-items: flex-start; }

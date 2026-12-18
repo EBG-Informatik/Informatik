@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vom Text zum Klassendiagramm | Informatikunterricht</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="top"><nav class="wrap" aria-label="Brotkrumennavigation"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Jahrgang 11</a></li><li><a href="index.html">Objektorientierte Modellierung</a></li><li><a href="vom-text-zum-klassendiagramm.html" aria-current="page">Vom Text zum Klassendiagramm</a></li></ol></nav></header>
+  <main class="wrap">
+    <div class="intro"><h1>Vom Text zum Klassendiagramm</h1><p>Wie findet man in einer Beschreibung die Klassen, Attribute, Methoden und Beziehungen?</p></div>
+
+    <nav class="sections" aria-label="Auf dieser Seite">
+      <a href="#vorgehen">Vorgehen</a>
+      <a href="#text">Der Text</a>
+      <a href="#schritt1">1. Substantive</a>
+      <a href="#schritt2">2. Klassen und Attribute</a>
+      <a href="#schritt3">3. Verben und Methoden</a>
+      <a href="#schritt4">4. Beziehungen</a>
+      <a href="#schritt5">5. Prüfen</a>
+    </nav>
+
+    <section class="card" aria-labelledby="vorgehen">
+      <h2 id="vorgehen">Vorgehen</h2>
+      <dl class="begriffe">
+        <dt id="verb-substantiv-methode">Verb-Substantiv-Methode</dt><dd>Ein Vorgehen, um aus einer Beschreibung in Alltagssprache ein Klassendiagramm zu entwickeln. Substantive weisen auf Klassen und Attribute hin, Verben auf Methoden und Assoziationen.</dd>
+      </dl>
+      <ol>
+        <li>Alle Substantive markieren.</li>
+        <li>Entscheiden, welche Substantive Klassen und welche Attribute sind. Unwichtiges streichen.</li>
+        <li>Alle Verben markieren und den Klassen als Methoden zuordnen.</li>
+        <li>Assoziationen mit Navigierbarkeit und Multiplizitäten festlegen.</li>
+        <li>Das Modell an einem Ablauf prüfen.</li>
+      </ol>
+      <p>Das Vorgehen ist eine Hilfe, kein Rezept. Ob etwas eine Klasse oder ein Attribut wird, muss man in jedem Schritt selbst begründen. Hier wird es an einem neuen Beispiel gezeigt, einem Fahrradverleih.</p>
+    </section>
+
+    <section class="card" aria-labelledby="text">
+      <h2 id="text">Der Text</h2>
+      <p class="modelltext">Eine Stadt betreibt einen Fahrradverleih mit mehreren Stationen. Jede Station hat einen Namen. An einer Station stehen Fahrräder bereit. Jedes Fahrrad hat eine Nummer und einen Akkustand. Ein Kunde hat eine Kundennummer und ein Guthaben. Er kann an einer Station ein Fahrrad ausleihen und es an einer beliebigen Station zurückgeben. Beim Zurückgeben wird der Preis vom Guthaben abgebucht.</p>
+    </section>
+
+    <section class="card" aria-labelledby="schritt1">
+      <h2 id="schritt1">Schritt 1: Substantive markieren</h2>
+      <p class="modelltext">Eine <span class="subst">Stadt</span> betreibt einen <span class="subst">Fahrradverleih</span> mit mehreren <span class="subst">Stationen</span>. Jede <span class="subst">Station</span> hat einen <span class="subst">Namen</span>. An einer <span class="subst">Station</span> stehen <span class="subst">Fahrräder</span> bereit. Jedes <span class="subst">Fahrrad</span> hat eine <span class="subst">Nummer</span> und einen <span class="subst">Akkustand</span>. Ein <span class="subst">Kunde</span> hat eine <span class="subst">Kundennummer</span> und ein <span class="subst">Guthaben</span>. Er kann an einer <span class="subst">Station</span> ein <span class="subst">Fahrrad</span> ausleihen und es an einer beliebigen <span class="subst">Station</span> zurückgeben. Beim Zurückgeben wird der <span class="subst">Preis</span> vom <span class="subst">Guthaben</span> abgebucht.</p>
+    </section>
+
+    <section class="card" aria-labelledby="schritt2">
+      <h2 id="schritt2">Schritt 2: Klassen und Attribute unterscheiden</h2>
+      <p>Faustregel: Hat ein Ding <strong>eigene Eigenschaften oder eigenes Verhalten</strong>, wird es eine Klasse. Ist es nur <strong>ein einzelner Wert</strong>, der etwas anderes beschreibt, wird es ein Attribut.</p>
+      <div class="tabelle-scroll">
+        <table class="tabelle">
+          <thead><tr><th>Substantiv</th><th>Entscheidung</th><th>Begründung</th></tr></thead>
+          <tbody>
+            <tr><td>Station</td><td>Klasse <code>Station</code></td><td>hat einen Namen und stellt Fahrräder bereit</td></tr>
+            <tr><td>Fahrrad</td><td>Klasse <code>Fahrrad</code></td><td>hat Nummer und Akkustand</td></tr>
+            <tr><td>Kunde</td><td>Klasse <code>Kunde</code></td><td>hat Kundennummer und Guthaben</td></tr>
+            <tr><td>Name</td><td>Attribut von <code>Station</code></td><td>ein einzelner Text</td></tr>
+            <tr><td>Nummer, Akkustand</td><td>Attribute von <code>Fahrrad</code></td><td>einzelne Zahlen</td></tr>
+            <tr><td>Kundennummer, Guthaben</td><td>Attribute von <code>Kunde</code></td><td>einzelne Zahlen</td></tr>
+            <tr><td>Preis</td><td>Parameter einer Methode</td><td>wird nur beim Abbuchen gebraucht, nicht gespeichert</td></tr>
+            <tr><td>Stadt, Fahrradverleih</td><td>gestrichen</td><td>beschreiben das ganze System, nicht einen Teil davon</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hinweis">
+        <p>Mehrfach genannte Substantive wie „Station“ werden nur einmal berücksichtigt. Klassennamen stehen im Singular, auch wenn im Text „Stationen“ oder „Fahrräder“ steht.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="schritt3">
+      <h2 id="schritt3">Schritt 3: Verben markieren und Methoden zuordnen</h2>
+      <p class="modelltext">Er kann an einer Station ein Fahrrad <span class="verb">ausleihen</span> und es an einer beliebigen Station <span class="verb">zurückgeben</span>. Beim Zurückgeben wird der Preis vom Guthaben <span class="verb">abgebucht</span>.</p>
+      <p>Faustregel: Eine Methode gehört zu der Klasse, <strong>deren Zustand sie verändert</strong> oder über deren Zustand sie Auskunft gibt.</p>
+      <ul>
+        <li><strong>ausleihen</strong> und <strong>zurückgeben</strong> verändern, welche Fahrräder an einer Station stehen. Sie gehören deshalb zu <code>Station</code>.</li>
+        <li><strong>abbuchen</strong> verändert das Guthaben. Es gehört zu <code>Kunde</code>, der Preis wird als Parameter übergeben.</li>
+        <li>Verben wie „betreibt“, „hat“ oder „stehen bereit“ beschreiben keine Tätigkeit, sondern eine Beziehung. Sie werden im nächsten Schritt zu Assoziationen.</li>
+      </ul>
+      <p>Dazu kommen Anfragen, die man braucht, um Auskunft zu bekommen, auch wenn sie nicht im Text stehen, etwa <code>gibAkkustand()</code>.</p>
+      <div class="klassenkarten-scroll">
+        <div class="objektkarten">
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Station">
+            <div class="objektkarte-kopf">Station</div>
+            <ul><li>- name : Zeichenkette</li></ul>
+            <ul><li>+ ausleihen(kunde : Kunde) : Fahrrad</li><li>+ zurueckgeben(fahrrad : Fahrrad, kunde : Kunde)</li></ul>
+          </div>
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Fahrrad">
+            <div class="objektkarte-kopf">Fahrrad</div>
+            <ul><li>- nummer : GanzeZahl</li><li>- akkustand : GanzeZahl</li></ul>
+            <ul><li>+ gibNummer() : GanzeZahl</li><li>+ gibAkkustand() : GanzeZahl</li></ul>
+          </div>
+          <div class="objektkarte klassenkarte" role="img" aria-label="Klassenkarte Kunde">
+            <div class="objektkarte-kopf">Kunde</div>
+            <ul><li>- kundennummer : GanzeZahl</li><li>- guthaben : Kommazahl</li></ul>
+            <ul><li>+ abbuchen(betrag : Kommazahl)</li><li>+ gibGuthaben() : Kommazahl</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="schritt4">
+      <h2 id="schritt4">Schritt 4: Beziehungen festlegen</h2>
+      <p>Für jedes Paar von Klassen fragt man: Muss ein Objekt der einen Klasse ein Objekt der anderen kennen? Wenn ja: in welche Richtung, und wie viele?</p>
+      <figure class="diagramm">
+        <svg viewBox="0 35 760 75" role="img" aria-labelledby="fv-titel">
+          <title id="fv-titel">Klassendiagramm des Fahrradverleihs: Eine Station hat null bis beliebig viele Fahrräder, ein Fahrrad steht an höchstens einer Station. Ein Kunde fährt höchstens ein Fahrrad, ein Fahrrad wird von höchstens einem Kunden gefahren.</title>
+          <defs>
+            <marker id="fv-pfeil" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1,1 L11,6 L1,11" fill="none" stroke="#182a36" stroke-width="1.5"/>
+            </marker>
+          </defs>
+          <line class="linie" x1="160" y1="72" x2="310" y2="72" marker-end="url(#fv-pfeil)"/>
+          <line class="linie" x1="600" y1="72" x2="450" y2="72" marker-end="url(#fv-pfeil)"/>
+          <text class="beschriftung" x="235" y="62" text-anchor="middle">hat ▸</text>
+          <text class="beschriftung" x="525" y="62" text-anchor="middle">◂ fährt</text>
+          <text class="mono" x="168" y="92">0..1</text>
+          <text class="mono" x="300" y="92" text-anchor="end">0..*</text>
+          <text class="mono" x="592" y="92" text-anchor="end">0..1</text>
+          <text class="mono" x="458" y="92">0..1</text>
+          <rect class="karte" x="20" y="50" width="140" height="44"/>
+          <text class="klasse" x="90" y="77" text-anchor="middle">Station</text>
+          <rect class="karte" x="310" y="50" width="140" height="44"/>
+          <text class="klasse" x="380" y="77" text-anchor="middle">Fahrrad</text>
+          <rect class="karte" x="600" y="50" width="140" height="44"/>
+          <text class="klasse" x="670" y="77" text-anchor="middle">Kunde</text>
+        </svg>
+        <figcaption>Klassendiagramm des Fahrradverleihs, nur mit den Klassennamen.</figcaption>
+      </figure>
+      <ul>
+        <li>Eine Station hat keins bis beliebig viele Fahrräder. Ein Fahrrad steht an höchstens einer Station, denn während der Fahrt steht es an keiner.</li>
+        <li>Ein Kunde fährt höchstens ein Fahrrad. Ein Fahrrad wird von höchstens einem Kunden gefahren.</li>
+        <li>Die Station muss ihre Fahrräder kennen, um eins herauszugeben. Der Kunde muss sein Fahrrad kennen, um es zurückzugeben. Umgekehrt muss ein Fahrrad weder Station noch Kunde kennen.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="schritt5">
+      <h2 id="schritt5">Schritt 5: Das Modell prüfen</h2>
+      <p>Ein Modell ist erst fertig, wenn sich die Abläufe aus dem Text damit durchspielen lassen. Dazu zeichnet man ein <a href="beziehungen.html#objektdiagramm">Objektdiagramm</a> für einen Zeitpunkt und ein <a href="sequenzdiagramme.html">Sequenzdiagramm</a> für einen Ablauf, etwa „Kunde gibt ein Fahrrad zurück“. Prüffragen:</p>
+      <ul>
+        <li>Gibt es für jede Nachricht im Sequenzdiagramm eine passende Methode in der Klasse des Empfängers?</li>
+        <li>Kennt der Sender den Empfänger, über eine Assoziation oder einen Parameter?</li>
+        <li>Halten die Links im Objektdiagramm die Multiplizitäten ein?</li>
+        <li>Fehlt ein Attribut, das für einen Ablauf gebraucht wird, zum Beispiel die Ausleihzeit, um den Preis zu berechnen?</li>
+      </ul>
+      <p>Findet man dabei eine Lücke, geht man zu einem früheren Schritt zurück. Modellieren ist ein Kreislauf aus Entwerfen und Prüfen.</p>
+    </section>
+    <nav class="blaettern" aria-label="Blättern">
+      <a href="assoziationen.html">← Beziehungen zwischen Klassen</a>
+      <a href="../stichwortverzeichnis.html">Stichwortverzeichnis</a>
+      <a href="index.html">Objektorientierte Modellierung →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <nav class="wrap" aria-label="Rechtliches">
+      <a href="../../impressum/index.html">Impressum</a>
+      <a href="../../datenschutz/index.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>
